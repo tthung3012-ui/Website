@@ -687,3 +687,69 @@ footer::before {
 }
 #snow-toggle:hover { transform: scale(1.12) rotate(20deg); }
 #snow-toggle.off { filter: grayscale(1); opacity: .7; }
+/* FLOATING ZALO BUTTON */
+#zalo-floating-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0084ff 0%, #0068ff 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 9990;
+    box-shadow: 0 8px 22px rgba(0, 104, 255, 0.45);
+    animation: zaloBounce 2.2s ease-in-out infinite;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+#zalo-floating-btn:hover {
+    transform: scale(1.1);
+    filter: brightness(1.08);
+}
+#zalo-floating-btn::before,
+#zalo-floating-btn::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+#zalo-floating-btn::before {
+    background: rgba(239, 68, 68, 0.55);
+    animation: zaloRedPulse 1.6s ease-out infinite;
+}
+#zalo-floating-btn::after {
+    border: 2px solid rgba(239, 68, 68, 0.75);
+    animation: zaloRedRing 1.6s ease-out infinite 0.4s;
+}
+#zalo-floating-btn .zalo-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+@keyframes zaloRedPulse {
+    0% { transform: scale(0.92); opacity: 0.85; }
+    70% { transform: scale(1.38); opacity: 0; }
+    100% { transform: scale(1.38); opacity: 0; }
+}
+@keyframes zaloRedRing {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    100% { transform: scale(1.55); opacity: 0; }
+}
+@keyframes zaloBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    15% { transform: translateY(-4px) rotate(-6deg); }
+    30% { transform: translateY(0) rotate(6deg); }
+    45% { transform: translateY(-2px) rotate(-4deg); }
+    60% { transform: translateY(0) rotate(0deg); }
+}
