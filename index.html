@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AccReg - Shop Cung Cấp Acc Liên Quân Uy Tín</title>
+    <title>AccReg - Giáng Sinh An Lành | Shop Acc Liên Quân</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -20,12 +20,45 @@
         body {
             color: #f1f5f9;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-primary);
+            background-color: #061018;
             background-image:
-                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.16), transparent),
-                radial-gradient(ellipse 60% 40% at 85% 10%, rgba(6, 182, 212, 0.12), transparent);
+                radial-gradient(ellipse 80% 50% at 15% -10%, rgba(220, 38, 38, 0.16), transparent),
+                radial-gradient(ellipse 70% 45% at 85% 5%, rgba(16, 185, 129, 0.14), transparent),
+                radial-gradient(ellipse 60% 50% at 50% 100%, rgba(56, 189, 248, 0.1), transparent);
             background-attachment: fixed;
             overflow-x: hidden;
+        }
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 45;
+        }
+        .xmas-lights {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            pointer-events: none;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .xmas-bulb {
+            width: 7px;
+            height: 9px;
+            border-radius: 50% 50% 60% 60%;
+            animation: bulbGlow 1.8s ease-in-out infinite alternate;
+        }
+        .xmas-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 2px 10px #ef4444; animation-delay: 0s; }
+        .xmas-bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 2px 10px #22c55e; animation-delay: 0.45s; }
+        .xmas-bulb:nth-child(4n+3) { background: #facc15; box-shadow: 0 2px 10px #facc15; animation-delay: 0.9s; }
+        .xmas-bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 2px 10px #38bdf8; animation-delay: 1.35s; }
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
         }
 
         .page-section {
@@ -346,6 +379,189 @@
             flex-shrink: 0;
         }
 
+
+        /* ANIMATED FESTIVE BANNER LOGO */
+        @keyframes flowerSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes bannerFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-1.5px) scale(1.015); }
+        }
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.75); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes shineSweep {
+            0% { transform: translateX(-260px) skewX(-22deg); }
+            45%, 100% { transform: translateX(460px) skewX(-22deg); }
+        }
+        .brand-banner-svg {
+            animation: bannerFloat 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 3px 10px rgba(239, 68, 68, 0.35));
+        }
+        .brand-flower-left {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: flowerSpin 12s linear infinite;
+        }
+        .brand-flower-right {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: flowerSpin 12s linear infinite reverse;
+        }
+        .brand-sparkle-1 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 1.6s ease-in-out infinite; }
+        .brand-sparkle-2 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 2.1s ease-in-out infinite 0.5s; }
+        .brand-sparkle-3 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 1.9s ease-in-out infinite 1s; }
+        .brand-shine { animation: shineSweep 3.4s ease-in-out infinite; }
+
+
+        /* RICH TOOLBAR & UI MICRO-ANIMATIONS */
+        @keyframes auroraFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes textShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        @keyframes btnSheen {
+            0% { left: -120%; }
+            35%, 100% { left: 140%; }
+        }
+        @keyframes iconWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+            70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .header-aurora-bar {
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #38bdf8, #ef4444);
+            background-size: 200% 200%;
+            animation: auroraFlow 5s ease infinite;
+        }
+        .nav-link {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-1.5px);
+        }
+        .nav-link:hover i {
+            animation: iconWiggle 0.45s ease;
+        }
+        .nav-wheel-spin {
+            animation: flowerSpin 6s linear infinite;
+        }
+        #user-avatar-btn {
+            animation: pulseRing 2.8s infinite;
+        }
+        #theme-toggle:hover i {
+            transform: rotate(25deg) scale(1.12);
+            transition: transform 0.25s ease;
+        }
+
+        .shimmer-title {
+            background-size: 200% auto;
+            animation: textShimmer 4s linear infinite;
+        }
+        .btn-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transform: skewX(-22deg);
+            animation: btnSheen 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .trust-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .trust-card:nth-child(1) { animation: softFloat 4s ease-in-out infinite; }
+        .trust-card:nth-child(2) { animation: softFloat 4s ease-in-out infinite 0.7s; }
+        .trust-card:nth-child(3) { animation: softFloat 4s ease-in-out infinite 1.4s; }
+        .trust-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+        .hot-badge-anim {
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        .acc-card {
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .acc-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px -10px rgba(239, 68, 68, 0.22), 0 8px 20px -8px rgba(16, 185, 129, 0.22);
+        }
+
+
+        /* INNER PAGES & MOBILE SIDEBAR CHRISTMAS UPGRADE */
+        .xmas-panel {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.94) 0%, rgba(11, 24, 34, 0.94) 60%, rgba(30, 18, 28, 0.92) 100%);
+            border: 1px solid rgba(248, 113, 113, 0.22);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .xmas-panel:hover {
+            border-color: rgba(52, 211, 153, 0.35);
+        }
+        body.light-mode .xmas-panel {
+            background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%) !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08) !important;
+        }
+        .mobile-nav-item {
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+        .mobile-nav-item:hover {
+            transform: translateX(4px);
+        }
+        .mobile-nav-item.active-mobile-nav {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.2), rgba(16, 185, 129, 0.14));
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            color: #ffffff;
+        }
+        @keyframes wheelHalo {
+            0%, 100% { box-shadow: 0 0 35px rgba(239, 68, 68, 0.35), 0 0 60px rgba(16, 185, 129, 0.2); }
+            50% { box-shadow: 0 0 48px rgba(250, 204, 21, 0.45), 0 0 75px rgba(239, 68, 68, 0.3); }
+        }
+        .wheel-outer {
+            background: conic-gradient(from 0deg, #ef4444, #22c55e, #facc15, #ef4444, #22c55e, #facc15, #ef4444) !important;
+            animation: wheelHalo 3s ease-in-out infinite;
+        }
+        .prize-pill {
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .prize-pill:hover {
+            transform: translateY(-2px) scale(1.03);
+            filter: brightness(1.15);
+        }
+
         /* TOAST */
         #toast-container {
             position: fixed;
@@ -376,6 +592,9 @@
     </style>
 </head>
 <body class="text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Falling Snow Overlay -->
+    <canvas id="snow-canvas"></canvas>
 
     <!-- Toast Container -->
     <div id="toast-container"></div>
@@ -408,11 +627,11 @@
             <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 flex items-center justify-center text-2xl text-cyan-400">
                 <i class="fa-solid fa-bell"></i>
             </div>
-            <div class="welcome-title">Thông Báo Mới</div>
+            <div class="welcome-title">🎄 Giáng Sinh An Lành 🎄</div>
             <div class="welcome-text">
                 Chào mừng mọi người đến với website<br>
                 <a href="#" id="welcome-shop-link">accreggiatot.site</a>,<br>
-                nơi cung cấp <span class="text-cyan-400 font-semibold">acc reg Liên Quân</span> giá cực tốt & tự động 24/7 ❤️
+                chúc bạn mùa Noel vui vẻ! Kho <span class="text-emerald-400 font-semibold">acc reg Liên Quân</span> giá siêu ưu đãi đang chờ bạn 🎁
             </div>
             <button class="welcome-ok" id="welcome-ok-btn">Khám Phá Ngay</button>
         </div>
@@ -420,34 +639,112 @@
 
     <!-- Sticky Glass Header -->
     <header class="bg-slate-900/85 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-50">
+        <div class="header-aurora-bar"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center gap-3">
                     <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-cyan-400 focus:outline-none p-2 rounded-lg hover:bg-slate-800/70 transition">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
-                    <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('home')">
-                        <img id="logo-header-img" alt="Logo" style="display:none" class="h-9 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-200">
-                        <div id="fallback-logo-header" class="flex items-center gap-2">
-                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-                                <i class="fa-solid fa-gamepad text-white text-base"></i>
-                            </div>
-                            <div class="leading-tight">
-                                <span class="font-extrabold text-lg tracking-tight text-white">Acc<span class="text-cyan-400">Reg</span></span>
-                                <span class="hidden sm:block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Liên Quân Store</span>
-                            </div>
-                        </div>
+                    <div class="flex items-center cursor-pointer group" onclick="switchTab('home')">
+                        <svg viewBox="0 0 430 116" class="brand-banner-svg h-10 sm:h-12 w-auto max-w-[168px] sm:max-w-[235px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCREGGIATOT.SITE - Giáng Sinh An Lành">
+                            <defs>
+                                <linearGradient id="ribbonGrad-hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#15803d"/>
+                                    <stop offset="50%" stop-color="#dc2626"/>
+                                    <stop offset="100%" stop-color="#15803d"/>
+                                </linearGradient>
+                                <linearGradient id="goldBorder-hdr" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                                <linearGradient id="textGold-hdr" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="38%" stop-color="#fef08a"/>
+                                    <stop offset="100%" stop-color="#facc15"/>
+                                </linearGradient>
+                                <linearGradient id="shineGrad-hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                                    <stop offset="50%" stop-color="rgba(255,255,255,0.6)"/>
+                                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                </linearGradient>
+                                <clipPath id="bannerClip-hdr">
+                                    <rect x="44" y="10" width="342" height="96" rx="14"/>
+                                </clipPath>
+                            </defs>
+
+                            <!-- Left Snowflake -->
+                            <g class="brand-flower-left" transform="translate(34, 74)">
+                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Right Snowflake -->
+                            <g class="brand-flower-right" transform="translate(396, 74)">
+                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Holly Leaves Left & Right -->
+                            <g transform="translate(52, 40)">
+                                <ellipse cx="-4" cy="-4" rx="9" ry="5" transform="rotate(-25)" fill="#16a34a" stroke="#fef08a" stroke-width="1"/>
+                                <circle cx="2" cy="0" r="3.5" fill="#ef4444"/>
+                                <circle cx="-2" cy="3" r="3" fill="#dc2626"/>
+                            </g>
+                            <g transform="translate(378, 40)">
+                                <ellipse cx="4" cy="-4" rx="9" ry="5" transform="rotate(25)" fill="#16a34a" stroke="#fef08a" stroke-width="1"/>
+                                <circle cx="-2" cy="0" r="3.5" fill="#ef4444"/>
+                                <circle cx="2" cy="3" r="3" fill="#dc2626"/>
+                            </g>
+
+                            <!-- Top Ribbon -->
+                            <path d="M56 16 Q215 6 374 16 L364 44 Q215 35 66 44 Z" fill="url(#ribbonGrad-hdr)" stroke="url(#goldBorder-hdr)" stroke-width="2.5"/>
+                            <text x="215" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.4" fill="#fef08a" stroke="#450a0a" stroke-width="2.2" paint-order="stroke">
+                                NOEL SALE • ACC REG LIÊN QUÂN
+                            </text>
+
+                            <!-- Main Brand Plate -->
+                            <rect x="46" y="42" width="338" height="58" rx="12" fill="#991b1b" stroke="url(#goldBorder-hdr)" stroke-width="3"/>
+                            <!-- Snow Cap on Top of Plate -->
+                            <path d="M56 42 Q90 48 120 42 Q155 49 190 42 Q230 48 270 42 Q315 49 355 42 L374 42 Q378 42 378 46 L52 46 Q52 42 56 42 Z" fill="#f8fafc" opacity="0.9"/>
+
+                            <text x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="url(#textGold-hdr)" stroke="#14532d" stroke-width="5" paint-order="stroke">
+                                ACCREGGIATOT.SITE
+                            </text>
+
+                            <!-- Santa Hat on Top-Left -->
+                            <g transform="translate(46, 2) rotate(-14)">
+                                <path d="M6 26 Q18 2 34 8 Q26 18 28 26 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                                <rect x="4" y="23" width="26" height="7" rx="3.5" fill="#ffffff"/>
+                                <circle cx="35" cy="9" r="5" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Animated Light Sweep -->
+                            <g clip-path="url(#bannerClip-hdr)">
+                                <rect class="brand-shine" x="0" y="0" width="60" height="120" fill="url(#shineGrad-hdr)"/>
+                            </g>
+
+                            <!-- Twinkling Sparkles -->
+                            <path class="brand-sparkle-1" d="M105 12 L107 17 L112 19 L107 21 L105 26 L103 21 L98 19 L103 17 Z" fill="#fef08a"/>
+                            <path class="brand-sparkle-2" d="M348 14 L350 18 L354 20 L350 22 L348 26 L346 22 L342 20 L346 18 Z" fill="#fef08a"/>
+                            <path class="brand-sparkle-3" d="M215 96 L217 100 L221 102 L217 104 L215 108 L213 104 L209 102 L213 100 Z" fill="#fde047"/>
+                        </svg>
                     </div>
                 </div>
 
                 <nav class="hidden md:flex space-x-1.5 items-center">
-                    <button onclick="switchTab('home')" data-tab="home" class="nav-link active-nav">Trang Chủ</button>
-                    <button onclick="switchTab('recharge')" data-tab="recharge" class="nav-link">Nạp Tiền</button>
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-link active-nav"><i class="fa-solid fa-house mr-1.5 text-cyan-400"></i>Trang Chủ</button>
+                    <button onclick="switchTab('recharge')" data-tab="recharge" class="nav-link"><i class="fa-solid fa-wallet mr-1.5 text-emerald-400"></i>Nạp Tiền</button>
                     <button onclick="switchTab('wheel')" data-tab="wheel" class="nav-link text-amber-300 hover:text-amber-200">
-                        <i class="fa-solid fa-dharmachakra mr-1 text-amber-400"></i>Vòng Quay
+                        <i class="fa-solid fa-dharmachakra mr-1.5 text-amber-400 nav-wheel-spin"></i>Vòng Quay
                     </button>
-                    <button onclick="switchTab('history')" data-tab="history" class="nav-link">Lịch Sử</button>
-                    <button onclick="switchTab('support')" data-tab="support" class="nav-link">Hỗ Trợ</button>
+                    <button onclick="switchTab('history')" data-tab="history" class="nav-link"><i class="fa-solid fa-clock-rotate-left mr-1.5 text-indigo-400"></i>Lịch Sử</button>
+                    <button onclick="switchTab('support')" data-tab="support" class="nav-link"><i class="fa-solid fa-headset mr-1.5 text-rose-400"></i>Hỗ Trợ</button>
                     <button id="nav-manage" onclick="requestAdminAccess('manage-acc')" data-tab="manage-acc" class="hidden bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-500/25 transition">
                         <i class="fa-solid fa-list-check mr-1"></i>Quản Lý Acc
                     </button>
@@ -469,18 +766,25 @@
                 </div>
             </div>
         </div>
+        <div class="xmas-lights" aria-hidden="true">
+            <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+            <span class="xmas-bulb hidden sm:block"></span><span class="xmas-bulb hidden sm:block"></span><span class="xmas-bulb hidden sm:block"></span><span class="xmas-bulb hidden sm:block"></span>
+        </div>
     </header>
 
     <!-- Announcement Bar -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
         <div class="marquee-container">
             <div class="marquee-icon">
-                <i class="fa-solid fa-bolt"></i>
-                <span>Thông báo</span>
+                <i class="fa-solid fa-tree"></i>
+                <span>Noel 2026</span>
             </div>
             <div class="marquee-track">
                 <div class="marquee-content">
-                    ACCREGGIATOT.SITE — SHOP ACC REG LIÊN QUÂN UY TÍN • GIÁ RẺ • GIAO DỊCH TỰ ĐỘNG 24/7 • HỖ TRỢ ZALO 0334671178
+                    🎄 MỪNG GIÁNG SINH 2026 • ACCREGGIATOT.SITE GIẢM GIÁ SỐC • GIAO DỊCH TỰ ĐỘNG 24/7 • QUAY QUÀ NOEL TRÚNG LỚN • ZALO 0334671178 🎅
                 </div>
             </div>
         </div>
@@ -488,35 +792,127 @@
 
     <!-- Mobile Sidebar -->
     <div id="mobile-sidebar" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden transition-opacity">
-        <div class="absolute left-0 top-0 bottom-0 w-72 bg-slate-900 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto border-r border-slate-800">
+        <div class="absolute left-0 top-0 bottom-0 w-76 max-w-[82vw] bg-gradient-to-b from-slate-900 via-[#0a1622] to-slate-950 shadow-2xl flex flex-col justify-between overflow-y-auto border-r border-rose-500/25">
             <div>
-                <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                    <div class="flex items-center gap-2">
-                        <img id="logo-mobile-img" alt="Logo" style="display:none" class="h-9 object-contain">
-                        <div id="fallback-logo-mobile" class="flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center">
-                                <i class="fa-solid fa-gamepad text-white text-sm"></i>
-                            </div>
-                            <span class="font-extrabold text-lg text-white">Acc<span class="text-cyan-400">Reg</span></span>
-                        </div>
+                <div class="header-aurora-bar"></div>
+                <div class="p-5">
+                <div class="flex justify-between items-center mb-5 border-b border-slate-800/80 pb-4">
+                    <div class="flex items-center">
+                        <svg viewBox="0 0 430 116" class="brand-banner-svg h-10 sm:h-12 w-auto max-w-[168px] sm:max-w-[235px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCREGGIATOT.SITE - Giáng Sinh An Lành">
+                            <defs>
+                                <linearGradient id="ribbonGrad-mob" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#15803d"/>
+                                    <stop offset="50%" stop-color="#dc2626"/>
+                                    <stop offset="100%" stop-color="#15803d"/>
+                                </linearGradient>
+                                <linearGradient id="goldBorder-mob" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                                <linearGradient id="textGold-mob" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="38%" stop-color="#fef08a"/>
+                                    <stop offset="100%" stop-color="#facc15"/>
+                                </linearGradient>
+                                <linearGradient id="shineGrad-mob" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                                    <stop offset="50%" stop-color="rgba(255,255,255,0.6)"/>
+                                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                </linearGradient>
+                                <clipPath id="bannerClip-mob">
+                                    <rect x="44" y="10" width="342" height="96" rx="14"/>
+                                </clipPath>
+                            </defs>
+
+                            <!-- Left Snowflake -->
+                            <g class="brand-flower-left" transform="translate(34, 74)">
+                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Right Snowflake -->
+                            <g class="brand-flower-right" transform="translate(396, 74)">
+                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- Holly Leaves Left & Right -->
+                            <g transform="translate(52, 40)">
+                                <ellipse cx="-4" cy="-4" rx="9" ry="5" transform="rotate(-25)" fill="#16a34a" stroke="#fef08a" stroke-width="1"/>
+                                <circle cx="2" cy="0" r="3.5" fill="#ef4444"/>
+                                <circle cx="-2" cy="3" r="3" fill="#dc2626"/>
+                            </g>
+                            <g transform="translate(378, 40)">
+                                <ellipse cx="4" cy="-4" rx="9" ry="5" transform="rotate(25)" fill="#16a34a" stroke="#fef08a" stroke-width="1"/>
+                                <circle cx="-2" cy="0" r="3.5" fill="#ef4444"/>
+                                <circle cx="2" cy="3" r="3" fill="#dc2626"/>
+                            </g>
+
+                            <!-- Top Ribbon -->
+                            <path d="M56 16 Q215 6 374 16 L364 44 Q215 35 66 44 Z" fill="url(#ribbonGrad-mob)" stroke="url(#goldBorder-mob)" stroke-width="2.5"/>
+                            <text x="215" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="13.5" letter-spacing="0.4" fill="#fef08a" stroke="#450a0a" stroke-width="2.2" paint-order="stroke">
+                                NOEL SALE • ACC REG LIÊN QUÂN
+                            </text>
+
+                            <!-- Main Brand Plate -->
+                            <rect x="46" y="42" width="338" height="58" rx="12" fill="#991b1b" stroke="url(#goldBorder-mob)" stroke-width="3"/>
+                            <!-- Snow Cap on Top of Plate -->
+                            <path d="M56 42 Q90 48 120 42 Q155 49 190 42 Q230 48 270 42 Q315 49 355 42 L374 42 Q378 42 378 46 L52 46 Q52 42 56 42 Z" fill="#f8fafc" opacity="0.9"/>
+
+                            <text x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="url(#textGold-mob)" stroke="#14532d" stroke-width="5" paint-order="stroke">
+                                ACCREGGIATOT.SITE
+                            </text>
+
+                            <!-- Santa Hat on Top-Left -->
+                            <g transform="translate(46, 2) rotate(-14)">
+                                <path d="M6 26 Q18 2 34 8 Q26 18 28 26 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                                <rect x="4" y="23" width="26" height="7" rx="3.5" fill="#ffffff"/>
+                                <circle cx="35" cy="9" r="5" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Animated Light Sweep -->
+                            <g clip-path="url(#bannerClip-mob)">
+                                <rect class="brand-shine" x="0" y="0" width="60" height="120" fill="url(#shineGrad-mob)"/>
+                            </g>
+
+                            <!-- Twinkling Sparkles -->
+                            <path class="brand-sparkle-1" d="M105 12 L107 17 L112 19 L107 21 L105 26 L103 21 L98 19 L103 17 Z" fill="#fef08a"/>
+                            <path class="brand-sparkle-2" d="M348 14 L350 18 L354 20 L350 22 L348 26 L346 22 L342 20 L346 18 Z" fill="#fef08a"/>
+                            <path class="brand-sparkle-3" d="M215 96 L217 100 L221 102 L217 104 L215 108 L213 104 L209 102 L213 100 Z" fill="#fde047"/>
+                        </svg>
                     </div>
                     <button id="close-sidebar-btn" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
+                <div class="mb-4 p-3 rounded-2xl bg-gradient-to-r from-rose-500/15 via-amber-500/10 to-emerald-500/15 border border-rose-500/25 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-gifts animate-bounce"></i>
+                    </div>
+                    <div class="text-xs leading-snug">
+                        <div class="font-bold text-white">Giáng Sinh An Lành</div>
+                        <div class="text-slate-400">Giao dịch tự động 24/7</div>
+                    </div>
+                </div>
                 <nav class="space-y-1.5 flex flex-col">
-                    <button onclick="switchTab('home'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-house mr-3 w-5 text-cyan-400"></i>Trang Chủ</button>
-                    <button onclick="switchTab('recharge'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-money-bill-wave mr-3 w-5 text-emerald-400"></i>Nạp Tiền</button>
-                    <button onclick="switchTab('wheel'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-amber-300 hover:bg-amber-500/10 font-bold transition"><i class="fa-solid fa-dharmachakra mr-3 w-5 text-amber-400"></i>Vòng Quay</button>
-                    <button onclick="switchTab('history'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-clock-rotate-left mr-3 w-5 text-indigo-400"></i>Lịch Sử Mua</button>
-                    <button onclick="switchTab('support'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-headset mr-3 w-5 text-sky-400"></i>Hỗ Trợ</button>
-                    <div class="pt-3 mt-3 border-t border-slate-800 space-y-1.5">
-                        <button id="nav-manage-mobile" onclick="requestAdminAccess('manage-acc'); toggleMobileMenu()" class="hidden w-full text-left py-2.5 px-3.5 rounded-xl text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 font-bold"><i class="fa-solid fa-list-check mr-3 w-5"></i>Quản Lý Acc</button>
-                        <button id="nav-admin-mobile" onclick="requestAdminAccess('admin'); toggleMobileMenu()" class="hidden w-full text-left py-2.5 px-3.5 rounded-xl text-rose-300 bg-rose-500/15 hover:bg-rose-500/25 font-bold"><i class="fa-solid fa-screwdriver-wrench mr-3 w-5"></i>Admin Panel</button>
-                        <button id="nav-users-mobile" onclick="requestAdminAccess('users-data'); toggleMobileMenu()" class="hidden w-full text-left py-2.5 px-3.5 rounded-xl text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 font-bold"><i class="fa-solid fa-users mr-3 w-5"></i>Dữ Liệu</button>
+                    <button onclick="switchTab('home'); toggleMobileMenu()" data-tab="home" class="mobile-nav-item active-mobile-nav text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-semibold"><i class="fa-solid fa-house mr-3 w-5 text-cyan-400"></i>Trang Chủ</button>
+                    <button onclick="switchTab('recharge'); toggleMobileMenu()" data-tab="recharge" class="mobile-nav-item text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-semibold"><i class="fa-solid fa-wallet mr-3 w-5 text-emerald-400"></i>Nạp Tiền</button>
+                    <button onclick="switchTab('wheel'); toggleMobileMenu()" data-tab="wheel" class="mobile-nav-item text-left py-2.5 px-3.5 rounded-xl text-amber-300 hover:bg-amber-500/10 font-bold"><i class="fa-solid fa-dharmachakra mr-3 w-5 text-amber-400 nav-wheel-spin"></i>Vòng Quay Noel</button>
+                    <button onclick="switchTab('history'); toggleMobileMenu()" data-tab="history" class="mobile-nav-item text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-semibold"><i class="fa-solid fa-clock-rotate-left mr-3 w-5 text-indigo-400"></i>Lịch Sử Mua</button>
+                    <button onclick="switchTab('support'); toggleMobileMenu()" data-tab="support" class="mobile-nav-item text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800/80 font-semibold"><i class="fa-solid fa-headset mr-3 w-5 text-rose-400"></i>Hỗ Trợ</button>
+                    <div class="pt-3 mt-3 border-t border-slate-800/80 space-y-1.5">
+                        <button id="nav-manage-mobile" onclick="requestAdminAccess('manage-acc'); toggleMobileMenu()" class="hidden mobile-nav-item w-full text-left py-2.5 px-3.5 rounded-xl text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 font-bold"><i class="fa-solid fa-list-check mr-3 w-5"></i>Quản Lý Acc</button>
+                        <button id="nav-admin-mobile" onclick="requestAdminAccess('admin'); toggleMobileMenu()" class="hidden mobile-nav-item w-full text-left py-2.5 px-3.5 rounded-xl text-rose-300 bg-rose-500/15 hover:bg-rose-500/25 font-bold"><i class="fa-solid fa-screwdriver-wrench mr-3 w-5"></i>Admin Panel</button>
+                        <button id="nav-users-mobile" onclick="requestAdminAccess('users-data'); toggleMobileMenu()" class="hidden mobile-nav-item w-full text-left py-2.5 px-3.5 rounded-xl text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 font-bold"><i class="fa-solid fa-users mr-3 w-5"></i>Dữ Liệu</button>
                     </div>
                 </nav>
+                </div>
             </div>
-            <div class="pt-4 border-t border-slate-800 text-xs text-slate-500 text-center">
-                accreggiatot.site © 2026
+            <div class="p-4 border-t border-slate-800/80 text-xs text-slate-400 text-center">
+                🎄 accreggiatot.site © 2026
             </div>
         </div>
     </div>
@@ -526,42 +922,42 @@
         <!-- HOME SECTION -->
         <section id="section-home" class="page-section active">
             <!-- Hero Banner -->
-            <div class="hero-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/80 border border-slate-800 p-6 sm:p-8 mb-7 shadow-2xl">
-                <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="hero-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950/60 to-rose-950/70 border border-rose-500/25 p-6 sm:p-8 mb-7 shadow-2xl">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                     <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Hệ thống giao dịch tự động 24/7
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-snowflake text-sky-300 animate-spin"></i>
+                            Sự Kiện Giáng Sinh 2026 • Giao dịch tự động 24/7
                         </div>
                         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-2.5">
-                            Kho Acc Reg <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Liên Quân</span> Giá Cực Tốt
+                            Săn Acc Reg <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400 shimmer-title">Liên Quân</span> Mùa Giáng Sinh
                         </h1>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-5">
-                            Nhận ngay thông tin Tài Khoản & Mật Khẩu trong mục Lịch Sử ngay sau khi thanh toán. Bảo mật cao, uy tín hàng đầu.
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+                            Nhận ngay thông tin Tài Khoản & Mật Khẩu trong mục Lịch Sử ngay sau khi thanh toán. Ưu đãi Noel cực hấp dẫn!
                         </p>
                         <div class="flex flex-wrap gap-3">
-                            <button onclick="switchTab('recharge')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-900/30 transition flex items-center gap-2">
-                                <i class="fa-solid fa-wallet"></i> Nạp Tiền Ngay
+                            <button onclick="switchTab('recharge')" class="px-5 py-2.5 rounded-xl btn-sheen bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-900/40 transition flex items-center gap-2">
+                                <i class="fa-solid fa-gift"></i> Nạp Tiền Săn Sale
                             </button>
-                            <button onclick="switchTab('wheel')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-sm transition flex items-center gap-2">
-                                <i class="fa-solid fa-dharmachakra"></i> Thử Vòng Quay
+                            <button onclick="switchTab('wheel')" class="px-5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-sleigh"></i> Quay Quà Noel
                             </button>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-                        <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
+                        <div class="trust-card bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
                             <div class="text-cyan-400 text-lg mb-1"><i class="fa-solid fa-bolt"></i></div>
                             <div class="text-xs font-bold text-white">Nhận Acc 3s</div>
                             <div class="text-[11px] text-slate-400">Tự động 100%</div>
                         </div>
-                        <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
+                        <div class="trust-card bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
                             <div class="text-emerald-400 text-lg mb-1"><i class="fa-solid fa-shield-halved"></i></div>
                             <div class="text-xs font-bold text-white">Uy Tín</div>
                             <div class="text-[11px] text-slate-400">Trắng thông tin</div>
                         </div>
-                        <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
+                        <div class="trust-card bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
                             <div class="text-indigo-400 text-lg mb-1"><i class="fa-solid fa-headset"></i></div>
                             <div class="text-xs font-bold text-white">Hỗ Trợ 24/7</div>
                             <div class="text-[11px] text-slate-400">Qua Zalo Admin</div>
@@ -611,7 +1007,7 @@
                 <h3 class="text-xl font-extrabold text-white">Nạp Tiền Vào Tài Khoản</h3>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                <div class="xmas-panel p-6 rounded-2xl shadow-xl">
                     <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
                         <h4 class="font-bold text-lg text-indigo-400 flex items-center gap-2">
                             <i class="fa-solid fa-credit-card"></i> Nạp Thẻ Cào
@@ -646,13 +1042,13 @@
                             <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Số Seri</label>
                             <input type="text" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-mono" placeholder="Nhập số seri">
                         </div>
-                        <button type="button" id="recharge-card-btn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-indigo-900/30">
+                        <button type="button" id="recharge-card-btn" class="btn-sheen w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-indigo-900/30">
                             <i class="fa-solid fa-paper-plane mr-2"></i>Nạp Thẻ Ngay
                         </button>
                     </form>
                 </div>
 
-                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                <div class="xmas-panel p-6 rounded-2xl shadow-xl">
                     <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
                         <h4 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
                             <i class="fa-solid fa-building-columns"></i> Chuyển Khoản Ngân Hàng
@@ -695,11 +1091,11 @@
 
         <!-- WHEEL SECTION -->
         <section id="section-wheel" class="page-section">
-            <div class="bg-slate-900/90 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl max-w-2xl mx-auto text-center">
+            <div class="xmas-panel p-6 sm:p-8 rounded-3xl shadow-2xl max-w-2xl mx-auto text-center">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold mb-3">
                     <i class="fa-solid fa-sparkles"></i> Thử Vận May Mỗi Ngày
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-black mb-1 text-white">Vòng Quay Nhân Phẩm</h3>
+                <h3 class="text-2xl sm:text-3xl font-black mb-1 text-white">Vòng Quay Giáng Sinh 🎄</h3>
                 <p class="text-slate-400 text-sm mb-8">Chi phí mỗi lượt quay: <span class="font-extrabold text-rose-400">10,000đ</span> — Cơ hội trúng tới <span class="text-emerald-400 font-bold">100,000đ</span></p>
                 <div class="wheel-outer mb-8">
                     <div class="wheel-container">
@@ -709,14 +1105,14 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-bold mb-7">
-                    <div class="bg-red-500/10 border border-red-500/25 text-red-300 py-2 px-3 rounded-xl">Đỏ: +0đ</div>
-                    <div class="bg-amber-500/10 border border-amber-500/25 text-amber-300 py-2 px-3 rounded-xl">Vàng: +5,000đ</div>
-                    <div class="bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 py-2 px-3 rounded-xl">Xanh lá: +10,000đ</div>
-                    <div class="bg-blue-500/10 border border-blue-500/25 text-blue-300 py-2 px-3 rounded-xl">Xanh dương: +20,000đ</div>
-                    <div class="bg-purple-500/10 border border-purple-500/25 text-purple-300 py-2 px-3 rounded-xl">Tím: +50,000đ</div>
-                    <div class="bg-pink-500/10 border border-pink-500/25 text-pink-300 py-2 px-3 rounded-xl">Hồng: +100,000đ</div>
+                    <div class="prize-pill bg-red-500/10 border border-red-500/25 text-red-300 py-2 px-3 rounded-xl">Đỏ: +0đ</div>
+                    <div class="prize-pill bg-amber-500/10 border border-amber-500/25 text-amber-300 py-2 px-3 rounded-xl">Vàng: +5,000đ</div>
+                    <div class="prize-pill bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 py-2 px-3 rounded-xl">Xanh lá: +10,000đ</div>
+                    <div class="prize-pill bg-blue-500/10 border border-blue-500/25 text-blue-300 py-2 px-3 rounded-xl">Xanh dương: +20,000đ</div>
+                    <div class="prize-pill bg-purple-500/10 border border-purple-500/25 text-purple-300 py-2 px-3 rounded-xl">Tím: +50,000đ</div>
+                    <div class="prize-pill bg-pink-500/10 border border-pink-500/25 text-pink-300 py-2 px-3 rounded-xl">Hồng: +100,000đ</div>
                 </div>
-                <button id="spin-btn" class="bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 hover:from-indigo-400 hover:to-pink-500 text-white font-black text-base sm:text-lg py-3.5 px-12 rounded-full shadow-xl shadow-purple-900/40 hover:scale-105 active:scale-95 transition transform">
+                <button id="spin-btn" class="btn-sheen bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 hover:from-indigo-400 hover:to-pink-500 text-white font-black text-base sm:text-lg py-3.5 px-12 rounded-full shadow-xl shadow-purple-900/40 hover:scale-105 active:scale-95 transition transform">
                     <i class="fa-solid fa-play mr-2"></i>QUAY NGAY
                 </button>
             </div>
@@ -724,7 +1120,7 @@
 
         <!-- AUTH SECTION -->
         <section id="section-auth" class="page-section">
-            <div class="max-w-md mx-auto bg-slate-900/95 p-8 rounded-3xl border border-slate-800 shadow-2xl">
+            <div class="xmas-panel max-w-md mx-auto p-8 rounded-3xl shadow-2xl">
                 <div class="text-center mb-6">
                     <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-2xl font-black text-white shadow-lg shadow-cyan-900/30">A</div>
                     <h2 class="text-2xl font-extrabold text-white" id="auth-title">Đăng nhập</h2>
@@ -756,7 +1152,7 @@
                     <div id="forgot-password-link-container" class="text-right">
                         <button type="button" onclick="switchTab('forgot')" class="text-xs text-cyan-400 hover:underline font-semibold">Quên mật khẩu?</button>
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-cyan-900/30" id="auth-submit-btn">Đăng nhập</button>
+                    <button type="submit" class="btn-sheen w-full bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-rose-900/30" id="auth-submit-btn">Đăng nhập</button>
                 </form>
                 <div class="mt-6 pt-5 border-t border-slate-800 text-center text-sm text-slate-400">
                     <span id="auth-toggle-text">Chưa có tài khoản?</span>
@@ -767,7 +1163,7 @@
 
         <!-- FORGOT PASSWORD SECTION -->
         <section id="section-forgot" class="page-section">
-            <div class="max-w-md mx-auto bg-slate-900/95 p-8 rounded-3xl border border-slate-800 shadow-2xl">
+            <div class="xmas-panel max-w-md mx-auto p-8 rounded-3xl shadow-2xl">
                 <div class="text-center mb-6">
                     <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-2xl text-indigo-400">
                         <i class="fa-solid fa-key"></i>
@@ -794,7 +1190,7 @@
                 <span class="w-1.5 h-6 bg-gradient-to-b from-indigo-400 to-cyan-500 rounded-full"></span>
                 <h3 class="text-xl font-extrabold text-white">Lịch Sử Mua Hàng</h3>
             </div>
-            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
+            <div class="xmas-panel rounded-2xl overflow-x-auto shadow-xl">
                 <table class="w-full text-left min-w-[650px]">
                     <thead>
                         <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
@@ -813,26 +1209,26 @@
         <!-- SUPPORT SECTION -->
         <section id="section-support" class="page-section">
             <div class="max-w-3xl mx-auto space-y-6">
-                <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl text-center">
+                <div class="xmas-panel p-8 rounded-3xl shadow-2xl text-center">
                     <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 border border-sky-500/30 flex items-center justify-center text-3xl text-sky-400">
-                        <i class="fa-solid fa-headset"></i>
+                        <i class="fa-solid fa-headset animate-bounce"></i>
                     </div>
-                    <h3 class="text-2xl font-black mb-2 text-white">Hỗ Trợ Khách Hàng 24/7</h3>
+                    <h3 class="text-2xl font-black mb-2 text-white">Hỗ Trợ Khách Hàng 24/7 🎄</h3>
                     <p class="mb-6 text-slate-400 text-sm sm:text-base max-w-lg mx-auto">Gặp vấn đề nạp thẻ, lỗi đăng nhập nick hoặc cần tư vấn chọn acc? Liên hệ ngay với Admin để được hỗ trợ nhanh nhất.</p>
-                    <a href="https://zalo.me/0334671178" target="_blank" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white font-bold py-3.5 px-8 rounded-2xl transition shadow-lg shadow-cyan-900/30">
+                    <a href="https://zalo.me/0334671178" target="_blank" class="btn-sheen inline-flex items-center gap-2.5 bg-gradient-to-r from-rose-500 to-red-600 hover:from-blue-400 hover:to-cyan-400 text-white font-bold py-3.5 px-8 rounded-2xl transition shadow-lg shadow-cyan-900/30">
                         <i class="fa-solid fa-comment-dots text-lg"></i> Chat Zalo Admin: 0334671178
                     </a>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="xmas-panel trust-card p-5 rounded-2xl">
                         <div class="text-cyan-400 font-bold text-sm mb-1.5"><i class="fa-solid fa-circle-question mr-1.5"></i>Mua acc xong xem ở đâu?</div>
                         <p class="text-xs text-slate-400 leading-relaxed">Hệ thống tự động chuyển bạn sang mục <strong>Lịch Sử</strong>, tại đó có sẵn TK|MK và nút sao chép nhanh.</p>
                     </div>
-                    <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="xmas-panel trust-card p-5 rounded-2xl">
                         <div class="text-emerald-400 font-bold text-sm mb-1.5"><i class="fa-solid fa-building-columns mr-1.5"></i>Chuyển khoản bao lâu có?</div>
                         <p class="text-xs text-slate-400 leading-relaxed">Tiền sẽ được cộng tự động sau 1–3 phút nếu bạn ghi đúng nội dung chuyển khoản.</p>
                     </div>
-                    <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="xmas-panel trust-card p-5 rounded-2xl">
                         <div class="text-amber-400 font-bold text-sm mb-1.5"><i class="fa-solid fa-shield-check mr-1.5"></i>Cam kết tài khoản</div>
                         <p class="text-xs text-slate-400 leading-relaxed">Tài khoản được kiểm tra kỹ trước khi đăng. Nhớ đổi mật khẩu ngay sau khi nhận nick.</p>
                     </div>
@@ -849,7 +1245,7 @@
                 </div>
                 <div id="manage-stats" class="flex flex-wrap gap-2 text-xs font-bold"></div>
             </div>
-            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
+            <div class="xmas-panel rounded-2xl overflow-x-auto shadow-xl">
                 <table class="w-full text-left min-w-[1000px]">
                     <thead>
                         <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
@@ -871,7 +1267,7 @@
         <!-- ADMIN: PANEL -->
         <section id="section-admin" class="page-section">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                <div class="xmas-panel p-6 rounded-2xl shadow-xl">
                     <h3 class="text-xl font-bold text-rose-400 mb-6 border-b border-slate-800 pb-4"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Đăng Bán Acc</h3>
                     <form id="admin-add-acc-form" class="space-y-4">
                         <div>
@@ -897,7 +1293,7 @@
                     </form>
                 </div>
 
-                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl h-fit">
+                <div class="xmas-panel p-6 rounded-2xl shadow-xl h-fit">
                     <h3 class="text-xl font-bold text-emerald-400 mb-6 border-b border-slate-800 pb-4"><i class="fa-solid fa-money-bill-transfer mr-2"></i>Cộng Tiền Thành Viên</h3>
                     <form id="admin-add-balance-form" class="space-y-4">
                         <div>
@@ -920,7 +1316,7 @@
                 <span class="w-1.5 h-6 bg-sky-500 rounded-full"></span>
                 <h3 class="text-xl font-extrabold text-white">Dữ Liệu Khách Hàng (Chỉ Admin)</h3>
             </div>
-            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
+            <div class="xmas-panel rounded-2xl overflow-x-auto shadow-xl">
                 <table class="w-full text-left min-w-[600px]">
                     <thead>
                         <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
@@ -976,19 +1372,6 @@
         const db = getFirestore(app);
 
 
-        // Load custom logo if hosted alongside image_7.png
-        (function loadHostLogo() {
-            const probe = new Image();
-            probe.onload = () => {
-                const hImg = document.getElementById('logo-header-img');
-                const hFb = document.getElementById('fallback-logo-header');
-                const mImg = document.getElementById('logo-mobile-img');
-                const mFb = document.getElementById('fallback-logo-mobile');
-                if (hImg && hFb) { hImg.src = probe.src; hImg.style.display = 'block'; hFb.classList.add('hidden'); }
-                if (mImg && mFb) { mImg.src = probe.src; mImg.style.display = 'block'; mFb.classList.add('hidden'); }
-            };
-            probe.src = 'image_7.png';
-        })();
 
         let currentUser = null;
         let currentUserData = null;
@@ -1208,6 +1591,9 @@
 
             document.querySelectorAll('header nav .nav-link').forEach(btn => {
                 btn.classList.toggle('active-nav', btn.dataset.tab === tabId);
+            });
+            document.querySelectorAll('#mobile-sidebar .mobile-nav-item[data-tab]').forEach(btn => {
+                btn.classList.toggle('active-mobile-nav', btn.dataset.tab === tabId);
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
@@ -1435,9 +1821,9 @@
                     : `<div class="w-full h-52 bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 flex items-center justify-center relative overflow-hidden"><div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] [background-size:14px_14px]"></div><i class="fa-solid fa-gamepad text-6xl text-white/90 drop-shadow-lg"></i></div>`;
 
                 productList.innerHTML += `
-                    <div class="relative bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden hover:border-cyan-500/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div class="acc-card relative bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden hover:border-rose-500/50 group flex flex-col justify-between">
                         <div class="absolute top-3 left-3 z-10">
-                            <span class="inline-flex items-center gap-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-lg"><i class="fa-solid fa-fire text-[10px]"></i> HOT</span>
+                            <span class="hot-badge-anim inline-flex items-center gap-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-lg"><i class="fa-solid fa-snowflake text-[10px]"></i> NOEL HOT</span>
                         </div>
                         ${badgeHtml}
                         <div>
@@ -1457,7 +1843,7 @@
                             </div>
                         </div>
                         <div class="p-4 pt-2">
-                            <button onclick="buyAccount('${acc.id}')" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-cyan-900/30">
+                            <button onclick="buyAccount('${acc.id}')" class="btn-sheen w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-cyan-900/30">
                                 <i class="fa-solid fa-cart-shopping text-sm"></i> Mua Ngay
                             </button>
                         </div>
@@ -1857,6 +2243,53 @@
                 customAlert("Lỗi khi cộng tiền: " + error.message, 'error');
             }
         });
+
+        // CHRISTMAS FALLING SNOW
+        (function initSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = 0, h = 0, flakes = [];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const count = Math.min(65, Math.max(30, Math.floor(window.innerWidth / 22)));
+            for (let i = 0; i < count; i++) {
+                flakes.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.6 + 1.2,
+                    speedY: Math.random() * 0.9 + 0.45,
+                    speedX: (Math.random() - 0.5) * 0.45,
+                    alpha: Math.random() * 0.55 + 0.3
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                const isLight = document.body.classList.contains('light-mode');
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = isLight ? `rgba(56, 189, 248, ${f.alpha})` : `rgba(255, 255, 255, ${f.alpha})`;
+                    ctx.fill();
+                    f.y += f.speedY;
+                    f.x += f.speedX + Math.sin(f.y * 0.015) * 0.25;
+                    if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+                    if (f.x > w + 5) f.x = -5;
+                    if (f.x < -5) f.x = w + 5;
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
     </script>
 </body>
 </html>
