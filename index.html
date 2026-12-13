@@ -3,437 +3,801 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AccReg - Shop cung cấp acc game</title>
+    <title>AccReg - Shop Cung Cấp Acc Liên Quân Uy Tín</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        .page-section { display: none; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg-primary: #070b14;
+            --bg-surface: #0f172a;
+            --bg-elevated: #1e293b;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+        }
+
+        .hidden { display: none; }
+        body {
+            color: #f1f5f9;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.16), transparent),
+                radial-gradient(ellipse 60% 40% at 85% 10%, rgba(6, 182, 212, 0.12), transparent);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
         .page-section.active { display: block; }
-        
-        .wheel-container { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* NAV ACTIVE STATE */
+        .nav-link {
+            position: relative;
+            padding: 0.45rem 0.85rem;
+            border-radius: 0.65rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .nav-link.active-nav {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+        }
+
+        /* WHEEL */
+        .wheel-outer {
+            position: relative;
+            width: 316px;
+            height: 316px;
+            margin: 0 auto;
+            padding: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(6, 182, 212, 0.35));
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.28), inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        .wheel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            margin: 0 auto;
+        }
         .wheel {
-            width: 100%; height: 100%; border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
             background: conic-gradient(
-                #f87171 0deg 60deg, #fbbf24 60deg 120deg, 
-                #34d399 120deg 180deg, #60a5fa 180deg 240deg, 
-                #a78bfa 240deg 300deg, #f472b6 300deg 360deg
+                #ef4444 0deg 60deg,
+                #f59e0b 60deg 120deg,
+                #10b981 120deg 180deg,
+                #3b82f6 180deg 240deg,
+                #8b5cf6 240deg 300deg,
+                #ec4899 300deg 360deg
             );
-            border: 8px solid #4f46e5;
+            border: 6px solid #0f172a;
             transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
         }
         .wheel-pointer {
-            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-            width: 0; height: 0;
-            border-left: 20px solid transparent; border-right: 20px solid transparent;
-            border-top: 40px solid #e5e7eb; z-index: 10;
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 34px solid #f8fafc;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));
+            z-index: 10;
         }
         .wheel-center {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 60px; height: 60px; background: #1f2937; border-radius: 50%;
-            border: 4px solid #6366f1; display: flex; align-items: center; justify-content: center;
-            font-weight: bold; color: #a5b4fc; z-index: 5;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            color: #e0f2fe;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+            z-index: 5;
         }
 
+        /* SCROLLBAR */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #111827; }
-        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+        ::-webkit-scrollbar-track { background: #070b14; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
+        /* CUSTOM MODAL */
         #custom-modal.show { display: flex !important; }
-        #custom-modal .modal-box { transform: scale(0.9); opacity: 0; transition: all 0.2s ease; }
+        #custom-modal .modal-box { transform: scale(0.92); opacity: 0; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
         #custom-modal.show .modal-box { transform: scale(1); opacity: 1; }
 
-        /* THEME SÁNG */
-        body.light-mode { background-color: #f3f4f6 !important; color: #1f2937 !important; }
-        body.light-mode header { background-color: rgba(255,255,255,0.95) !important; border-color: #e5e7eb !important; }
-        body.light-mode .bg-gray-900, body.light-mode .bg-gray-900\/95 { background-color: #ffffff !important; }
-        body.light-mode .text-white { color: #111827 !important; }
-        body.light-mode .text-gray-300, body.light-mode .text-gray-400 { color: #4b5563 !important; }
-        body.light-mode .border-gray-800, body.light-mode .border-gray-700 { border-color: #e5e7eb !important; }
-        body.light-mode .bg-gray-800 { background-color: #f3f4f6 !important; }
-        body.light-mode #custom-modal .modal-box { background: #ffffff !important; border-color: #e5e7eb !important; }
-        body.light-mode #custom-modal .modal-box h3 { color: #111827 !important; }
-        body.light-mode #custom-modal .modal-box p { color: #4b5563 !important; }
+        /* LIGHT MODE */
+        body.light-mode {
+            background-color: #f1f5f9 !important;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 85% 10%, rgba(6, 182, 212, 0.08), transparent) !important;
+            color: #0f172a !important;
+        }
+        body.light-mode header {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            border-color: #e2e8f0 !important;
+        }
+        body.light-mode .nav-link { color: #475569; }
+        body.light-mode .nav-link:hover { color: #0f172a; background: #f1f5f9; }
+        body.light-mode .nav-link.active-nav { color: #0284c7; background: #e0f2fe; box-shadow: inset 0 0 0 1px #bae6fd; }
+        body.light-mode .bg-slate-900,
+        body.light-mode .bg-slate-900\/90,
+        body.light-mode .bg-slate-900\/80,
+        body.light-mode .bg-gray-900,
+        body.light-mode .bg-gray-900\/95 { background-color: #ffffff !important; }
+        body.light-mode .bg-slate-950,
+        body.light-mode .bg-gray-950 { background-color: #f8fafc !important; }
+        body.light-mode .bg-slate-800,
+        body.light-mode .bg-slate-800\/70,
+        body.light-mode .bg-gray-800,
+        body.light-mode .bg-gray-800\/50,
+        body.light-mode .bg-gray-800\/70 { background-color: #f1f5f9 !important; }
+        body.light-mode .text-white { color: #0f172a !important; }
+        body.light-mode .text-slate-200,
+        body.light-mode .text-slate-300,
+        body.light-mode .text-gray-300,
+        body.light-mode .text-gray-400,
+        body.light-mode .text-slate-400 { color: #475569 !important; }
+        body.light-mode .border-slate-800,
+        body.light-mode .border-slate-700,
+        body.light-mode .border-gray-800,
+        body.light-mode .border-gray-700 { border-color: #e2e8f0 !important; }
+        body.light-mode .hero-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%) !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-mode .marquee-container {
+            background: linear-gradient(90deg, #ffffff, #fef2f2, #ffffff) !important;
+            border-color: #fecaca !important;
+            color: #b91c1c !important;
+        }
+        body.light-mode #custom-modal .modal-box { background: #ffffff !important; border-color: #e2e8f0 !important; }
+        body.light-mode #custom-modal .modal-box h3 { color: #0f172a !important; }
+        body.light-mode #custom-modal .modal-box p { color: #475569 !important; }
+        body.light-mode footer { background-color: #ffffff !important; border-color: #e2e8f0 !important; }
 
         /* WELCOME POPUP */
         #welcome-modal {
-            display: none; position: fixed; inset: 0; z-index: 10000;
-            background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
-            align-items: center; justify-content: center; padding: 16px;
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
         }
         #welcome-modal.show { display: flex; }
         .welcome-box {
-            background: #1f2937; border-radius: 20px; padding: 28px 24px;
-            max-width: 360px; width: 100%; text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.35); border: 1px solid #374151;
-            animation: welcomeIn 0.25s ease;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 24px;
+            padding: 28px 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            animation: welcomeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        body.light-mode .welcome-box { background: #ffffff; border-color: #e5e7eb; box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
-        @keyframes welcomeIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .welcome-title { font-size: 1.25rem; font-weight: 800; color: #f9fafb; margin-bottom: 12px; }
-        body.light-mode .welcome-title { color: #1e3a5f; }
-        .welcome-text { font-size: 0.95rem; color: #d1d5db; line-height: 1.65; margin-bottom: 22px; }
-        body.light-mode .welcome-text { color: #4b5563; }
+        body.light-mode .welcome-box {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        @keyframes welcomeIn { from { transform: scale(0.92) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .welcome-title { font-size: 1.25rem; font-weight: 800; color: #f8fafc; margin-bottom: 10px; }
+        body.light-mode .welcome-title { color: #0f172a; }
+        .welcome-text { font-size: 0.94rem; color: #cbd5e1; line-height: 1.65; margin-bottom: 22px; }
+        body.light-mode .welcome-text { color: #475569; }
         .welcome-ok {
-            background: linear-gradient(to right, #ef4444, #dc2626); color: white; font-weight: 700;
-            padding: 10px 40px; border-radius: 999px; border: none; cursor: pointer; font-size: 1rem;
-            transition: transform 0.15s, opacity 0.15s;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: white;
+            font-weight: 700;
+            padding: 11px 44px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35);
+            transition: transform 0.15s, filter 0.15s;
         }
-        .welcome-ok:hover { transform: scale(1.05); opacity: 0.95; }
+        .welcome-ok:hover { transform: translateY(-1px); filter: brightness(1.08); }
         #welcome-shop-link { color: #38bdf8; font-weight: 700; text-decoration: none; cursor: pointer; }
         #welcome-shop-link:hover { text-decoration: underline; }
 
         /* AVATAR DROPDOWN */
         #user-menu { position: relative; }
         #user-avatar-btn {
-            width: 36px; height: 36px; border-radius: 50%;
+            height: 38px;
+            padding: 0 12px 0 6px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        #user-avatar-btn:hover { border-color: #38bdf8; transform: translateY(-1px); }
+        body.light-mode #user-avatar-btn { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+        .avatar-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
             background: linear-gradient(135deg, #6366f1, #06b6d4);
-            color: white; font-weight: 700; font-size: 14px;
-            display: flex; align-items: center; justify-content: center;
-            border: 2px solid rgba(255,255,255,0.2); cursor: pointer; transition: transform 0.15s;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
         }
-        #user-avatar-btn:hover { transform: scale(1.08); }
         #user-dropdown {
-            display: none; position: absolute; right: 0; top: calc(100% + 8px);
-            width: 240px; background: #1f2937; border: 1px solid #374151;
-            border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); z-index: 100; overflow: hidden;
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            width: 250px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            overflow: hidden;
         }
-        #user-dropdown.show { display: block; }
-        body.light-mode #user-dropdown { background: #ffffff; border-color: #e5e7eb; box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
-        .ud-header { padding: 14px 16px; border-bottom: 1px solid #374151; }
-        body.light-mode .ud-header { border-color: #e5e7eb; }
-        .ud-name { font-weight: 700; color: #f9fafb; font-size: 15px; }
-        body.light-mode .ud-name { color: #111827; }
-        .ud-balance { color: #34d399; font-weight: 600; font-size: 13px; margin-top: 4px; }
+        #user-dropdown.show { display: block; animation: fadeSlideUp 0.18s ease; }
+        body.light-mode #user-dropdown { background: #ffffff; border-color: #e2e8f0; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12); }
+        .ud-header { padding: 14px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+        .ud-name { font-weight: 700; color: #f8fafc; font-size: 14px; }
+        body.light-mode .ud-name { color: #0f172a; }
+        .ud-balance { color: #34d399; font-weight: 700; font-size: 13px; margin-top: 4px; }
         .ud-item {
-            display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px;
-            text-align: left; color: #d1d5db; font-size: 14px; background: transparent;
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 16px;
+            text-align: left; color: #cbd5e1; font-size: 13.5px; font-weight: 500; background: transparent;
             border: none; cursor: pointer; transition: background 0.15s;
         }
-        .ud-item:hover { background: #374151; }
-        body.light-mode .ud-item { color: #374151; }
-        body.light-mode .ud-item:hover { background: #f3f4f6; }
-        .ud-item.logout { color: #f87171; }
-        .ud-item.logout:hover { background: rgba(239,68,68,0.15); }
+        .ud-item:hover { background: rgba(255, 255, 255, 0.06); }
+        body.light-mode .ud-item { color: #334155; }
+        body.light-mode .ud-item:hover { background: #f1f5f9; }
+        .ud-item.logout { color: #f87171; border-top: 1px solid rgba(148, 163, 184, 0.12); }
+        .ud-item.logout:hover { background: rgba(239, 68, 68, 0.12); }
 
         /* MARQUEE NOTIFICATION BAR */
         .marquee-container {
             width: 100%;
             overflow: hidden;
-            background-color: #ef4444; /* Màu đỏ nền giống video */
-            color: #ffffff;
-            padding: 8px 0;
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(249, 115, 22, 0.14), rgba(239, 68, 68, 0.16));
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fecaca;
+            padding: 8px 12px;
             display: flex;
             align-items: center;
             position: relative;
-            z-index: 40;
-            border-radius: 8px; /* Bo góc 2 bên */
-            margin: 10px auto;
-            max-width: 95%; /* Thu hẹp 2 bên một chút cho đẹp */
+            z-index: 30;
+            border-radius: 12px;
+        }
+        .marquee-track {
+            flex: 1;
+            overflow: hidden;
+            margin-left: 10px;
         }
         .marquee-content {
             display: inline-block;
             white-space: nowrap;
             padding-left: 100%;
-            animation: marquee-scroll 18s linear infinite;
-            font-weight: 700; /* Chữ in đậm */
-            font-size: 15px;
-            letter-spacing: 0.5px;
+            animation: marquee-scroll 20s linear infinite;
+            font-weight: 700;
+            font-size: 13.5px;
+            letter-spacing: 0.4px;
         }
-        .marquee-content:hover {
-            animation-play-state: paused;
-        }
+        .marquee-content:hover { animation-play-state: paused; }
         @keyframes marquee-scroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-100%); }
         }
-        /* Icon chuông màu đỏ nền trắng */
         .marquee-icon {
-            background-color: white;
-            color: #ef4444;
-            border-radius: 50%;
-            width: 28px;
-            height: 28px;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 3px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        /* TOAST */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast-item {
+            pointer-events: auto;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
             display: flex;
             align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-            font-size: 14px;
+            gap: 8px;
+            animation: fadeSlideUp 0.2s ease;
         }
+        body.light-mode .toast-item { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
     </style>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+<body class="text-slate-100 min-h-screen flex flex-col">
 
-    <div id="custom-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="modal-box bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
-            <div class="p-5">
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="modal-box bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+            <div class="p-6">
                 <div class="flex items-center gap-3 mb-3">
                     <div id="modal-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-indigo-900/50 text-indigo-300">
                         <i class="fa-solid fa-circle-info"></i>
                     </div>
                     <h3 id="modal-title" class="text-lg font-bold text-white">Thông báo</h3>
                 </div>
-                <p id="modal-message" class="text-gray-400 text-sm mb-4 leading-relaxed"></p>
+                <p id="modal-message" class="text-slate-400 text-sm mb-4 leading-relaxed"></p>
                 <div id="modal-input-container" class="hidden mb-4">
-                    <input id="modal-input" type="text" class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-cyan-500 placeholder-gray-500" placeholder="">
+                    <input id="modal-input" type="text" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-cyan-500 placeholder-slate-500" placeholder="">
                 </div>
                 <div class="flex gap-3">
-                    <button id="modal-cancel" class="flex-1 py-2.5 rounded-xl text-gray-300 bg-gray-800 hover:bg-gray-700 font-medium transition">Hủy</button>
-                    <button id="modal-ok" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white font-bold transition">OK</button>
+                    <button id="modal-cancel" class="flex-1 py-2.5 rounded-xl text-slate-300 bg-slate-800 hover:bg-slate-700 font-semibold transition text-sm">Hủy</button>
+                    <button id="modal-ok" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold transition text-sm shadow-lg shadow-cyan-900/30">OK</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Welcome Popup -->
     <div id="welcome-modal">
         <div class="welcome-box">
-            <div class="welcome-title">🔔 Thông Báo Mới 🔔</div>
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 flex items-center justify-center text-2xl text-cyan-400">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="welcome-title">Thông Báo Mới</div>
             <div class="welcome-text">
                 Chào mừng mọi người đến với website<br>
                 <a href="#" id="welcome-shop-link">accreggiatot.site</a>,<br>
-                là nơi cung cấp <span style="color:#60a5fa">acc reg Liên Quân</span> giá cực tốt ❤️
+                nơi cung cấp <span class="text-cyan-400 font-semibold">acc reg Liên Quân</span> giá cực tốt & tự động 24/7 ❤️
             </div>
-            <button class="welcome-ok" id="welcome-ok-btn">OK</button>
+            <button class="welcome-ok" id="welcome-ok-btn">Khám Phá Ngay</button>
         </div>
     </div>
 
-    <header class="bg-gray-900/95 backdrop-blur-md border-b border-gray-800 sticky top-0 z-50">
+    <!-- Sticky Glass Header -->
+    <header class="bg-slate-900/85 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center gap-3">
-                    <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-indigo-400 focus:outline-none p-1">
-                        <i class="fa-solid fa-bars text-xl"></i>
+                    <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-cyan-400 focus:outline-none p-2 rounded-lg hover:bg-slate-800/70 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
                     </button>
-                    <div class="flex items-center cursor-pointer" onclick="switchTab('home')">
-                        <img src="image_7.png" alt="Logo" class="h-10 sm:h-12 object-contain hover:scale-105 transition-transform duration-200 drop-shadow-sm" onerror="this.style.display='none'; document.getElementById('fallback-logo-header').classList.remove('hidden');">
-                        <div id="fallback-logo-header" class="hidden flex items-center">
-                            <i class="fa-solid fa-gamepad text-2xl text-indigo-400 mr-2"></i>
-                            <span class="font-bold text-xl text-white">Acc<span class="text-indigo-400">Reg</span></span>
+                    <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchTab('home')">
+                        <img id="logo-header-img" alt="Logo" style="display:none" class="h-9 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-200">
+                        <div id="fallback-logo-header" class="flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                                <i class="fa-solid fa-gamepad text-white text-base"></i>
+                            </div>
+                            <div class="leading-tight">
+                                <span class="font-extrabold text-lg tracking-tight text-white">Acc<span class="text-cyan-400">Reg</span></span>
+                                <span class="hidden sm:block text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Liên Quân Store</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-                <nav class="hidden md:flex space-x-6 items-center">
-                    <button onclick="switchTab('home')" class="text-gray-300 hover:text-indigo-400 font-medium transition">Trang Chủ</button>
-                    <button onclick="switchTab('recharge')" class="text-gray-300 hover:text-indigo-400 font-medium transition">Nạp Tiền</button>
-                    <button onclick="switchTab('wheel')" class="text-gray-300 hover:text-red-400 font-medium transition animate-pulse">Vòng Quay</button>
-                    <button onclick="switchTab('history')" class="text-gray-300 hover:text-indigo-400 font-medium transition">Lịch Sử</button>
-                    <button onclick="switchTab('support')" class="text-gray-300 hover:text-indigo-400 font-medium transition">Hỗ Trợ</button>
-                    <button id="nav-manage" onclick="requestAdminAccess('manage-acc')" class="hidden bg-indigo-900/50 text-indigo-300 px-3 py-1 rounded font-bold hover:bg-indigo-800 transition">
-                        <i class="fa-solid fa-list-check mr-1"></i> Quản Lý Acc
+
+                <nav class="hidden md:flex space-x-1.5 items-center">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-link active-nav">Trang Chủ</button>
+                    <button onclick="switchTab('recharge')" data-tab="recharge" class="nav-link">Nạp Tiền</button>
+                    <button onclick="switchTab('wheel')" data-tab="wheel" class="nav-link text-amber-300 hover:text-amber-200">
+                        <i class="fa-solid fa-dharmachakra mr-1 text-amber-400"></i>Vòng Quay
                     </button>
-                    <button id="nav-admin" onclick="requestAdminAccess('admin')" class="hidden bg-red-900/50 text-red-300 px-3 py-1 rounded font-bold hover:bg-red-800 transition">
-                        <i class="fa-solid fa-screwdriver-wrench mr-1"></i> Admin Panel
+                    <button onclick="switchTab('history')" data-tab="history" class="nav-link">Lịch Sử</button>
+                    <button onclick="switchTab('support')" data-tab="support" class="nav-link">Hỗ Trợ</button>
+                    <button id="nav-manage" onclick="requestAdminAccess('manage-acc')" data-tab="manage-acc" class="hidden bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-500/25 transition">
+                        <i class="fa-solid fa-list-check mr-1"></i>Quản Lý Acc
                     </button>
-                    <button id="nav-users" onclick="requestAdminAccess('users-data')" class="hidden bg-blue-900/50 text-blue-300 px-3 py-1 rounded font-bold hover:bg-blue-800 transition">
-                        <i class="fa-solid fa-users mr-1"></i> Dữ Liệu
+                    <button id="nav-admin" onclick="requestAdminAccess('admin')" data-tab="admin" class="hidden bg-rose-500/15 text-rose-300 border border-rose-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-500/25 transition">
+                        <i class="fa-solid fa-screwdriver-wrench mr-1"></i>Admin
+                    </button>
+                    <button id="nav-users" onclick="requestAdminAccess('users-data')" data-tab="users-data" class="hidden bg-sky-500/15 text-sky-300 border border-sky-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-sky-500/25 transition">
+                        <i class="fa-solid fa-users mr-1"></i>Dữ Liệu
                     </button>
                 </nav>
 
                 <div id="user-area" class="flex items-center gap-2 sm:gap-3">
-                    <button id="theme-toggle" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 border border-gray-700 flex items-center justify-center transition" title="Chuyển sáng/tối">
+                    <button id="theme-toggle" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center transition" title="Chuyển sáng/tối">
                         <i class="fa-solid fa-moon text-yellow-400" id="theme-icon"></i>
                     </button>
-                    <button onclick="switchTab('auth')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-bold transition text-sm">Đăng Nhập</button>
+                    <button onclick="switchTab('auth')" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white px-4 py-2 rounded-xl font-bold transition text-sm shadow-lg shadow-indigo-900/30">
+                        Đăng Nhập
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="marquee-container shadow-lg">
-        <div class="absolute left-2 z-10 bg-[#ef4444] px-2">
-            <div class="marquee-icon shadow-sm">
-                <i class="fa-solid fa-bell animate-bounce"></i>
+    <!-- Announcement Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-4">
+        <div class="marquee-container">
+            <div class="marquee-icon">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Thông báo</span>
             </div>
-        </div>
-        <div class="marquee-content ml-8">
-            ACCREGGIATOT.SITE SHOP ACC REG UY TÍN - GIÁ RẺ - CHẤT LƯỢNG
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    ACCREGGIATOT.SITE — SHOP ACC REG LIÊN QUÂN UY TÍN • GIÁ RẺ • GIAO DỊCH TỰ ĐỘNG 24/7 • HỖ TRỢ ZALO 0334671178
+                </div>
+            </div>
         </div>
     </div>
 
-    <div id="mobile-sidebar" class="fixed inset-0 z-50 bg-black bg-opacity-70 hidden transition-opacity">
-        <div class="absolute left-0 top-0 bottom-0 w-72 bg-gray-900 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto border-r border-gray-800">
+    <!-- Mobile Sidebar -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden transition-opacity">
+        <div class="absolute left-0 top-0 bottom-0 w-72 bg-slate-900 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto border-r border-slate-800">
             <div>
-                <div class="flex justify-between items-center mb-6 border-b border-gray-800 pb-4">
-                    <div class="flex items-center">
-                        <img src="image_7.png" alt="Logo" class="h-10 object-contain drop-shadow-sm" onerror="this.style.display='none'; document.getElementById('fallback-logo-mobile').classList.remove('hidden');">
-                        <div id="fallback-logo-mobile" class="hidden flex items-center">
-                            <i class="fa-solid fa-gamepad text-xl text-indigo-400 mr-2"></i>
-                            <span class="font-bold text-lg text-white">Acc<span class="text-indigo-400">Reg</span></span>
+                <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
+                    <div class="flex items-center gap-2">
+                        <img id="logo-mobile-img" alt="Logo" style="display:none" class="h-9 object-contain">
+                        <div id="fallback-logo-mobile" class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center">
+                                <i class="fa-solid fa-gamepad text-white text-sm"></i>
+                            </div>
+                            <span class="font-extrabold text-lg text-white">Acc<span class="text-cyan-400">Reg</span></span>
                         </div>
                     </div>
-                    <button id="close-sidebar-btn" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    <button id="close-sidebar-btn" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800"><i class="fa-solid fa-xmark text-xl"></i></button>
                 </div>
-                <nav class="space-y-2 flex flex-col">
-                    <button onclick="switchTab('home'); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-indigo-400 font-medium"><i class="fa-solid fa-house mr-3 w-5"></i> Trang Chủ</button>
-                    <button onclick="switchTab('recharge'); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-indigo-400 font-medium"><i class="fa-solid fa-money-bill-wave mr-3 w-5"></i> Nạp Tiền</button>
-                    <button onclick="switchTab('wheel'); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg text-red-400 hover:bg-red-900/30 font-bold"><i class="fa-solid fa-dharmachakra mr-3 w-5"></i> Vòng Quay</button>
-                    <button onclick="switchTab('history'); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-indigo-400 font-medium"><i class="fa-solid fa-clock-rotate-left mr-3 w-5"></i> Lịch Sử Mua</button>
-                    <button onclick="switchTab('support'); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-indigo-400 font-medium"><i class="fa-solid fa-headset mr-3 w-5"></i> Hỗ Trợ</button>
-                    <button id="nav-manage-mobile" onclick="requestAdminAccess('manage-acc'); toggleMobileMenu()" class="hidden text-left py-2.5 px-3 rounded-lg text-indigo-300 bg-indigo-900/40 hover:bg-indigo-800 font-bold"><i class="fa-solid fa-list-check mr-3 w-5"></i> Quản Lý Acc</button>
-                    <button id="nav-admin-mobile" onclick="requestAdminAccess('admin'); toggleMobileMenu()" class="hidden text-left py-2.5 px-3 rounded-lg text-red-300 bg-red-900/40 hover:bg-red-800 font-bold"><i class="fa-solid fa-screwdriver-wrench mr-3 w-5"></i> Admin Panel</button>
-                    <button id="nav-users-mobile" onclick="requestAdminAccess('users-data'); toggleMobileMenu()" class="hidden text-left py-2.5 px-3 rounded-lg text-blue-300 bg-blue-900/40 hover:bg-blue-800 font-bold"><i class="fa-solid fa-users mr-3 w-5"></i> Dữ Liệu</button>
+                <nav class="space-y-1.5 flex flex-col">
+                    <button onclick="switchTab('home'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-house mr-3 w-5 text-cyan-400"></i>Trang Chủ</button>
+                    <button onclick="switchTab('recharge'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-money-bill-wave mr-3 w-5 text-emerald-400"></i>Nạp Tiền</button>
+                    <button onclick="switchTab('wheel'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-amber-300 hover:bg-amber-500/10 font-bold transition"><i class="fa-solid fa-dharmachakra mr-3 w-5 text-amber-400"></i>Vòng Quay</button>
+                    <button onclick="switchTab('history'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-clock-rotate-left mr-3 w-5 text-indigo-400"></i>Lịch Sử Mua</button>
+                    <button onclick="switchTab('support'); toggleMobileMenu()" class="text-left py-2.5 px-3.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-cyan-400 font-semibold transition"><i class="fa-solid fa-headset mr-3 w-5 text-sky-400"></i>Hỗ Trợ</button>
+                    <div class="pt-3 mt-3 border-t border-slate-800 space-y-1.5">
+                        <button id="nav-manage-mobile" onclick="requestAdminAccess('manage-acc'); toggleMobileMenu()" class="hidden w-full text-left py-2.5 px-3.5 rounded-xl text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 font-bold"><i class="fa-solid fa-list-check mr-3 w-5"></i>Quản Lý Acc</button>
+                        <button id="nav-admin-mobile" onclick="requestAdminAccess('admin'); toggleMobileMenu()" class="hidden w-full text-left py-2.5 px-3.5 rounded-xl text-rose-300 bg-rose-500/15 hover:bg-rose-500/25 font-bold"><i class="fa-solid fa-screwdriver-wrench mr-3 w-5"></i>Admin Panel</button>
+                        <button id="nav-users-mobile" onclick="requestAdminAccess('users-data'); toggleMobileMenu()" class="hidden w-full text-left py-2.5 px-3.5 rounded-xl text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 font-bold"><i class="fa-solid fa-users mr-3 w-5"></i>Dữ Liệu</button>
+                    </div>
                 </nav>
+            </div>
+            <div class="pt-4 border-t border-slate-800 text-xs text-slate-500 text-center">
+                accreggiatot.site © 2026
             </div>
         </div>
     </div>
 
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
 
+        <!-- HOME SECTION -->
         <section id="section-home" class="page-section active">
-            <h3 class="text-xl font-bold text-white mb-5 flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span> Tài khoản Đang Bán
-            </h3>
+            <!-- Hero Banner -->
+            <div class="hero-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/80 border border-slate-800 p-6 sm:p-8 mb-7 shadow-2xl">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold mb-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Hệ thống giao dịch tự động 24/7
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-2.5">
+                            Kho Acc Reg <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Liên Quân</span> Giá Cực Tốt
+                        </h1>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-5">
+                            Nhận ngay thông tin Tài Khoản & Mật Khẩu trong mục Lịch Sử ngay sau khi thanh toán. Bảo mật cao, uy tín hàng đầu.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="switchTab('recharge')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-900/30 transition flex items-center gap-2">
+                                <i class="fa-solid fa-wallet"></i> Nạp Tiền Ngay
+                            </button>
+                            <button onclick="switchTab('wheel')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-dharmachakra"></i> Thử Vòng Quay
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+                        <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
+                            <div class="text-cyan-400 text-lg mb-1"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="text-xs font-bold text-white">Nhận Acc 3s</div>
+                            <div class="text-[11px] text-slate-400">Tự động 100%</div>
+                        </div>
+                        <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
+                            <div class="text-emerald-400 text-lg mb-1"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="text-xs font-bold text-white">Uy Tín</div>
+                            <div class="text-[11px] text-slate-400">Trắng thông tin</div>
+                        </div>
+                        <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
+                            <div class="text-indigo-400 text-lg mb-1"><i class="fa-solid fa-headset"></i></div>
+                            <div class="text-xs font-bold text-white">Hỗ Trợ 24/7</div>
+                            <div class="text-[11px] text-slate-400">Qua Zalo Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-gradient-to-b from-cyan-400 to-indigo-500 rounded-full"></span>
+                    <h3 class="text-xl font-extrabold text-white">Tài Khoản Đang Bán</h3>
+                    <span id="product-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="relative flex-1 sm:flex-initial min-w-[200px]">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="search-acc-input" type="text" placeholder="Tìm kiếm tài khoản..." class="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    </div>
+                    <select id="filter-price-select" class="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-200 focus:ring-2 focus:ring-cyan-500 outline-none">
+                        <option value="all">Mọi mức giá</option>
+                        <option value="under50">Dưới 50,000đ</option>
+                        <option value="50to200">50,000đ - 200,000đ</option>
+                        <option value="over200">Trên 200,000đ</option>
+                    </select>
+                    <select id="sort-acc-select" class="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-200 focus:ring-2 focus:ring-cyan-500 outline-none">
+                        <option value="default">Mặc định</option>
+                        <option value="price-asc">Giá thấp → cao</option>
+                        <option value="price-desc">Giá cao → thấp</option>
+                    </select>
+                </div>
+            </div>
+
             <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                <p class="text-gray-500 col-span-full text-center py-10">Đang tải dữ liệu...</p>
+                <div class="col-span-full flex flex-col items-center justify-center py-16 text-slate-400">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl text-cyan-400 mb-3"></i>
+                    <p class="text-sm font-medium">Đang tải danh sách tài khoản...</p>
+                </div>
             </div>
         </section>
 
+        <!-- RECHARGE SECTION -->
         <section id="section-recharge" class="page-section">
-            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span> Nạp Tiền Vào Tài Khoản
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 shadow-xl">
-                    <h4 class="font-bold text-lg mb-4 text-indigo-400"><i class="fa-solid fa-credit-card mr-2"></i>Nạp Thẻ Cào (Tự động 5s)</h4>
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-1.5 h-6 bg-gradient-to-b from-emerald-400 to-cyan-500 rounded-full"></span>
+                <h3 class="text-xl font-extrabold text-white">Nạp Tiền Vào Tài Khoản</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                    <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
+                        <h4 class="font-bold text-lg text-indigo-400 flex items-center gap-2">
+                            <i class="fa-solid fa-credit-card"></i> Nạp Thẻ Cào
+                        </h4>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Tự động 5s</span>
+                    </div>
                     <form id="recharge-card-form" class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium mb-1 text-gray-400">Nhà mạng</label>
-                            <select class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none" required>
-                                <option value="VIETTEL">Viettel</option>
-                                <option value="VINAPHONE">Vinaphone</option>
-                                <option value="MOBIFONE">Mobifone</option>
-                            </select>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Nhà mạng</label>
+                                <select class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm" required>
+                                    <option value="VIETTEL">Viettel</option>
+                                    <option value="VINAPHONE">Vinaphone</option>
+                                    <option value="MOBIFONE">Mobifone</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Mệnh giá</label>
+                                <select class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm" required>
+                                    <option value="10000">10,000 VNĐ</option>
+                                    <option value="20000">20,000 VNĐ</option>
+                                    <option value="50000">50,000 VNĐ</option>
+                                    <option value="100000">100,000 VNĐ</option>
+                                </select>
+                            </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1 text-gray-400">Mệnh giá</label>
-                            <select class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none" required>
-                                <option value="10000">10,000 VNĐ</option>
-                                <option value="20000">20,000 VNĐ</option>
-                                <option value="50000">50,000 VNĐ</option>
-                                <option value="100000">100,000 VNĐ</option>
-                            </select>
+                            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Mã thẻ</label>
+                            <input type="text" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-mono" placeholder="Nhập mã thẻ cào">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1 text-gray-400">Mã thẻ</label>
-                            <input type="text" required class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Nhập mã thẻ">
+                            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Số Seri</label>
+                            <input type="text" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-mono" placeholder="Nhập số seri">
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1 text-gray-400">Số Seri</label>
-                            <input type="text" required class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Nhập số seri">
-                        </div>
-                        <button type="button" id="recharge-card-btn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition">Nạp Thẻ Ngay</button>
+                        <button type="button" id="recharge-card-btn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-indigo-900/30">
+                            <i class="fa-solid fa-paper-plane mr-2"></i>Nạp Thẻ Ngay
+                        </button>
                     </form>
                 </div>
-                <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 shadow-xl text-center">
-                    <h4 class="font-bold text-lg mb-4 text-emerald-400"><i class="fa-solid fa-building-columns mr-2"></i>Chuyển Khoản (Tự động 1-3p)</h4>
-                    <p class="text-sm text-gray-400 mb-4">Quét mã QR dưới đây hoặc chuyển khoản theo đúng cú pháp để hệ thống tự động cộng tiền.</p>
-                    <div class="bg-gray-800 p-4 rounded-xl border border-dashed border-gray-700 inline-block mb-4">
-                        <img id="qr-code-img" src="https://img.vietqr.io/image/MB-0354426873-compact2.png?amount=0&addInfo=NAPTIEN&accountName=TRAN%20THE%20HIEN" alt="QR Code" class="mx-auto w-48 h-48 rounded object-contain">
+
+                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                    <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
+                        <h4 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
+                            <i class="fa-solid fa-building-columns"></i> Chuyển Khoản Ngân Hàng
+                        </h4>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Xử lý 1-3 phút</span>
                     </div>
-                    <div class="text-left bg-emerald-950/50 text-emerald-300 p-4 rounded-xl text-sm space-y-2 border border-emerald-800/50">
-                        <p><strong>Ngân hàng:</strong> MB Bank</p>
-                        <p><strong>Số tài khoản:</strong> 0354426873</p>
-                        <p><strong>Chủ tài khoản:</strong> TRAN THE HIEN</p>
-                        <p class="font-mono bg-gray-900 p-2.5 rounded-lg border border-emerald-800/50 mt-2 text-center text-lg font-bold text-red-400">
-                            Nội dung: <span id="bank-syntax">NAPTIEN</span>
-                        </p>
+                    <p class="text-sm text-slate-400 mb-4 text-center">Quét mã VietQR dưới đây hoặc chuyển khoản đúng nội dung để hệ thống tự động cộng tiền.</p>
+                    <div class="flex justify-center mb-5">
+                        <div class="bg-white p-3 rounded-2xl shadow-lg inline-block">
+                            <img id="qr-code-img" src="https://img.vietqr.io/image/MB-0354426873-compact2.png?amount=0&addInfo=NAPTIEN&accountName=TRAN%20THE%20HIEN" alt="QR Code" class="w-44 h-44 rounded-lg object-contain">
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/70 rounded-2xl p-4 text-sm space-y-2.5 border border-slate-700/70">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Ngân hàng:</span>
+                            <span class="font-bold text-white">MB Bank (Quân Đội)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Số tài khoản:</span>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold font-mono text-white">0354426873</span>
+                                <button type="button" onclick="copyText('0354426873', 'Đã sao chép số tài khoản!')" class="text-xs px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-cyan-300 transition"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Chủ tài khoản:</span>
+                            <span class="font-bold text-white">TRAN THE HIEN</span>
+                        </div>
+                        <div class="pt-2 border-t border-slate-700/70 flex items-center justify-between">
+                            <span class="text-slate-400">Nội dung CK:</span>
+                            <div class="flex items-center gap-2">
+                                <span id="bank-syntax" class="font-mono font-extrabold text-rose-400 text-base">NAPTIEN</span>
+                                <button type="button" onclick="copyText(document.getElementById('bank-syntax').innerText, 'Đã sao chép nội dung chuyển khoản!')" class="text-xs px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold transition">Copy</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- WHEEL SECTION -->
         <section id="section-wheel" class="page-section">
-            <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl max-w-2xl mx-auto text-center">
-                <h3 class="text-2xl font-bold mb-2 text-indigo-400">Vòng Quay Nhân Phẩm</h3>
-                <p class="text-gray-400 mb-8">Giá mỗi lượt quay: <span class="font-bold text-red-400">10,000đ</span></p>
-                <div class="wheel-container mb-8">
-                    <div class="wheel-pointer"></div>
-                    <div class="wheel" id="roulette-wheel"></div>
-                    <div class="wheel-center">SPIN</div>
+            <div class="bg-slate-900/90 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl max-w-2xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold mb-3">
+                    <i class="fa-solid fa-sparkles"></i> Thử Vận May Mỗi Ngày
                 </div>
-                <div class="grid grid-cols-3 gap-2 text-xs md:text-sm font-medium text-gray-400 mb-6 bg-gray-800/50 p-4 rounded-xl">
-                    <div class="text-red-400">Đỏ: +0đ</div>
-                    <div class="text-yellow-400">Vàng: +5,000đ</div>
-                    <div class="text-emerald-400">Xanh lá: +10,000đ</div>
-                    <div class="text-blue-400">Xanh dương: +20,000đ</div>
-                    <div class="text-purple-400">Tím: +50,000đ</div>
-                    <div class="text-pink-400">Hồng: +100,000đ</div>
+                <h3 class="text-2xl sm:text-3xl font-black mb-1 text-white">Vòng Quay Nhân Phẩm</h3>
+                <p class="text-slate-400 text-sm mb-8">Chi phí mỗi lượt quay: <span class="font-extrabold text-rose-400">10,000đ</span> — Cơ hội trúng tới <span class="text-emerald-400 font-bold">100,000đ</span></p>
+                <div class="wheel-outer mb-8">
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <div class="wheel" id="roulette-wheel"></div>
+                        <div class="wheel-center">SPIN</div>
+                    </div>
                 </div>
-                <button id="spin-btn" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-extrabold text-lg py-3 px-10 rounded-full shadow-lg hover:scale-105 transition transform">QUAY NGAY</button>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-bold mb-7">
+                    <div class="bg-red-500/10 border border-red-500/25 text-red-300 py-2 px-3 rounded-xl">Đỏ: +0đ</div>
+                    <div class="bg-amber-500/10 border border-amber-500/25 text-amber-300 py-2 px-3 rounded-xl">Vàng: +5,000đ</div>
+                    <div class="bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 py-2 px-3 rounded-xl">Xanh lá: +10,000đ</div>
+                    <div class="bg-blue-500/10 border border-blue-500/25 text-blue-300 py-2 px-3 rounded-xl">Xanh dương: +20,000đ</div>
+                    <div class="bg-purple-500/10 border border-purple-500/25 text-purple-300 py-2 px-3 rounded-xl">Tím: +50,000đ</div>
+                    <div class="bg-pink-500/10 border border-pink-500/25 text-pink-300 py-2 px-3 rounded-xl">Hồng: +100,000đ</div>
+                </div>
+                <button id="spin-btn" class="bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 hover:from-indigo-400 hover:to-pink-500 text-white font-black text-base sm:text-lg py-3.5 px-12 rounded-full shadow-xl shadow-purple-900/40 hover:scale-105 active:scale-95 transition transform">
+                    <i class="fa-solid fa-play mr-2"></i>QUAY NGAY
+                </button>
             </div>
         </section>
 
+        <!-- AUTH SECTION -->
         <section id="section-auth" class="page-section">
-            <div class="max-w-md mx-auto bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl">
+            <div class="max-w-md mx-auto bg-slate-900/95 p-8 rounded-3xl border border-slate-800 shadow-2xl">
                 <div class="text-center mb-6">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-2xl font-black text-white shadow-lg">A</div>
-                    <h2 class="text-2xl font-bold text-white" id="auth-title">Đăng nhập</h2>
-                    <p class="text-gray-400 text-sm mt-1" id="auth-subtitle">Chào mừng bạn quay trở lại accreggiatot.site</p>
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-2xl font-black text-white shadow-lg shadow-cyan-900/30">A</div>
+                    <h2 class="text-2xl font-extrabold text-white" id="auth-title">Đăng nhập</h2>
+                    <p class="text-slate-400 text-sm mt-1" id="auth-subtitle">Chào mừng bạn quay trở lại accreggiatot.site</p>
                 </div>
                 <form id="auth-form" class="space-y-4">
                     <div>
-                        <label id="auth-username-label" class="block text-sm font-medium mb-1.5 text-gray-400">Email hoặc tên người dùng</label>
+                        <label id="auth-username-label" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Email hoặc tên người dùng</label>
                         <div class="relative">
-                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
-                            <input type="text" id="auth-username" required placeholder="Nhập email hoặc tên người dùng" class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                            <input type="text" id="auth-username" required placeholder="Nhập email hoặc tên người dùng" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
                         </div>
                     </div>
                     <div id="auth-email-container" class="hidden">
-                        <label class="block text-sm font-medium mb-1.5 text-gray-400">Địa chỉ Gmail</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Địa chỉ Gmail</label>
                         <div class="relative">
-                            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
-                            <input type="email" id="auth-email" placeholder="Nhập Gmail của bạn (VD: example@gmail.com)" class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                            <input type="email" id="auth-email" placeholder="VD: example@gmail.com" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5 text-gray-400">Mật khẩu</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Mật khẩu</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
-                            <input type="password" id="auth-password" required minlength="6" placeholder="Nhập mật khẩu" class="w-full pl-10 pr-12 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none">
-                            <button type="button" id="toggle-password" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"><i class="fa-solid fa-eye"></i></button>
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                            <input type="password" id="auth-password" required minlength="6" placeholder="Nhập mật khẩu" class="w-full pl-10 pr-12 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
+                            <button type="button" id="toggle-password" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"><i class="fa-solid fa-eye"></i></button>
                         </div>
                     </div>
                     <div id="forgot-password-link-container" class="text-right">
-                        <button type="button" onclick="switchTab('forgot')" class="text-sm text-cyan-400 hover:underline font-medium">Quên mật khẩu?</button>
+                        <button type="button" onclick="switchTab('forgot')" class="text-xs text-cyan-400 hover:underline font-semibold">Quên mật khẩu?</button>
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-cyan-900/30" id="auth-submit-btn">Đăng nhập</button>
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-cyan-900/30" id="auth-submit-btn">Đăng nhập</button>
                 </form>
-                <div class="mt-5 text-center text-sm text-gray-400">
+                <div class="mt-6 pt-5 border-t border-slate-800 text-center text-sm text-slate-400">
                     <span id="auth-toggle-text">Chưa có tài khoản?</span>
-                    <button id="auth-toggle-btn" class="text-cyan-400 font-bold hover:underline">Đăng ký ngay</button>
+                    <button id="auth-toggle-btn" class="text-cyan-400 font-bold hover:underline ml-1">Đăng ký ngay</button>
                 </div>
             </div>
         </section>
 
+        <!-- FORGOT PASSWORD SECTION -->
         <section id="section-forgot" class="page-section">
-            <div class="max-w-md mx-auto bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl">
+            <div class="max-w-md mx-auto bg-slate-900/95 p-8 rounded-3xl border border-slate-800 shadow-2xl">
                 <div class="text-center mb-6">
-                    <h2 class="text-2xl font-bold text-white">Khôi Phục Mật Khẩu</h2>
-                    <p class="text-gray-400 text-sm mt-1">Nhập email để nhận liên kết khôi phục</p>
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-2xl text-indigo-400">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-white">Khôi Phục Mật Khẩu</h2>
+                    <p class="text-slate-400 text-sm mt-1">Nhập Gmail để nhận liên kết đặt lại mật khẩu</p>
                 </div>
                 <form id="forgot-form" class="space-y-4">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5 text-gray-400">Email khôi phục</label>
-                        <input type="email" id="forgot-email" required placeholder="Nhập gmail của bạn" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Email khôi phục</label>
+                        <input type="email" id="forgot-email" required placeholder="Nhập Gmail của bạn" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white font-bold py-3 rounded-xl transition">Gửi Liên Kết Khôi Phục</button>
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-3 rounded-xl transition">Gửi Liên Kết Khôi Phục</button>
                 </form>
-                <div class="mt-4 text-center text-sm">
-                    <button onclick="switchTab('auth')" class="text-cyan-400 font-bold hover:underline">← Quay lại Đăng Nhập</button>
+                <div class="mt-5 text-center text-sm">
+                    <button onclick="switchTab('auth')" class="text-cyan-400 font-bold hover:underline"><i class="fa-solid fa-arrow-left mr-1"></i> Quay lại Đăng Nhập</button>
                 </div>
             </div>
         </section>
 
+        <!-- HISTORY SECTION -->
         <section id="section-history" class="page-section">
-            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span> Lịch Sử Mua Hàng
-            </h3>
-            <div class="bg-gray-900 rounded-2xl border border-gray-800 overflow-x-auto shadow-xl">
-                <table class="w-full text-left min-w-[600px]">
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-1.5 h-6 bg-gradient-to-b from-indigo-400 to-cyan-500 rounded-full"></span>
+                <h3 class="text-xl font-extrabold text-white">Lịch Sử Mua Hàng</h3>
+            </div>
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
+                <table class="w-full text-left min-w-[650px]">
                     <thead>
-                        <tr class="bg-gray-800/70 text-sm border-b border-gray-700 text-gray-300">
+                        <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
                             <th class="p-4">Thời gian</th>
                             <th class="p-4">Tên tài khoản</th>
                             <th class="p-4">Giá</th>
@@ -441,29 +805,54 @@
                             <th class="p-4">Trạng thái</th>
                         </tr>
                     </thead>
-                    <tbody id="history-list" class="text-sm divide-y divide-gray-800"></tbody>
+                    <tbody id="history-list" class="text-sm divide-y divide-slate-800"></tbody>
                 </table>
             </div>
         </section>
 
+        <!-- SUPPORT SECTION -->
         <section id="section-support" class="page-section">
-            <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl max-w-xl mx-auto text-center">
-                <h3 class="text-2xl font-bold mb-4 text-indigo-400">Hỗ Trợ Khách Hàng</h3>
-                <p class="mb-6 text-gray-400">Gặp vấn đề nạp thẻ, lỗi nick hoặc cần tư vấn? Liên hệ ngay với Admin để được giải quyết nhanh nhất.</p>
-                <a href="https://zalo.me/0334671178" target="_blank" class="inline-block bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg">
-                    <i class="fa-solid fa-comment-dots mr-2"></i> Chat Zalo: 0334671178
-                </a>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="bg-slate-900/90 p-8 rounded-3xl border border-slate-800 shadow-2xl text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-sky-500/20 to-cyan-500/20 border border-sky-500/30 flex items-center justify-center text-3xl text-sky-400">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2 text-white">Hỗ Trợ Khách Hàng 24/7</h3>
+                    <p class="mb-6 text-slate-400 text-sm sm:text-base max-w-lg mx-auto">Gặp vấn đề nạp thẻ, lỗi đăng nhập nick hoặc cần tư vấn chọn acc? Liên hệ ngay với Admin để được hỗ trợ nhanh nhất.</p>
+                    <a href="https://zalo.me/0334671178" target="_blank" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white font-bold py-3.5 px-8 rounded-2xl transition shadow-lg shadow-cyan-900/30">
+                        <i class="fa-solid fa-comment-dots text-lg"></i> Chat Zalo Admin: 0334671178
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                        <div class="text-cyan-400 font-bold text-sm mb-1.5"><i class="fa-solid fa-circle-question mr-1.5"></i>Mua acc xong xem ở đâu?</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Hệ thống tự động chuyển bạn sang mục <strong>Lịch Sử</strong>, tại đó có sẵn TK|MK và nút sao chép nhanh.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                        <div class="text-emerald-400 font-bold text-sm mb-1.5"><i class="fa-solid fa-building-columns mr-1.5"></i>Chuyển khoản bao lâu có?</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Tiền sẽ được cộng tự động sau 1–3 phút nếu bạn ghi đúng nội dung chuyển khoản.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                        <div class="text-amber-400 font-bold text-sm mb-1.5"><i class="fa-solid fa-shield-check mr-1.5"></i>Cam kết tài khoản</div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Tài khoản được kiểm tra kỹ trước khi đăng. Nhớ đổi mật khẩu ngay sau khi nhận nick.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- ADMIN: MANAGE ACCOUNTS -->
         <section id="section-manage-acc" class="page-section">
-            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span> Quản Lý Danh Sách Tài Khoản
-            </h3>
-            <div class="bg-gray-900 rounded-2xl border border-gray-800 overflow-x-auto shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
+                    <h3 class="text-xl font-extrabold text-white">Quản Lý Danh Sách Tài Khoản</h3>
+                </div>
+                <div id="manage-stats" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+            </div>
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
                 <table class="w-full text-left min-w-[1000px]">
                     <thead>
-                        <tr class="bg-gray-800/70 text-sm border-b border-gray-700 text-gray-300">
+                        <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
                             <th class="p-4">Tiêu đề Acc</th>
                             <th class="p-4">Giá bán</th>
                             <th class="p-4">Thông tin (TK|MK)</th>
@@ -472,65 +861,69 @@
                             <th class="p-4 text-center">Hành động</th>
                         </tr>
                     </thead>
-                    <tbody id="manage-acc-list" class="text-sm divide-y divide-gray-800">
-                        <tr><td colspan="6" class="p-4 text-center text-gray-500">Đang tải dữ liệu...</td></tr>
+                    <tbody id="manage-acc-list" class="text-sm divide-y divide-slate-800">
+                        <tr><td colspan="6" class="p-4 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
+        <!-- ADMIN: PANEL -->
         <section id="section-admin" class="page-section">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 shadow-xl">
-                    <h3 class="text-xl font-bold text-red-400 mb-6 border-b border-gray-800 pb-4"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Đăng Bán Acc</h3>
+                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                    <h3 class="text-xl font-bold text-rose-400 mb-6 border-b border-slate-800 pb-4"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Đăng Bán Acc</h3>
                     <form id="admin-add-acc-form" class="space-y-4">
                         <div>
-                            <label class="block text-sm font-bold text-gray-300 mb-1">Tiêu đề (VD: Acc LV12 Trắng TT)</label>
-                            <input type="text" id="add-title" required class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Tiêu đề (VD: Acc LV12 Trắng TT)</label>
+                            <input type="text" id="add-title" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-300 mb-1">Giá bán (VNĐ)</label>
-                            <input type="number" id="add-price" required min="0" class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Giá bán (VNĐ)</label>
+                            <input type="number" id="add-price" required min="0" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-300 mb-1">Thông tin Acc (Định dạng TK|MK)</label>
-                            <input type="text" id="add-info" required class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Thông tin Acc (Định dạng TK|MK)</label>
+                            <input type="text" id="add-info" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white font-mono focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-300 mb-1">Ảnh Acc (Tùy chọn)</label>
-                            <input type="file" id="add-image" accept="image/*" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-xl text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-900 file:text-indigo-300 hover:file:bg-indigo-800">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Ảnh Acc (Tùy chọn)</label>
+                            <input type="file" id="add-image" accept="image/*" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 text-sm file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
                             <div id="image-preview-container" class="mt-3 hidden">
-                                <img id="image-preview" src="" alt="Preview" class="w-full h-40 object-cover rounded-xl border border-gray-700">
+                                <img id="image-preview" src="" alt="Preview" class="w-full h-40 object-cover rounded-xl border border-slate-700">
                             </div>
                         </div>
-                        <button type="submit" id="add-acc-submit-btn" class="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold py-3 rounded-xl mt-4 transition">Đăng Bán Lên Shop</button>
+                        <button type="submit" id="add-acc-submit-btn" class="w-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold py-3 rounded-xl mt-4 transition shadow-lg shadow-rose-900/30">Đăng Bán Lên Shop</button>
                     </form>
                 </div>
-                <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 shadow-xl">
-                    <h3 class="text-xl font-bold text-emerald-400 mb-6 border-b border-gray-800 pb-4"><i class="fa-solid fa-money-bill-transfer mr-2"></i>Cộng Tiền Thành Viên</h3>
+
+                <div class="bg-slate-900/90 p-6 rounded-2xl border border-slate-800 shadow-xl h-fit">
+                    <h3 class="text-xl font-bold text-emerald-400 mb-6 border-b border-slate-800 pb-4"><i class="fa-solid fa-money-bill-transfer mr-2"></i>Cộng Tiền Thành Viên</h3>
                     <form id="admin-add-balance-form" class="space-y-4">
                         <div>
-                            <label class="block text-sm font-bold text-gray-300 mb-1">Username hoặc Gmail Khách Hàng</label>
-                            <input type="text" id="add-bal-username" required class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Nhập username hoặc gmail">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Username hoặc Gmail Khách Hàng</label>
+                            <input type="text" id="add-bal-username" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="Nhập username hoặc gmail">
                         </div>
                         <div>
-                            <label class="block text-sm font-bold text-gray-300 mb-1">Số Tiền Cần Cộng (+/-)</label>
-                            <input type="text" id="add-bal-amount" required class="w-full px-4 py-2.5 bg-gray-800 border border-gray-700 rounded-xl text-white font-mono focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="VD: 50.000">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Số Tiền Cần Cộng (+/-)</label>
+                            <input type="text" id="add-bal-amount" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white font-mono focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="VD: 50.000">
                         </div>
-                        <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-3 rounded-xl mt-4 transition">Thực Hiện Cộng Tiền</button>
+                        <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-3 rounded-xl mt-4 transition shadow-lg shadow-emerald-900/30">Thực Hiện Cộng Tiền</button>
                     </form>
                 </div>
             </div>
         </section>
 
+        <!-- ADMIN: USERS DATA -->
         <section id="section-users-data" class="page-section">
-            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-blue-500 rounded-full"></span> Dữ Liệu Khách Hàng (Chỉ Admin)
-            </h3>
-            <div class="bg-gray-900 rounded-2xl border border-gray-800 overflow-x-auto shadow-xl">
+            <div class="flex items-center gap-2.5 mb-6">
+                <span class="w-1.5 h-6 bg-sky-500 rounded-full"></span>
+                <h3 class="text-xl font-extrabold text-white">Dữ Liệu Khách Hàng (Chỉ Admin)</h3>
+            </div>
+            <div class="bg-slate-900/90 rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
                 <table class="w-full text-left min-w-[600px]">
                     <thead>
-                        <tr class="bg-gray-800/70 text-sm border-b border-gray-700 text-gray-300">
+                        <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
                             <th class="p-4">Tên đăng nhập</th>
                             <th class="p-4">Email</th>
                             <th class="p-4">Mật khẩu</th>
@@ -538,20 +931,36 @@
                             <th class="p-4">Quyền</th>
                         </tr>
                     </thead>
-                    <tbody id="users-data-list" class="text-sm divide-y divide-gray-800">
-                        <tr><td colspan="5" class="p-4 text-center text-gray-500">Đang tải dữ liệu...</td></tr>
+                    <tbody id="users-data-list" class="text-sm divide-y divide-slate-800">
+                        <tr><td colspan="5" class="p-4 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
     </main>
 
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-slate-800/80 bg-slate-900/60 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-sm text-white">Acc<span class="text-cyan-400">Reg</span></span>
+                <span>•</span>
+                <span>accreggiatot.site — Shop Acc Liên Quân Tự Động</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="switchTab('home')" class="hover:text-cyan-400 transition">Trang chủ</button>
+                <button onclick="switchTab('recharge')" class="hover:text-cyan-400 transition">Nạp tiền</button>
+                <a href="https://zalo.me/0334671178" target="_blank" class="hover:text-cyan-400 transition">Zalo: 0334671178</a>
+            </div>
+        </div>
+    </footer>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, query, where, doc, getDocs, onSnapshot, addDoc, serverTimestamp, setDoc, updateDoc, deleteDoc, increment, getDoc, orderBy, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, query, where, doc, getDocs, onSnapshot, serverTimestamp, setDoc, updateDoc, increment, getDoc, orderBy, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const ADMIN_SECRET_PASSWORD = "845376"; 
+        const ADMIN_SECRET_PASSWORD = "845376";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBuovkNlYRF_ECaqQEujJ9Lc6gn4ZjCmSA",
@@ -565,18 +974,74 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-        
-        let currentUser = null;
-        let currentUserData = null; 
 
-        // Escape để chống XSS khi chèn dữ liệu do người dùng nhập (username...)
-        // vào innerHTML. Bắt buộc dùng hàm này cho MỌI chuỗi không phải do admin
-        // gõ tay, tránh 1 user đăng ký username chứa mã độc rồi chèn thẳng vào
-        // trang admin xem được (chiếm quyền phiên đăng nhập của admin).
+
+        // Load custom logo if hosted alongside image_7.png
+        (function loadHostLogo() {
+            const probe = new Image();
+            probe.onload = () => {
+                const hImg = document.getElementById('logo-header-img');
+                const hFb = document.getElementById('fallback-logo-header');
+                const mImg = document.getElementById('logo-mobile-img');
+                const mFb = document.getElementById('fallback-logo-mobile');
+                if (hImg && hFb) { hImg.src = probe.src; hImg.style.display = 'block'; hFb.classList.add('hidden'); }
+                if (mImg && mFb) { mImg.src = probe.src; mImg.style.display = 'block'; mFb.classList.add('hidden'); }
+            };
+            probe.src = 'image_7.png';
+        })();
+
+        let currentUser = null;
+        let currentUserData = null;
+        let allAvailableAccounts = [];
+
+        // Safe storage helper
+        function getSavedTheme() {
+            try { return localStorage.getItem('accreg-theme') || 'dark'; } catch { return 'dark'; }
+        }
+        function saveTheme(mode) {
+            try { localStorage.setItem('accreg-theme', mode); } catch {}
+        }
+
+        // Escape HTML (XSS protection)
         function escapeHtml(str) {
             const div = document.createElement('div');
             div.textContent = str ?? '';
             return div.innerHTML;
+        }
+
+        // Toast Notification
+        function showToast(message, iconClass = 'fa-solid fa-circle-check text-emerald-400') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast-item';
+            toast.innerHTML = `<i class="${iconClass}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.2s ease';
+                setTimeout(() => toast.remove(), 220);
+            }, 2400);
+        }
+
+        // Copy helper with execCommand fallback
+        window.copyText = function(text, toastMsg = 'Đã sao chép!') {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+            } else {
+                fallbackCopy(text, toastMsg);
+            }
+        };
+        function fallbackCopy(text, toastMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast(toastMsg); } catch {}
+            ta.remove();
         }
 
         // THEME
@@ -585,29 +1050,30 @@
             if (mode === 'light') {
                 document.body.classList.add('light-mode');
                 if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-amber-500';
-                localStorage.setItem('accreg-theme', 'light');
+                saveTheme('light');
             } else {
                 document.body.classList.remove('light-mode');
                 if (themeIcon) themeIcon.className = 'fa-solid fa-moon text-yellow-400';
-                localStorage.setItem('accreg-theme', 'dark');
+                saveTheme('dark');
             }
         }
-        applyTheme(localStorage.getItem('accreg-theme') || 'dark');
+        applyTheme(getSavedTheme());
 
         function themeBtnHtml() {
             const isLight = document.body.classList.contains('light-mode');
             const iconClass = isLight ? 'fa-solid fa-sun text-amber-500' : 'fa-solid fa-moon text-yellow-400';
-            return `<button id="theme-toggle" class="w-9 h-9 rounded-full bg-gray-800 hover:bg-gray-700 border border-gray-700 flex items-center justify-center transition" title="Chuyển sáng/tối"><i class="${iconClass}" id="theme-icon"></i></button>`;
+            return `<button id="theme-toggle" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center transition" title="Chuyển sáng/tối"><i class="${iconClass}" id="theme-icon"></i></button>`;
         }
         function bindThemeToggle() {
             document.getElementById('theme-toggle')?.addEventListener('click', () => {
                 applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
             });
         }
+        bindThemeToggle();
 
-        // WELCOME
+        // WELCOME POPUP
         const welcomeModal = document.getElementById('welcome-modal');
-        setTimeout(() => welcomeModal?.classList.add('show'), 500);
+        setTimeout(() => welcomeModal?.classList.add('show'), 400);
         document.getElementById('welcome-ok-btn')?.addEventListener('click', () => welcomeModal.classList.remove('show'));
         document.getElementById('welcome-shop-link')?.addEventListener('click', (e) => {
             e.preventDefault();
@@ -622,11 +1088,15 @@
             return `
                 ${themeBtnHtml()}
                 <div id="user-menu">
-                    <button id="user-avatar-btn" title="${safeUsername}">${initial}</button>
+                    <button id="user-avatar-btn" title="${safeUsername}">
+                        <span class="avatar-circle">${initial}</span>
+                        <span class="hidden sm:inline text-emerald-400 font-bold">${Number(balance).toLocaleString()}đ</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </button>
                     <div id="user-dropdown">
                         <div class="ud-header">
                             <div class="ud-name">${safeUsername}</div>
-                            <div class="ud-balance"><i class="fa-solid fa-wallet mr-1"></i>${Number(balance).toLocaleString()}đ</div>
+                            <div class="ud-balance"><i class="fa-solid fa-wallet mr-1.5"></i>${Number(balance).toLocaleString()}đ</div>
                         </div>
                         <button class="ud-item" id="ud-recharge"><i class="fa-solid fa-money-bill-wave w-5 text-emerald-400"></i> Nạp tiền</button>
                         <button class="ud-item" id="ud-history"><i class="fa-solid fa-clock-rotate-left w-5 text-indigo-400"></i> Lịch sử mua hàng</button>
@@ -671,19 +1141,19 @@
                 modalCancel.style.display = showCancel ? 'block' : 'none';
                 if (type === 'success') {
                     modalIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
-                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-emerald-900/50 text-emerald-300';
+                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-emerald-500/20 text-emerald-400';
                 } else if (type === 'error') {
                     modalIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-red-900/50 text-red-300';
+                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-red-500/20 text-red-400';
                 } else if (type === 'warning') {
                     modalIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
-                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-amber-900/50 text-amber-300';
+                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-amber-500/20 text-amber-400';
                 } else if (type === 'prompt') {
                     modalIcon.innerHTML = '<i class="fa-solid fa-key"></i>';
-                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-indigo-900/50 text-indigo-300';
+                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-indigo-500/20 text-indigo-400';
                 } else {
                     modalIcon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
-                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-indigo-900/50 text-indigo-300';
+                    modalIcon.className = 'w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-cyan-500/20 text-cyan-400';
                 }
                 if (showInput) {
                     modalInputContainer.classList.remove('hidden');
@@ -718,34 +1188,43 @@
         window.customConfirm = (msg) => showModal({ title: 'Xác nhận', message: msg, okText: 'Đồng ý', cancelText: 'Hủy', type: 'warning' });
         window.customPrompt = (msg, defaultVal = '') => showModal({ title: 'Nhập thông tin', message: msg, showInput: true, defaultValue: defaultVal, okText: 'OK', cancelText: 'Hủy', type: 'prompt' });
 
+        // MOBILE MENU
         const mobileSidebar = document.getElementById('mobile-sidebar');
-        window.toggleMobileMenu = function() { mobileSidebar.classList.toggle('hidden'); }
+        window.toggleMobileMenu = function() { mobileSidebar.classList.toggle('hidden'); };
         document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
         document.getElementById('close-sidebar-btn').addEventListener('click', toggleMobileMenu);
         mobileSidebar.addEventListener('click', (e) => { if (e.target === mobileSidebar) toggleMobileMenu(); });
 
+        // NAVIGATION
         window.switchTab = function(tabId) {
             const protectedTabs = ['history', 'recharge', 'wheel'];
-            if(protectedTabs.includes(tabId) && !currentUser) {
+            if (protectedTabs.includes(tabId) && !currentUser) {
                 customAlert("Vui lòng đăng nhập để sử dụng tính năng này!", 'warning');
                 return switchTab('auth');
             }
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-            document.getElementById('section-' + tabId).classList.add('active');
+            const target = document.getElementById('section-' + tabId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('header nav .nav-link').forEach(btn => {
+                btn.classList.toggle('active-nav', btn.dataset.tab === tabId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.requestAdminAccess = async function(tabId) {
             const pwd = await customPrompt("Vui lòng nhập mật khẩu quản trị:");
             if (pwd === null) return;
             if (pwd === ADMIN_SECRET_PASSWORD) {
-                if(tabId === 'manage-acc') loadManageAccounts();
-                if(tabId === 'users-data') loadUsersData(); 
+                if (tabId === 'manage-acc') loadManageAccounts();
+                if (tabId === 'users-data') loadUsersData();
                 switchTab(tabId);
             } else {
                 await customAlert("Mật khẩu không chính xác!", 'error');
             }
         };
 
+        // PASSWORD TOGGLE
         document.getElementById('toggle-password')?.addEventListener('click', function() {
             const input = document.getElementById('auth-password');
             const icon = this.querySelector('i');
@@ -753,11 +1232,12 @@
             else { input.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
         });
 
+        // AUTH TOGGLE
         let isLoginMode = true;
         document.getElementById('auth-toggle-btn').addEventListener('click', () => {
             isLoginMode = !isLoginMode;
             document.getElementById('auth-title').innerText = isLoginMode ? "Đăng nhập" : "Tạo tài khoản";
-            document.getElementById('auth-subtitle').innerText = isLoginMode ? "Chào mừng bạn quay trở lại AccReg" : "Tạo tài khoản mới để mua acc";
+            document.getElementById('auth-subtitle').innerText = isLoginMode ? "Chào mừng bạn quay trở lại accreggiatot.site" : "Tạo tài khoản mới để mua acc nhanh chóng";
             document.getElementById('auth-submit-btn').innerText = isLoginMode ? "Đăng nhập" : "Đăng ký";
             document.getElementById('auth-toggle-text').innerText = isLoginMode ? "Chưa có tài khoản?" : "Đã có tài khoản?";
             document.getElementById('auth-toggle-btn').innerText = isLoginMode ? "Đăng ký ngay" : "Đăng nhập";
@@ -800,8 +1280,6 @@
                 } else {
                     const registerEmail = document.getElementById('auth-email').value.trim();
                     if (inputValue.includes('@')) return customAlert("Tên đăng nhập không được chứa ký tự @!", 'warning');
-                    // Chặn ký tự có thể dùng để tạo XSS ngay từ lúc đăng ký (lớp phòng thủ
-                    // thứ nhất). Lớp phòng thủ thứ hai là escapeHtml() khi hiển thị.
                     if (/[<>"'`]/.test(inputValue)) return customAlert("Tên đăng nhập không được chứa các ký tự < > \" ' `", 'warning');
                     const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
                     if (!registerEmail || !gmailRegex.test(registerEmail)) {
@@ -847,8 +1325,8 @@
             const navManageMobile = document.getElementById('nav-manage-mobile');
             const navUsers = document.getElementById('nav-users');
             const navUsersMobile = document.getElementById('nav-users-mobile');
-            
-            const stkVietQR = "0354426873"; 
+
+            const stkVietQR = "0354426873";
             const nganHang = "MB";
             const tenChuTK = "TRAN THE HIEN";
 
@@ -858,7 +1336,7 @@
                     let balance = 0;
                     let username = userEmail.split('@')[0];
                     let isAdmin = false;
-                    if(docSnap.exists()) {
+                    if (docSnap.exists()) {
                         currentUserData = docSnap.data();
                         balance = currentUserData.balance || 0;
                         username = currentUserData.username || username;
@@ -869,21 +1347,20 @@
                         }, { merge: true });
                     }
                     if (isAdmin) {
-                        navAdmin.classList.remove('hidden'); 
+                        navAdmin.classList.remove('hidden');
                         navManage.classList.remove('hidden');
                         navAdminMobile.classList.remove('hidden');
                         navManageMobile.classList.remove('hidden');
-                        if(navUsers) navUsers.classList.remove('hidden');
-                        if(navUsersMobile) navUsersMobile.classList.remove('hidden');
+                        if (navUsers) navUsers.classList.remove('hidden');
+                        if (navUsersMobile) navUsersMobile.classList.remove('hidden');
                     } else {
-                        navAdmin.classList.add('hidden'); 
+                        navAdmin.classList.add('hidden');
                         navManage.classList.add('hidden');
                         navAdminMobile.classList.add('hidden');
                         navManageMobile.classList.add('hidden');
-                        if(navUsers) navUsers.classList.add('hidden');
-                        if(navUsersMobile) navUsersMobile.classList.add('hidden');
+                        if (navUsers) navUsers.classList.add('hidden');
+                        if (navUsersMobile) navUsersMobile.classList.add('hidden');
                     }
-                    // Avatar + dropdown (username được escapeHtml() trước khi chèn)
                     userArea.innerHTML = userMenuHtml(username, balance);
                     bindThemeToggle();
                     bindUserMenu();
@@ -893,15 +1370,15 @@
                 });
                 loadHistory();
             } else {
-                navAdmin.classList.add('hidden'); 
+                navAdmin.classList.add('hidden');
                 navManage.classList.add('hidden');
                 navAdminMobile.classList.add('hidden');
                 navManageMobile.classList.add('hidden');
-                if(navUsers) navUsers.classList.add('hidden');
-                if(navUsersMobile) navUsersMobile.classList.add('hidden');
+                if (navUsers) navUsers.classList.add('hidden');
+                if (navUsersMobile) navUsersMobile.classList.add('hidden');
                 userArea.innerHTML = `
                     ${themeBtnHtml()}
-                    <button onclick="switchTab('auth')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg font-bold transition text-sm">Đăng Nhập</button>
+                    <button onclick="switchTab('auth')" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white px-4 py-2 rounded-xl font-bold transition text-sm shadow-lg shadow-indigo-900/30">Đăng Nhập</button>
                 `;
                 bindThemeToggle();
                 document.getElementById('bank-syntax').innerText = "NAPTIEN";
@@ -909,70 +1386,117 @@
             }
         });
 
-        onSnapshot(query(collection(db, "accounts"), where("status", "==", "available")), (snapshot) => {
+        // PRODUCT RENDER + SEARCH/FILTER/SORT
+        function renderProductList() {
             const productList = document.getElementById('product-list');
+            const countBadge = document.getElementById('product-count-badge');
+            const keyword = (document.getElementById('search-acc-input')?.value || '').trim().toLowerCase();
+            const priceFilter = document.getElementById('filter-price-select')?.value || 'all';
+            const sortType = document.getElementById('sort-acc-select')?.value || 'default';
+
+            let filtered = allAvailableAccounts.filter(item => {
+                const titleMatch = (item.title || '').toLowerCase().includes(keyword);
+                const p = Number(item.price || 0);
+                let priceMatch = true;
+                if (priceFilter === 'under50') priceMatch = p < 50000;
+                else if (priceFilter === '50to200') priceMatch = p >= 50000 && p <= 200000;
+                else if (priceFilter === 'over200') priceMatch = p > 200000;
+                return titleMatch && priceMatch;
+            });
+
+            if (sortType === 'price-asc') filtered.sort((a, b) => Number(a.price) - Number(b.price));
+            else if (sortType === 'price-desc') filtered.sort((a, b) => Number(b.price) - Number(a.price));
+
+            if (countBadge) countBadge.textContent = filtered.length;
             productList.innerHTML = '';
-            if (snapshot.empty) return productList.innerHTML = '<p class="text-gray-500 col-span-full text-center py-16">Hiện chưa có tài khoản nào được bán.</p>';
-            snapshot.forEach((docSnap) => {
-                const acc = docSnap.data();
+
+            if (filtered.length === 0) {
+                productList.innerHTML = `
+                    <div class="col-span-full bg-slate-900/70 border border-slate-800 rounded-2xl py-14 text-center">
+                        <i class="fa-solid fa-box-open text-4xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-400 font-medium">Không tìm thấy tài khoản phù hợp.</p>
+                    </div>`;
+                return;
+            }
+
+            filtered.forEach((acc) => {
                 const safeTitle = escapeHtml(acc.title);
                 const discountPercent = acc.discount_percent || 0;
                 const soldCount = acc.sold_count || 0;
                 const stockLeft = acc.stock_left || 1;
                 let originalPrice = acc.price;
                 if (discountPercent > 0 && discountPercent < 100) originalPrice = Math.round(acc.price / (1 - (discountPercent / 100)));
-                else if (discountPercent === 100) originalPrice = acc.price * 2; 
-                const badgeHtml = discountPercent > 0 
-                    ? `<div class="absolute top-3 right-3 z-10"><span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">-${discountPercent}%</span></div>` : '';
-                const imageHtml = acc.imageUrl 
-                    ? `<img src="${acc.imageUrl}" alt="Ảnh acc" class="w-full h-56 sm:h-64 object-cover rounded-t-2xl group-hover:scale-105 transition-transform duration-300">` 
-                    : `<div class="w-full h-56 sm:h-64 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-t-2xl flex items-center justify-center"><i class="fa-solid fa-gamepad text-6xl text-white/90"></i></div>`;
+                else if (discountPercent === 100) originalPrice = acc.price * 2;
+
+                const badgeHtml = discountPercent > 0
+                    ? `<div class="absolute top-3 right-3 z-10"><span class="bg-rose-600/95 backdrop-blur text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow-lg">-${discountPercent}%</span></div>` : '';
+                const imageHtml = acc.imageUrl
+                    ? `<img src="${acc.imageUrl}" alt="Ảnh acc" class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300">`
+                    : `<div class="w-full h-52 bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 flex items-center justify-center relative overflow-hidden"><div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] [background-size:14px_14px]"></div><i class="fa-solid fa-gamepad text-6xl text-white/90 drop-shadow-lg"></i></div>`;
+
                 productList.innerHTML += `
-                    <div class="relative bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-900/30 transition-all duration-300 group flex flex-col justify-between">
+                    <div class="relative bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden hover:border-cyan-500/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-950/50 transition-all duration-300 group flex flex-col justify-between">
                         <div class="absolute top-3 left-3 z-10">
-                            <span class="inline-flex items-center gap-1 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-fire text-[10px]"></i> Hot</span>
+                            <span class="inline-flex items-center gap-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-lg"><i class="fa-solid fa-fire text-[10px]"></i> HOT</span>
                         </div>
                         ${badgeHtml}
                         <div>
-                            <div class="overflow-hidden bg-gray-950">${imageHtml}</div>
+                            <div class="overflow-hidden bg-slate-950">${imageHtml}</div>
                             <div class="p-4">
-                                <span class="inline-block text-[11px] font-medium text-indigo-300 bg-indigo-900/40 px-2.5 py-0.5 rounded-md mb-2">Acc Liên Quân</span>
-                                <h4 class="font-bold text-white text-base leading-snug line-clamp-2 mb-3" title="${safeTitle}">${safeTitle}</h4>
-                                <div class="flex items-center justify-between text-xs text-gray-400 mb-4 pb-3 border-b border-gray-800">
-                                    <span class="flex items-center gap-1"><i class="fa-solid fa-star text-yellow-400 text-[11px]"></i><span class="text-yellow-400 font-medium">5.0</span></span>
-                                    <span>Đã bán ${soldCount}</span>
-                                    <span class="flex items-center gap-1 font-medium text-gray-300"><i class="fa-solid fa-box text-indigo-400"></i> Còn ${stockLeft}</span>
+                                <span class="inline-block text-[11px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-0.5 rounded-md mb-2">Acc Liên Quân</span>
+                                <h4 class="font-bold text-white text-base leading-snug line-clamp-2 mb-3 min-h-[2.75rem]" title="${safeTitle}">${safeTitle}</h4>
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-4 pb-3 border-b border-slate-800">
+                                    <span class="flex items-center gap-1"><i class="fa-solid fa-star text-amber-400 text-[11px]"></i><span class="text-amber-400 font-bold">5.0</span></span>
+                                    <span>Đã bán <strong class="text-slate-200">${soldCount}</strong></span>
+                                    <span class="flex items-center gap-1 font-semibold text-emerald-400"><i class="fa-solid fa-box text-[11px]"></i> Còn ${stockLeft}</span>
                                 </div>
-                                <div class="flex items-baseline gap-2 mb-4">
-                                    <span class="text-2xl font-extrabold text-cyan-400">${Number(acc.price).toLocaleString()}đ</span>
-                                    <span class="text-sm text-gray-500 line-through">${originalPrice.toLocaleString()}đ</span>
+                                <div class="flex items-baseline gap-2 mb-1">
+                                    <span class="text-2xl font-black text-cyan-400">${Number(acc.price).toLocaleString()}đ</span>
+                                    ${discountPercent > 0 ? `<span class="text-xs text-slate-500 line-through">${originalPrice.toLocaleString()}đ</span>` : ''}
                                 </div>
                             </div>
                         </div>
-                        <div class="p-4 pt-0">
-                            <button onclick="buyAccount('${docSnap.id}')" class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-cyan-900/30">
-                                <i class="fa-solid fa-cart-shopping text-sm"></i> Mua ngay
+                        <div class="p-4 pt-2">
+                            <button onclick="buyAccount('${acc.id}')" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-cyan-900/30">
+                                <i class="fa-solid fa-cart-shopping text-sm"></i> Mua Ngay
                             </button>
                         </div>
                     </div>
                 `;
             });
+        }
+
+        document.getElementById('search-acc-input')?.addEventListener('input', renderProductList);
+        document.getElementById('filter-price-select')?.addEventListener('change', renderProductList);
+        document.getElementById('sort-acc-select')?.addEventListener('change', renderProductList);
+
+        onSnapshot(query(collection(db, "accounts"), where("status", "==", "available")), (snapshot) => {
+            allAvailableAccounts = [];
+            snapshot.forEach((docSnap) => {
+                allAvailableAccounts.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            renderProductList();
+        }, () => {
+            const productList = document.getElementById('product-list');
+            if (productList) {
+                productList.innerHTML = '<p class="text-slate-400 col-span-full text-center py-12">Không thể tải dữ liệu tài khoản lúc này.</p>';
+            }
         });
 
         window.buyAccount = async function(accId) {
             if (!currentUser) return switchTab('auth');
             const confirmBuy = await customConfirm("Bạn có chắc chắn muốn mua tài khoản này?");
-            if(!confirmBuy) return;
+            if (!confirmBuy) return;
             const accRef = doc(db, "accounts", accId);
             const userRef = doc(db, "users", currentUser.uid);
             try {
                 await runTransaction(db, async (transaction) => {
                     const accSnap = await transaction.get(accRef);
                     const userSnap = await transaction.get(userRef);
-                    if(!accSnap.exists() || accSnap.data().status !== "available") throw new Error("SOLD_OUT");
+                    if (!accSnap.exists() || accSnap.data().status !== "available") throw new Error("SOLD_OUT");
                     const price = accSnap.data().price;
                     const balance = userSnap.data().balance || 0;
-                    if(balance < price) throw new Error("INSUFFICIENT_BALANCE");
+                    if (balance < price) throw new Error("INSUFFICIENT_BALANCE");
                     const buyerEmail = userSnap.data().email || currentUser.email;
                     transaction.update(userRef, { balance: increment(-price) });
                     transaction.update(accRef, {
@@ -982,39 +1506,44 @@
                 await customAlert("Mua thành công! Vui lòng vào Lịch Sử Mua để xem Tài Khoản / Mật Khẩu.", 'success');
                 switchTab('history');
             } catch (error) {
-                if(error.message === "SOLD_OUT") customAlert("Tài khoản này đã bị người khác mua mất hoặc không tồn tại!", 'error');
-                else if(error.message === "INSUFFICIENT_BALANCE") customAlert("Số dư của bạn không đủ. Vui lòng nạp thêm tiền!", 'warning');
+                if (error.message === "SOLD_OUT") customAlert("Tài khoản này đã bị người khác mua mất hoặc không tồn tại!", 'error');
+                else if (error.message === "INSUFFICIENT_BALANCE") customAlert("Số dư của bạn không đủ. Vui lòng nạp thêm tiền!", 'warning');
                 else customAlert("Đã xảy ra lỗi khi mua: " + error.message, 'error');
             }
         };
 
         let isSpinning = false;
         document.getElementById('spin-btn').addEventListener('click', async () => {
-            if(!currentUser) return switchTab('auth');
-            if(isSpinning) return;
+            if (!currentUser) return switchTab('auth');
+            if (isSpinning) return;
             const spinCost = 10000;
             const userRef = doc(db, "users", currentUser.uid);
             const userSnap = await getDoc(userRef);
-            if(userSnap.data().balance < spinCost) return customAlert("Bạn cần ít nhất 10,000đ để tham gia vòng quay!", 'warning');
+            if (userSnap.data().balance < spinCost) return customAlert("Bạn cần ít nhất 10,000đ để tham gia vòng quay!", 'warning');
             isSpinning = true;
+            const spinBtn = document.getElementById('spin-btn');
+            spinBtn.disabled = true;
+            spinBtn.classList.add('opacity-60', 'cursor-not-allowed');
             await updateDoc(userRef, { balance: increment(-spinCost) });
             const prizes = [0, 5000, 10000, 20000, 50000, 100000];
             const rand = Math.random();
-            let prizeIndex = 0; 
-            if(rand > 0.6) prizeIndex = 1; 
-            if(rand > 0.85) prizeIndex = 2; 
-            if(rand > 0.95) prizeIndex = 3; 
-            if(rand > 0.98) prizeIndex = 4; 
-            if(rand > 0.995) prizeIndex = 5; 
+            let prizeIndex = 0;
+            if (rand > 0.6) prizeIndex = 1;
+            if (rand > 0.85) prizeIndex = 2;
+            if (rand > 0.95) prizeIndex = 3;
+            if (rand > 0.98) prizeIndex = 4;
+            if (rand > 0.995) prizeIndex = 5;
             const totalDegree = 360 * 5 + prizeIndex * 60 + 30;
             const wheel = document.getElementById('roulette-wheel');
             wheel.style.transform = `rotate(${totalDegree}deg)`;
             setTimeout(async () => {
                 isSpinning = false;
+                spinBtn.disabled = false;
+                spinBtn.classList.remove('opacity-60', 'cursor-not-allowed');
                 wheel.style.transition = 'none';
                 wheel.style.transform = `rotate(${prizeIndex * 60 + 30}deg)`;
                 setTimeout(() => wheel.style.transition = 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)', 50);
-                if(prizes[prizeIndex] > 0) {
+                if (prizes[prizeIndex] > 0) {
                     await updateDoc(userRef, { balance: increment(prizes[prizeIndex]) });
                     customAlert(`Chúc mừng! Bạn đã quay trúng ${prizes[prizeIndex].toLocaleString()}đ!`, 'success');
                 } else {
@@ -1024,33 +1553,38 @@
         });
 
         function loadHistory() {
-            if(!currentUser) return;
+            if (!currentUser) return;
             const historyList = document.getElementById('history-list');
             onSnapshot(query(collection(db, "accounts"), where("buyer_uid", "==", currentUser.uid)), (snapshot) => {
                 historyList.innerHTML = '';
-                if(snapshot.empty) return historyList.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-gray-500">Bạn chưa mua tài khoản nào.</td></tr>`;
+                if (snapshot.empty) return historyList.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-500">Bạn chưa mua tài khoản nào.</td></tr>`;
                 snapshot.forEach(docSnap => {
                     const acc = docSnap.data();
                     let dateStr = "Vừa xong";
-                    if(acc.sold_at) {
+                    if (acc.sold_at) {
                         const d = acc.sold_at.toDate();
-                        dateStr = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} ${d.getDate().toString().padStart(2, '0')}/${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getFullYear()}`;
+                        dateStr = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} ${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1).toString().padStart(2, '0')}/${d.getFullYear()}`;
                     }
                     const rowId = `secret-${docSnap.id}`;
                     historyList.innerHTML += `
-                        <tr class="hover:bg-gray-800/50 transition">
-                            <td class="p-4 whitespace-nowrap text-gray-400">${dateStr}</td>
-                            <td class="p-4 font-medium text-white">${escapeHtml(acc.title)}</td>
-                            <td class="p-4 text-red-400 font-bold">${Number(acc.price).toLocaleString()}đ</td>
-                            <td class="p-4"><input type="text" id="${rowId}" readonly value="Đang tải..." class="bg-gray-800 px-2 py-1 border border-gray-700 rounded w-full outline-none text-sm font-mono cursor-text text-gray-200" onclick="this.select()"></td>
-                            <td class="p-4 text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i>Thành công</td>
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="p-4 whitespace-nowrap text-slate-400 text-xs">${dateStr}</td>
+                            <td class="p-4 font-semibold text-white">${escapeHtml(acc.title)}</td>
+                            <td class="p-4 text-rose-400 font-bold">${Number(acc.price).toLocaleString()}đ</td>
+                            <td class="p-4">
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="${rowId}" readonly value="Đang tải..." class="bg-slate-800 px-3 py-1.5 border border-slate-700 rounded-lg w-full outline-none text-xs font-mono cursor-text text-slate-200" onclick="this.select()">
+                                    <button type="button" onclick="copyText(document.getElementById('${rowId}').value, 'Đã sao chép TK|MK!')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold shrink-0 transition">Copy</button>
+                                </div>
+                            </td>
+                            <td class="p-4"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold"><i class="fa-solid fa-check"></i>Thành công</span></td>
                         </tr>`;
                     getDoc(doc(db, "account_secrets", docSnap.id)).then(secretSnap => {
                         const el = document.getElementById(rowId);
-                        if(el) el.value = secretSnap.exists() ? secretSnap.data().account_info : "(không có dữ liệu)";
+                        if (el) el.value = secretSnap.exists() ? secretSnap.data().account_info : "(không có dữ liệu)";
                     }).catch(() => {
                         const el = document.getElementById(rowId);
-                        if(el) el.value = "(lỗi tải thông tin)";
+                        if (el) el.value = "(lỗi tải thông tin)";
                     });
                 });
             });
@@ -1058,48 +1592,62 @@
 
         function loadManageAccounts() {
             const manageList = document.getElementById('manage-acc-list');
+            const statsEl = document.getElementById('manage-stats');
             onSnapshot(query(collection(db, "accounts"), orderBy("created_at", "desc")), (snapshot) => {
                 manageList.innerHTML = '';
-                if(snapshot.empty) return manageList.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-500">Không có tài khoản nào.</td></tr>`;
+                let total = 0, avail = 0, sold = 0;
+                if (snapshot.empty) {
+                    if (statsEl) statsEl.innerHTML = '';
+                    return manageList.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Không có tài khoản nào.</td></tr>`;
+                }
                 snapshot.forEach(docSnap => {
                     const acc = docSnap.data();
+                    total++;
+                    if (acc.status === 'sold') sold++; else avail++;
                     const accId = docSnap.id;
                     const discount = acc.discount_percent || 0;
                     const soldCount = acc.sold_count || 0;
                     const stockLeft = acc.stock_left || 1;
-                    let statusHtml = '<span class="px-2 py-1 bg-emerald-900/50 text-emerald-300 text-xs font-bold rounded">Đang bán</span>';
+                    let statusHtml = '<span class="px-2.5 py-1 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold rounded-full">Đang bán</span>';
                     let buyerInfoHtml = '';
                     if (acc.status === "sold") {
                         let dateStr = "";
-                        if(acc.sold_at) {
+                        if (acc.sold_at) {
                             const d = acc.sold_at.toDate();
-                            dateStr = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} ${d.getDate().toString().padStart(2, '0')}/${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getFullYear()}`;
+                            dateStr = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} ${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1).toString().padStart(2, '0')}/${d.getFullYear()}`;
                         }
-                        statusHtml = `<span class="px-2 py-1 bg-red-900/50 text-red-300 text-xs font-bold rounded">Đã bán</span>`;
-                        buyerInfoHtml = `<div class="mt-1 text-xs text-gray-400"><div><i class="fa-solid fa-user mr-1"></i>${escapeHtml(acc.buyer_email || 'Không rõ')}</div><div><i class="fa-regular fa-clock mr-1"></i>${dateStr}</div></div>`;
+                        statusHtml = `<span class="px-2.5 py-1 bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold rounded-full">Đã bán</span>`;
+                        buyerInfoHtml = `<div class="mt-1.5 text-xs text-slate-400 space-y-0.5"><div><i class="fa-solid fa-user mr-1"></i>${escapeHtml(acc.buyer_email || 'Không rõ')}</div><div><i class="fa-regular fa-clock mr-1"></i>${dateStr}</div></div>`;
                     }
                     manageList.innerHTML += `
-                        <tr class="hover:bg-gray-800/50 transition">
-                            <td class="p-4 font-medium text-white">${escapeHtml(acc.title)}</td>
-                            <td class="p-4 font-bold text-red-400">${Number(acc.price).toLocaleString()}đ</td>
-                            <td class="p-4"><button onclick="viewSecret('${accId}')" class="text-cyan-400 hover:underline text-sm font-mono"><i class="fa-solid fa-eye mr-1"></i>Xem TK|MK</button></td>
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="p-4 font-semibold text-white">${escapeHtml(acc.title)}</td>
+                            <td class="p-4 font-bold text-rose-400">${Number(acc.price).toLocaleString()}đ</td>
+                            <td class="p-4"><button onclick="viewSecret('${accId}')" class="text-cyan-400 hover:underline text-xs font-mono font-bold"><i class="fa-solid fa-eye mr-1"></i>Xem TK|MK</button></td>
                             <td class="p-4">${statusHtml}${buyerInfoHtml}</td>
-                            <td class="p-4 text-xs text-gray-400 space-y-1">
+                            <td class="p-4 text-xs text-slate-400 space-y-1">
                                 <div>Giảm: <span class="text-orange-400 font-bold">${discount}%</span></div>
                                 <div>Đã bán: <span class="text-emerald-400 font-bold">${soldCount}</span></div>
                                 <div>Còn lại: <span class="text-cyan-400 font-bold"><i class="fa-solid fa-box text-xs mr-1"></i>${stockLeft}</span></div>
                             </td>
-                            <td class="p-4 text-center grid grid-cols-3 sm:grid-cols-4 gap-1">
+                            <td class="p-4 text-center grid grid-cols-3 sm:grid-cols-4 gap-1.5">
                                 <button onclick="updateTitle('${accId}', '${acc.title.replace(/'/g, "\\'")}')" class="bg-indigo-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-500 transition" title="Sửa Tiêu Đề"><i class="fa-solid fa-heading"></i></button>
                                 <button onclick="updateInfo('${accId}')" class="bg-amber-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-amber-500 transition" title="Sửa Thông Tin"><i class="fa-solid fa-key"></i></button>
                                 <button onclick="updatePrice('${accId}', ${acc.price})" class="bg-blue-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-500 transition" title="Sửa Giá"><i class="fa-solid fa-tag"></i></button>
-                                <button onclick="updateStats('${accId}', 'discount_percent', ${discount}, 'Nhập % giảm giá (VD: 50)')" class="bg-orange-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-orange-500 transition" title="Sửa % Giảm Giá"><i class="fa-solid fa-percent"></i></button>
+                                <button onclick="updateStats('${accId}', 'discount_percent', ${discount}, 'Nhập % giảm giá, ví dụ 50')" class="bg-orange-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-orange-500 transition" title="Sửa % Giảm Giá"><i class="fa-solid fa-percent"></i></button>
                                 <button onclick="updateStats('${accId}', 'sold_count', ${soldCount}, 'Nhập số lượng đã bán')" class="bg-emerald-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-500 transition" title="Sửa Đã Bán"><i class="fa-solid fa-chart-simple"></i></button>
                                 <button onclick="updateStats('${accId}', 'stock_left', ${stockLeft}, 'Nhập số lượng còn lại')" class="bg-cyan-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-cyan-500 transition" title="Sửa Còn Lại"><i class="fa-solid fa-box-open"></i></button>
-                                <button onclick="deleteAccount('${accId}')" class="bg-red-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-red-500 transition col-span-3 sm:col-span-1" title="Xóa"><i class="fa-solid fa-trash"></i></button>
+                                <button onclick="deleteAccount('${accId}')" class="bg-rose-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-500 transition col-span-3 sm:col-span-1" title="Xóa"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>`;
                 });
+                if (statsEl) {
+                    statsEl.innerHTML = `
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Tổng: ${total}</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Đang bán: ${avail}</span>
+                        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Đã bán: ${sold}</span>
+                    `;
+                }
             });
         }
 
@@ -1107,19 +1655,19 @@
             const usersDataList = document.getElementById('users-data-list');
             onSnapshot(collection(db, "users"), (snapshot) => {
                 usersDataList.innerHTML = '';
-                if(snapshot.empty) return usersDataList.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-gray-500">Chưa có khách hàng nào.</td></tr>`;
+                if (snapshot.empty) return usersDataList.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Chưa có khách hàng nào.</td></tr>`;
                 snapshot.forEach(docSnap => {
                     const userData = docSnap.data();
-                    const passwordDisplay = userData.password_hint 
-                        ? `<span class="font-mono text-red-400">${escapeHtml(userData.password_hint)}</span>` 
-                        : '<span class="text-gray-500 italic">[Đã mã hóa Firebase]</span>';
-                    const roleBadge = userData.role === 'admin' 
-                        ? '<span class="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs font-bold rounded">Admin</span>' 
-                        : '<span class="px-2 py-1 bg-gray-700 text-gray-300 text-xs font-bold rounded">User</span>';
+                    const passwordDisplay = userData.password_hint
+                        ? `<span class="font-mono text-rose-400">${escapeHtml(userData.password_hint)}</span>`
+                        : '<span class="text-slate-500 italic">[Đã mã hóa Firebase]</span>';
+                    const roleBadge = userData.role === 'admin'
+                        ? '<span class="px-2.5 py-1 bg-purple-500/15 text-purple-300 border border-purple-500/30 text-xs font-bold rounded-full">Admin</span>'
+                        : '<span class="px-2.5 py-1 bg-slate-700 text-slate-300 text-xs font-bold rounded-full">User</span>';
                     usersDataList.innerHTML += `
-                        <tr class="hover:bg-gray-800/50 transition">
-                            <td class="p-4 font-medium text-white">${escapeHtml(userData.username || 'N/A')}</td>
-                            <td class="p-4 text-gray-400">${escapeHtml(userData.email)}</td>
+                        <tr class="hover:bg-slate-800/40 transition">
+                            <td class="p-4 font-semibold text-white">${escapeHtml(userData.username || 'N/A')}</td>
+                            <td class="p-4 text-slate-400">${escapeHtml(userData.email)}</td>
                             <td class="p-4 text-sm">${passwordDisplay}</td>
                             <td class="p-4 font-bold text-emerald-400">${Number(userData.balance || 0).toLocaleString()}đ</td>
                             <td class="p-4">${roleBadge}</td>
@@ -1138,7 +1686,7 @@
         };
 
         window.deleteAccount = async function(accId) {
-            if(!(await customConfirm("Bạn có chắc chắn muốn xóa tài khoản này khỏi shop không?"))) return;
+            if (!(await customConfirm("Bạn có chắc chắn muốn xóa tài khoản này khỏi shop không?"))) return;
             try {
                 const batch = writeBatch(db);
                 batch.delete(doc(db, "accounts", accId));
@@ -1150,9 +1698,9 @@
 
         window.updatePrice = async function(accId, currentPrice) {
             const newPriceStr = await customPrompt("Nhập giá tiền mới (VNĐ):", currentPrice);
-            if(newPriceStr === null) return;
+            if (newPriceStr === null) return;
             const newPrice = Number(newPriceStr);
-            if(isNaN(newPrice) || newPrice < 0) return customAlert("Vui lòng nhập một số hợp lệ!", 'error');
+            if (isNaN(newPrice) || newPrice < 0) return customAlert("Vui lòng nhập một số hợp lệ!", 'error');
             try {
                 await updateDoc(doc(db, "accounts", accId), { price: newPrice });
                 customAlert("Cập nhật giá thành công!", 'success');
@@ -1161,8 +1709,8 @@
 
         window.updateTitle = async function(accId, currentTitle) {
             const newTitle = await customPrompt("Nhập tiêu đề mới:", currentTitle);
-            if(newTitle === null) return;
-            if(newTitle.trim() === "") return customAlert("Tiêu đề không được để trống!", 'error');
+            if (newTitle === null) return;
+            if (newTitle.trim() === "") return customAlert("Tiêu đề không được để trống!", 'error');
             try {
                 await updateDoc(doc(db, "accounts", accId), { title: newTitle.trim() });
                 customAlert("Cập nhật tiêu đề thành công!", 'success');
@@ -1173,11 +1721,11 @@
             let currentInfo = "";
             try {
                 const secretSnap = await getDoc(doc(db, "account_secrets", accId));
-                if(secretSnap.exists()) currentInfo = secretSnap.data().account_info || "";
-            } catch (error) {}
+                if (secretSnap.exists()) currentInfo = secretSnap.data().account_info || "";
+            } catch {}
             const newInfo = await customPrompt("Nhập thông tin tài khoản mới (Định dạng TK|MK):", currentInfo);
-            if(newInfo === null) return;
-            if(newInfo.trim() === "") return customAlert("Thông tin tài khoản không được để trống!", 'error');
+            if (newInfo === null) return;
+            if (newInfo.trim() === "") return customAlert("Thông tin tài khoản không được để trống!", 'error');
             try {
                 await setDoc(doc(db, "account_secrets", accId), { account_info: newInfo.trim() }, { merge: true });
                 customAlert("Cập nhật thông tin tài khoản thành công!", 'success');
@@ -1186,10 +1734,10 @@
 
         window.updateStats = async function(accId, fieldName, currentValue, promptMsg) {
             const newValStr = await customPrompt(promptMsg, currentValue);
-            if(newValStr === null) return;
+            if (newValStr === null) return;
             const newVal = Number(newValStr);
-            if(isNaN(newVal) || newVal < 0) return customAlert("Vui lòng nhập một số hợp lệ lớn hơn hoặc bằng 0!", 'error');
-            if(fieldName === 'discount_percent' && newVal > 100) return customAlert("% giảm giá không được vượt quá 100!", 'error');
+            if (isNaN(newVal) || newVal < 0) return customAlert("Vui lòng nhập một số hợp lệ lớn hơn hoặc bằng 0!", 'error');
+            if (fieldName === 'discount_percent' && newVal > 100) return customAlert("% giảm giá không được vượt quá 100!", 'error');
             try {
                 const updateData = {}; updateData[fieldName] = newVal;
                 await updateDoc(doc(db, "accounts", accId), updateData);
@@ -1215,10 +1763,10 @@
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
-                reader.onload = function (event) {
+                reader.onload = function(event) {
                     const img = new Image();
                     img.src = event.target.result;
-                    img.onload = function () {
+                    img.onload = function() {
                         let width = img.width, height = img.height;
                         if (width > maxWidth || height > maxHeight) {
                             if (width / height > maxWidth / maxHeight) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
@@ -1263,8 +1811,8 @@
                     await customAlert("Đăng bán thành công!", 'success');
                     e.target.reset();
                     document.getElementById('image-preview-container').classList.add('hidden');
-                } catch (error) { 
-                    customAlert("Lỗi: " + error.message, 'error'); 
+                } catch (error) {
+                    customAlert("Lỗi: " + error.message, 'error');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.innerText = "Đăng Bán Lên Shop";
@@ -1272,7 +1820,7 @@
             }
             if (imageFile) {
                 try { await saveToFirestore(await resizeAndCompressImage(imageFile)); }
-                catch (error) {
+                catch {
                     customAlert("Có lỗi khi nén và xử lý ảnh!", 'error');
                     submitBtn.disabled = false;
                     submitBtn.innerText = "Đăng Bán Lên Shop";
@@ -1280,7 +1828,7 @@
             } else await saveToFirestore(null);
         });
 
-        document.getElementById('add-bal-amount').addEventListener('input', function (e) {
+        document.getElementById('add-bal-amount').addEventListener('input', function(e) {
             let val = e.target.value;
             const isNegative = val.startsWith('-');
             let rawValue = val.replace(/\D/g, '');
@@ -1295,7 +1843,7 @@
             if (isNaN(amountToAdd) || amountToAdd === 0) return customAlert("Vui lòng nhập số tiền hợp lệ!", 'error');
             try {
                 const usersRef = collection(db, "users");
-                const q = inputVal.includes('@') 
+                const q = inputVal.includes('@')
                     ? query(usersRef, where("email", "==", inputVal))
                     : query(usersRef, where("username", "==", inputVal));
                 const querySnapshot = await getDocs(q);
