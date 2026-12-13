@@ -256,7 +256,7 @@
         .welcome-text { font-size: 0.94rem; color: #cbd5e1; line-height: 1.65; margin-bottom: 22px; }
         body.light-mode .welcome-text { color: #475569; }
         .welcome-ok {
-            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            background: linear-gradient(135deg, #ef4444, #dc2626);
             color: white;
             font-weight: 700;
             padding: 11px 44px;
@@ -264,7 +264,7 @@
             border: none;
             cursor: pointer;
             font-size: 0.95rem;
-            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
             transition: transform 0.15s, filter 0.15s;
         }
         .welcome-ok:hover { transform: translateY(-1px); filter: brightness(1.08); }
@@ -308,8 +308,8 @@
             right: 0;
             top: calc(100% + 10px);
             width: 250px;
-            background: #0f172a;
-            border: 1px solid #334155;
+            background: linear-gradient(160deg, #0f172a 0%, #1b121b 100%);
+            border: 1px solid rgba(248, 113, 113, 0.3);
             border-radius: 18px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
             z-index: 100;
@@ -415,6 +415,14 @@
         .brand-sparkle-2 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 2.1s ease-in-out infinite 0.5s; }
         .brand-sparkle-3 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 1.9s ease-in-out infinite 1s; }
         .brand-shine { animation: shineSweep 3.4s ease-in-out infinite; }
+        @keyframes bannerTextLTR {
+            0% { transform: translateX(-340px); }
+            100% { transform: translateX(340px); }
+        }
+        .banner-marquee-ltr {
+            animation: bannerTextLTR 5.5s linear infinite;
+        }
+
 
 
         /* RICH TOOLBAR & UI MICRO-ANIMATIONS */
@@ -601,7 +609,8 @@
 
     <!-- Custom Modal -->
     <div id="custom-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="modal-box bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+        <div class="modal-box xmas-panel rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+            <div class="header-aurora-bar"></div>
             <div class="p-6">
                 <div class="flex items-center gap-3 mb-3">
                     <div id="modal-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg bg-indigo-900/50 text-indigo-300">
@@ -615,7 +624,7 @@
                 </div>
                 <div class="flex gap-3">
                     <button id="modal-cancel" class="flex-1 py-2.5 rounded-xl text-slate-300 bg-slate-800 hover:bg-slate-700 font-semibold transition text-sm">Hủy</button>
-                    <button id="modal-ok" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold transition text-sm shadow-lg shadow-cyan-900/30">OK</button>
+                    <button id="modal-ok" class="btn-sheen flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold transition text-sm shadow-lg shadow-rose-900/30">OK</button>
                 </div>
             </div>
         </div>
@@ -647,7 +656,7 @@
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                     <div class="flex items-center cursor-pointer group" onclick="switchTab('home')">
-                        <svg viewBox="0 0 430 116" class="brand-banner-svg h-10 sm:h-12 w-auto max-w-[168px] sm:max-w-[235px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCREGGIATOT.SITE - Giáng Sinh An Lành">
+                        <svg viewBox="0 0 430 116" class="brand-banner-svg h-10 sm:h-12 w-auto max-w-[172px] sm:max-w-[240px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCREGGIATOT.SITE - Giáng Sinh An Lành">
                             <defs>
                                 <linearGradient id="ribbonGrad-hdr" x1="0%" y1="0%" x2="100%" y2="0%">
                                     <stop offset="0%" stop-color="#15803d"/>
@@ -672,22 +681,29 @@
                                 <clipPath id="bannerClip-hdr">
                                     <rect x="44" y="10" width="342" height="96" rx="14"/>
                                 </clipPath>
+                                <clipPath id="textPlateClip-hdr">
+                                    <rect x="52" y="44" width="326" height="54" rx="10"/>
+                                </clipPath>
                             </defs>
 
-                            <!-- Left Snowflake -->
-                            <g class="brand-flower-left" transform="translate(34, 74)">
-                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            <!-- Left Snowflake (outer translate, inner spin) -->
+                            <g transform="translate(26, 72)">
+                                <g class="brand-flower-left">
+                                    <line x1="0" y1="-16" x2="0" y2="16" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="-8" x2="14" y2="8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="8" x2="14" y2="-8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                                </g>
                             </g>
 
-                            <!-- Right Snowflake -->
-                            <g class="brand-flower-right" transform="translate(396, 74)">
-                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            <!-- Right Snowflake (outer translate, inner spin) -->
+                            <g transform="translate(404, 72)">
+                                <g class="brand-flower-right">
+                                    <line x1="0" y1="-16" x2="0" y2="16" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="-8" x2="14" y2="8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="8" x2="14" y2="-8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                                </g>
                             </g>
 
                             <!-- Holly Leaves Left & Right -->
@@ -713,15 +729,18 @@
                             <!-- Snow Cap on Top of Plate -->
                             <path d="M56 42 Q90 48 120 42 Q155 49 190 42 Q230 48 270 42 Q315 49 355 42 L374 42 Q378 42 378 46 L52 46 Q52 42 56 42 Z" fill="#f8fafc" opacity="0.9"/>
 
-                            <text x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="url(#textGold-hdr)" stroke="#14532d" stroke-width="5" paint-order="stroke">
-                                ACCREGGIATOT.SITE
-                            </text>
+                            <!-- Left-to-Right Scrolling Brand Name -->
+                            <g clip-path="url(#textPlateClip-hdr)">
+                                <text class="banner-marquee-ltr" x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-0.4" fill="url(#textGold-hdr)" stroke="#14532d" stroke-width="5" paint-order="stroke">
+                                    ACCREGGIATOT.SITE
+                                </text>
+                            </g>
 
                             <!-- Santa Hat on Top-Left -->
-                            <g transform="translate(46, 2) rotate(-14)">
-                                <path d="M6 26 Q18 2 34 8 Q26 18 28 26 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
-                                <rect x="4" y="23" width="26" height="7" rx="3.5" fill="#ffffff"/>
-                                <circle cx="35" cy="9" r="5" fill="#ffffff"/>
+                            <g transform="translate(48, 4) rotate(-12)">
+                                <path d="M6 24 Q18 3 32 8 Q24 17 26 24 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                                <rect x="4" y="21" width="24" height="6.5" rx="3.2" fill="#ffffff"/>
+                                <circle cx="33" cy="9" r="4.5" fill="#ffffff"/>
                             </g>
 
                             <!-- Animated Light Sweep -->
@@ -760,7 +779,7 @@
                     <button id="theme-toggle" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center transition" title="Chuyển sáng/tối">
                         <i class="fa-solid fa-moon text-yellow-400" id="theme-icon"></i>
                     </button>
-                    <button onclick="switchTab('auth')" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white px-4 py-2 rounded-xl font-bold transition text-sm shadow-lg shadow-indigo-900/30">
+                    <button onclick="switchTab('auth')" class="btn-sheen bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white px-4 py-2 rounded-xl font-bold transition text-sm shadow-lg shadow-rose-900/30">
                         Đăng Nhập
                     </button>
                 </div>
@@ -976,15 +995,15 @@
                 <div class="flex flex-wrap items-center gap-2.5">
                     <div class="relative flex-1 sm:flex-initial min-w-[200px]">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input id="search-acc-input" type="text" placeholder="Tìm kiếm tài khoản..." class="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-cyan-500 outline-none">
+                        <input id="search-acc-input" type="text" placeholder="Tìm kiếm tài khoản..." class="w-full pl-9 pr-3 py-2 bg-slate-900/90 border border-rose-500/25 rounded-xl text-sm text-white placeholder-slate-400 focus:ring-2 focus:ring-rose-500 outline-none">
                     </div>
-                    <select id="filter-price-select" class="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-200 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <select id="filter-price-select" class="px-3 py-2 bg-slate-900/90 border border-rose-500/25 rounded-xl text-sm text-slate-200 focus:ring-2 focus:ring-rose-500 outline-none">
                         <option value="all">Mọi mức giá</option>
                         <option value="under50">Dưới 50,000đ</option>
                         <option value="50to200">50,000đ - 200,000đ</option>
                         <option value="over200">Trên 200,000đ</option>
                     </select>
-                    <select id="sort-acc-select" class="px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-slate-200 focus:ring-2 focus:ring-cyan-500 outline-none">
+                    <select id="sort-acc-select" class="px-3 py-2 bg-slate-900/90 border border-rose-500/25 rounded-xl text-sm text-slate-200 focus:ring-2 focus:ring-rose-500 outline-none">
                         <option value="default">Mặc định</option>
                         <option value="price-asc">Giá thấp → cao</option>
                         <option value="price-desc">Giá cao → thấp</option>
@@ -1176,7 +1195,7 @@
                         <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Email khôi phục</label>
                         <input type="email" id="forgot-email" required placeholder="Nhập Gmail của bạn" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-3 rounded-xl transition">Gửi Liên Kết Khôi Phục</button>
+                    <button type="submit" class="btn-sheen w-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold py-3 rounded-xl transition">Gửi Liên Kết Khôi Phục</button>
                 </form>
                 <div class="mt-5 text-center text-sm">
                     <button onclick="switchTab('auth')" class="text-cyan-400 font-bold hover:underline"><i class="fa-solid fa-arrow-left mr-1"></i> Quay lại Đăng Nhập</button>
@@ -1663,6 +1682,7 @@
                         querySnapshot.forEach((doc) => { userEmailToLogin = doc.data().email; });
                     }
                     await signInWithEmailAndPassword(auth, userEmailToLogin, password);
+                    await customAlert("Đăng nhập thành công! Chào mừng bạn đến với accreggiatot.site 🎄", 'success');
                 } else {
                     const registerEmail = document.getElementById('auth-email').value.trim();
                     if (inputValue.includes('@')) return customAlert("Tên đăng nhập không được chứa ký tự @!", 'warning');
@@ -1764,7 +1784,7 @@
                 if (navUsersMobile) navUsersMobile.classList.add('hidden');
                 userArea.innerHTML = `
                     ${themeBtnHtml()}
-                    <button onclick="switchTab('auth')" class="bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white px-4 py-2 rounded-xl font-bold transition text-sm shadow-lg shadow-indigo-900/30">Đăng Nhập</button>
+                    <button onclick="switchTab('auth')" class="btn-sheen bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white px-4 py-2 rounded-xl font-bold transition text-sm shadow-lg shadow-rose-900/30">Đăng Nhập</button>
                 `;
                 bindThemeToggle();
                 document.getElementById('bank-syntax').innerText = "NAPTIEN";
@@ -1821,7 +1841,7 @@
                     : `<div class="w-full h-52 bg-gradient-to-br from-indigo-600 via-indigo-700 to-cyan-700 flex items-center justify-center relative overflow-hidden"><div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] [background-size:14px_14px]"></div><i class="fa-solid fa-gamepad text-6xl text-white/90 drop-shadow-lg"></i></div>`;
 
                 productList.innerHTML += `
-                    <div class="acc-card relative bg-slate-900/90 rounded-2xl border border-slate-800 overflow-hidden hover:border-rose-500/50 group flex flex-col justify-between">
+                    <div class="acc-card xmas-panel relative rounded-2xl overflow-hidden hover:border-rose-500/60 group flex flex-col justify-between">
                         <div class="absolute top-3 left-3 z-10">
                             <span class="hot-badge-anim inline-flex items-center gap-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-lg"><i class="fa-solid fa-snowflake text-[10px]"></i> NOEL HOT</span>
                         </div>
@@ -1829,7 +1849,7 @@
                         <div>
                             <div class="overflow-hidden bg-slate-950">${imageHtml}</div>
                             <div class="p-4">
-                                <span class="inline-block text-[11px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-0.5 rounded-md mb-2">Acc Liên Quân</span>
+                                <span class="inline-block text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-md mb-2">🎄 Acc Liên Quân</span>
                                 <h4 class="font-bold text-white text-base leading-snug line-clamp-2 mb-3 min-h-[2.75rem]" title="${safeTitle}">${safeTitle}</h4>
                                 <div class="flex items-center justify-between text-xs text-slate-400 mb-4 pb-3 border-b border-slate-800">
                                     <span class="flex items-center gap-1"><i class="fa-solid fa-star text-amber-400 text-[11px]"></i><span class="text-amber-400 font-bold">5.0</span></span>
@@ -1837,13 +1857,13 @@
                                     <span class="flex items-center gap-1 font-semibold text-emerald-400"><i class="fa-solid fa-box text-[11px]"></i> Còn ${stockLeft}</span>
                                 </div>
                                 <div class="flex items-baseline gap-2 mb-1">
-                                    <span class="text-2xl font-black text-cyan-400">${Number(acc.price).toLocaleString()}đ</span>
+                                    <span class="text-2xl font-black text-amber-400">${Number(acc.price).toLocaleString()}đ</span>
                                     ${discountPercent > 0 ? `<span class="text-xs text-slate-500 line-through">${originalPrice.toLocaleString()}đ</span>` : ''}
                                 </div>
                             </div>
                         </div>
                         <div class="p-4 pt-2">
-                            <button onclick="buyAccount('${acc.id}')" class="btn-sheen w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-cyan-900/30">
+                            <button onclick="buyAccount('${acc.id}')" class="btn-sheen w-full bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 shadow-lg shadow-rose-900/30">
                                 <i class="fa-solid fa-cart-shopping text-sm"></i> Mua Ngay
                             </button>
                         </div>
