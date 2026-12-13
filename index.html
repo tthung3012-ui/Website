@@ -570,6 +570,39 @@
             filter: brightness(1.15);
         }
 
+
+        @keyframes ornamentSwing {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .ornament-swing {
+            transform-origin: top center;
+            animation: ornamentSwing 3.2s ease-in-out infinite;
+        }
+        .countdown-box {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .countdown-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(250, 204, 21, 0.5);
+        }
+        .xmas-auth-card {
+            background: linear-gradient(155deg, rgba(69, 10, 26, 0.92) 0%, rgba(15, 23, 42, 0.96) 52%, rgba(6, 52, 39, 0.92) 100%);
+            border: 1px solid rgba(251, 113, 133, 0.38);
+            box-shadow: 0 24px 50px -12px rgba(225, 29, 72, 0.28), 0 0 30px rgba(16, 185, 129, 0.15);
+        }
+        body.light-mode .xmas-auth-card {
+            background: linear-gradient(155deg, #fff1f2 0%, #ffffff 50%, #ecfdf5 100%) !important;
+            border-color: #fda4af !important;
+        }
+        body.light-mode .countdown-box {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border-color: #cbd5e1 !important;
+        }
+
         /* TOAST */
         #toast-container {
             position: fixed;
@@ -647,7 +680,7 @@
     </div>
 
     <!-- Sticky Glass Header -->
-    <header class="bg-slate-900/85 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-50">
+    <header class="bg-gradient-to-r from-[#0d1f1a]/95 via-[#1e0b16]/95 to-[#0c192c]/95 backdrop-blur-xl border-b border-rose-500/30 sticky top-0 z-50 shadow-lg shadow-rose-950/20">
         <div class="header-aurora-bar"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
@@ -731,7 +764,7 @@
 
                             <!-- Left-to-Right Scrolling Brand Name -->
                             <g clip-path="url(#textPlateClip-hdr)">
-                                <text class="banner-marquee-ltr" x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-0.4" fill="url(#textGold-hdr)" stroke="#14532d" stroke-width="5" paint-order="stroke">
+                                <text class="banner-marquee-ltr" x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="27" letter-spacing="-0.4" fill="url(#textGold-hdr)" stroke="#14532d" stroke-width="5" paint-order="stroke">
                                     ACCREGGIATOT.SITE
                                 </text>
                             </g>
@@ -814,10 +847,14 @@
         <div class="absolute left-0 top-0 bottom-0 w-76 max-w-[82vw] bg-gradient-to-b from-slate-900 via-[#0a1622] to-slate-950 shadow-2xl flex flex-col justify-between overflow-y-auto border-r border-rose-500/25">
             <div>
                 <div class="header-aurora-bar"></div>
+                <div class="xmas-lights" aria-hidden="true">
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                </div>
                 <div class="p-5">
                 <div class="flex justify-between items-center mb-5 border-b border-slate-800/80 pb-4">
                     <div class="flex items-center">
-                        <svg viewBox="0 0 430 116" class="brand-banner-svg h-10 sm:h-12 w-auto max-w-[168px] sm:max-w-[235px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCREGGIATOT.SITE - Giáng Sinh An Lành">
+                        <svg viewBox="0 0 430 116" class="brand-banner-svg h-10 sm:h-12 w-auto max-w-[172px] sm:max-w-[240px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACCREGGIATOT.SITE - Giáng Sinh An Lành">
                             <defs>
                                 <linearGradient id="ribbonGrad-mob" x1="0%" y1="0%" x2="100%" y2="0%">
                                     <stop offset="0%" stop-color="#15803d"/>
@@ -842,22 +879,29 @@
                                 <clipPath id="bannerClip-mob">
                                     <rect x="44" y="10" width="342" height="96" rx="14"/>
                                 </clipPath>
+                                <clipPath id="textPlateClip-mob">
+                                    <rect x="52" y="44" width="326" height="54" rx="10"/>
+                                </clipPath>
                             </defs>
 
-                            <!-- Left Snowflake -->
-                            <g class="brand-flower-left" transform="translate(34, 74)">
-                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            <!-- Left Snowflake (outer translate, inner spin) -->
+                            <g transform="translate(26, 72)">
+                                <g class="brand-flower-left">
+                                    <line x1="0" y1="-16" x2="0" y2="16" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="-8" x2="14" y2="8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="8" x2="14" y2="-8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                                </g>
                             </g>
 
-                            <!-- Right Snowflake -->
-                            <g class="brand-flower-right" transform="translate(396, 74)">
-                                <line x1="0" y1="-20" x2="0" y2="20" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="-10" x2="17" y2="10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="-17" y1="10" x2="17" y2="-10" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                            <!-- Right Snowflake (outer translate, inner spin) -->
+                            <g transform="translate(404, 72)">
+                                <g class="brand-flower-right">
+                                    <line x1="0" y1="-16" x2="0" y2="16" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="-8" x2="14" y2="8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <line x1="-14" y1="8" x2="14" y2="-8" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                                </g>
                             </g>
 
                             <!-- Holly Leaves Left & Right -->
@@ -883,15 +927,18 @@
                             <!-- Snow Cap on Top of Plate -->
                             <path d="M56 42 Q90 48 120 42 Q155 49 190 42 Q230 48 270 42 Q315 49 355 42 L374 42 Q378 42 378 46 L52 46 Q52 42 56 42 Z" fill="#f8fafc" opacity="0.9"/>
 
-                            <text x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.5" fill="url(#textGold-mob)" stroke="#14532d" stroke-width="5" paint-order="stroke">
-                                ACCREGGIATOT.SITE
-                            </text>
+                            <!-- Left-to-Right Scrolling Brand Name -->
+                            <g clip-path="url(#textPlateClip-mob)">
+                                <text class="banner-marquee-ltr" x="215" y="83" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="27" letter-spacing="-0.4" fill="url(#textGold-mob)" stroke="#14532d" stroke-width="5" paint-order="stroke">
+                                    ACCREGGIATOT.SITE
+                                </text>
+                            </g>
 
                             <!-- Santa Hat on Top-Left -->
-                            <g transform="translate(46, 2) rotate(-14)">
-                                <path d="M6 26 Q18 2 34 8 Q26 18 28 26 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
-                                <rect x="4" y="23" width="26" height="7" rx="3.5" fill="#ffffff"/>
-                                <circle cx="35" cy="9" r="5" fill="#ffffff"/>
+                            <g transform="translate(48, 4) rotate(-12)">
+                                <path d="M6 24 Q18 3 32 8 Q24 17 26 24 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                                <rect x="4" y="21" width="24" height="6.5" rx="3.2" fill="#ffffff"/>
+                                <circle cx="33" cy="9" r="4.5" fill="#ffffff"/>
                             </g>
 
                             <!-- Animated Light Sweep -->
@@ -941,45 +988,83 @@
         <!-- HOME SECTION -->
         <section id="section-home" class="page-section active">
             <!-- Hero Banner -->
-            <div class="hero-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950/60 to-rose-950/70 border border-rose-500/25 p-6 sm:p-8 mb-7 shadow-2xl">
-                <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                    <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold mb-3">
-                            <i class="fa-solid fa-snowflake text-sky-300 animate-spin"></i>
-                            Sự Kiện Giáng Sinh 2026 • Giao dịch tự động 24/7
-                        </div>
-                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-2.5">
-                            Săn Acc Reg <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400 shimmer-title">Liên Quân</span> Mùa Giáng Sinh
-                        </h1>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
-                            Nhận ngay thông tin Tài Khoản & Mật Khẩu trong mục Lịch Sử ngay sau khi thanh toán. Ưu đãi Noel cực hấp dẫn!
-                        </p>
-                        <div class="flex flex-wrap gap-3">
-                            <button onclick="switchTab('recharge')" class="px-5 py-2.5 rounded-xl btn-sheen bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-lg shadow-rose-900/40 transition flex items-center gap-2">
-                                <i class="fa-solid fa-gift"></i> Nạp Tiền Săn Sale
-                            </button>
-                            <button onclick="switchTab('wheel')" class="px-5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-sm transition flex items-center gap-2">
-                                <i class="fa-solid fa-sleigh"></i> Quay Quà Noel
-                            </button>
-                        </div>
+            <div class="hero-card relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7f1d1d]/85 via-[#4c1d4b]/80 to-[#064e3b]/85 border border-rose-400/35 mb-7 shadow-2xl">
+                <div class="xmas-lights" aria-hidden="true">
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                </div>
+                <div class="hidden sm:flex flex-col items-center absolute right-8 top-0 z-10 ornament-swing pointer-events-none" aria-hidden="true">
+                    <div class="w-0.5 h-8 bg-amber-300/70"></div>
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-700 border-2 border-amber-200/70 shadow-lg flex items-center justify-center text-white text-xs">
+                        <i class="fa-solid fa-star"></i>
                     </div>
-                    <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-                        <div class="trust-card bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
-                            <div class="text-cyan-400 text-lg mb-1"><i class="fa-solid fa-bolt"></i></div>
-                            <div class="text-xs font-bold text-white">Nhận Acc 3s</div>
-                            <div class="text-[11px] text-slate-400">Tự động 100%</div>
+                </div>
+                <div class="p-6 sm:p-8 relative z-10">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                        <div class="max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-200 text-xs font-bold mb-3 backdrop-blur-sm">
+                                <i class="fa-solid fa-tree text-emerald-300"></i>
+                                Mùa Giáng Sinh 2026 • Giao dịch tự động 24/7
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-2.5">
+                                Săn Acc Reg <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-emerald-300 shimmer-title">Liên Quân</span> Mùa Giáng Sinh 🎅
+                            </h1>
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
+                                Nhận ngay thông tin Tài Khoản & Mật Khẩu trong mục Lịch Sử ngay sau khi thanh toán. Ưu đãi Noel cực hấp dẫn!
+                            </p>
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <button onclick="switchTab('recharge')" class="btn-sheen px-5 py-2.5 rounded-xl bg-white text-rose-700 hover:bg-amber-50 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-gift text-rose-600"></i> Nạp Tiền Săn Sale
+                                </button>
+                                <button onclick="switchTab('wheel')" class="px-5 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/40 text-emerald-100 font-bold text-sm transition flex items-center gap-2 backdrop-blur-sm">
+                                    <i class="fa-solid fa-sleigh"></i> Quay Quà Noel
+                                </button>
+                            </div>
+
+                            <!-- Christmas Countdown Widget -->
+                            <div class="rounded-2xl bg-black/25 border border-white/15 p-4 backdrop-blur-md max-w-md">
+                                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-200 mb-3">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span>🎄 Đếm ngược đêm Giáng Sinh 24/12</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 text-center">
+                                    <div class="countdown-box rounded-xl py-2.5 px-1">
+                                        <div id="cd-days" class="text-xl sm:text-2xl font-black text-white">00</div>
+                                        <div class="text-[10px] font-bold text-slate-300 uppercase">Ngày</div>
+                                    </div>
+                                    <div class="countdown-box rounded-xl py-2.5 px-1">
+                                        <div id="cd-hours" class="text-xl sm:text-2xl font-black text-white">00</div>
+                                        <div class="text-[10px] font-bold text-slate-300 uppercase">Giờ</div>
+                                    </div>
+                                    <div class="countdown-box rounded-xl py-2.5 px-1">
+                                        <div id="cd-mins" class="text-xl sm:text-2xl font-black text-white">00</div>
+                                        <div class="text-[10px] font-bold text-slate-300 uppercase">Phút</div>
+                                    </div>
+                                    <div class="countdown-box rounded-xl py-2.5 px-1">
+                                        <div id="cd-secs" class="text-xl sm:text-2xl font-black text-amber-300">00</div>
+                                        <div class="text-[10px] font-bold text-slate-300 uppercase">Giây</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="trust-card bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
-                            <div class="text-emerald-400 text-lg mb-1"><i class="fa-solid fa-shield-halved"></i></div>
-                            <div class="text-xs font-bold text-white">Uy Tín</div>
-                            <div class="text-[11px] text-slate-400">Trắng thông tin</div>
-                        </div>
-                        <div class="trust-card bg-slate-800/70 border border-slate-700/70 rounded-2xl p-3.5 text-center">
-                            <div class="text-indigo-400 text-lg mb-1"><i class="fa-solid fa-headset"></i></div>
-                            <div class="text-xs font-bold text-white">Hỗ Trợ 24/7</div>
-                            <div class="text-[11px] text-slate-400">Qua Zalo Admin</div>
+
+                        <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 shrink-0 lg:w-52">
+                            <div class="trust-card bg-black/25 border border-white/15 rounded-2xl p-3.5 text-center backdrop-blur-sm">
+                                <div class="text-amber-300 text-lg mb-1"><i class="fa-solid fa-bolt"></i></div>
+                                <div class="text-xs font-bold text-white">Nhận Acc 3s</div>
+                                <div class="text-[11px] text-slate-300">Tự động 100%</div>
+                            </div>
+                            <div class="trust-card bg-black/25 border border-white/15 rounded-2xl p-3.5 text-center backdrop-blur-sm">
+                                <div class="text-emerald-300 text-lg mb-1"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div class="text-xs font-bold text-white">Uy Tín 100%</div>
+                                <div class="text-[11px] text-slate-300">Trắng thông tin</div>
+                            </div>
+                            <div class="trust-card bg-black/25 border border-white/15 rounded-2xl p-3.5 text-center backdrop-blur-sm">
+                                <div class="text-rose-300 text-lg mb-1"><i class="fa-solid fa-headset"></i></div>
+                                <div class="text-xs font-bold text-white">Hỗ Trợ 24/7</div>
+                                <div class="text-[11px] text-slate-300">Qua Zalo Admin</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1139,43 +1224,59 @@
 
         <!-- AUTH SECTION -->
         <section id="section-auth" class="page-section">
-            <div class="xmas-panel max-w-md mx-auto p-8 rounded-3xl shadow-2xl">
-                <div class="text-center mb-6">
-                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-2xl font-black text-white shadow-lg shadow-cyan-900/30">A</div>
-                    <h2 class="text-2xl font-extrabold text-white" id="auth-title">Đăng nhập</h2>
-                    <p class="text-slate-400 text-sm mt-1" id="auth-subtitle">Chào mừng bạn quay trở lại accreggiatot.site</p>
+            <div class="xmas-auth-card max-w-md mx-auto rounded-3xl overflow-hidden relative">
+                <div class="header-aurora-bar"></div>
+                <div class="xmas-lights" aria-hidden="true">
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+                    <span class="xmas-bulb"></span><span class="xmas-bulb"></span>
                 </div>
-                <form id="auth-form" class="space-y-4">
-                    <div>
-                        <label id="auth-username-label" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Email hoặc tên người dùng</label>
-                        <div class="relative">
-                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                            <input type="text" id="auth-username" required placeholder="Nhập email hoặc tên người dùng" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
+                <div class="p-7 sm:p-8 relative">
+                    <div class="text-center mb-6">
+                        <div class="relative w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-500 via-red-600 to-amber-500 flex items-center justify-center text-3xl text-white shadow-xl shadow-rose-900/40 border border-amber-300/40">
+                            <i class="fa-solid fa-sleigh animate-bounce"></i>
+                            <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-snowflake animate-spin"></i>
+                            </span>
                         </div>
-                    </div>
-                    <div id="auth-email-container" class="hidden">
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Địa chỉ Gmail</label>
-                        <div class="relative">
-                            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                            <input type="email" id="auth-email" placeholder="VD: example@gmail.com" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-2">
+                            🎄 Giáng Sinh An Lành 2026
                         </div>
+                        <h2 class="text-2xl font-black text-white" id="auth-title">Đăng nhập</h2>
+                        <p class="text-slate-300 text-sm mt-1" id="auth-subtitle">Chào mừng bạn quay trở lại accreggiatot.site</p>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-slate-400">Mật khẩu</label>
-                        <div class="relative">
-                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                            <input type="password" id="auth-password" required minlength="6" placeholder="Nhập mật khẩu" class="w-full pl-10 pr-12 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-cyan-500 outline-none text-sm">
-                            <button type="button" id="toggle-password" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"><i class="fa-solid fa-eye"></i></button>
+                    <form id="auth-form" class="space-y-4">
+                        <div>
+                            <label id="auth-username-label" class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-amber-200">Email hoặc tên người dùng</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-rose-400 text-sm"></i>
+                                <input type="text" id="auth-username" required placeholder="Nhập email hoặc tên người dùng" class="w-full pl-10 pr-4 py-3 bg-slate-900/80 border border-rose-500/30 rounded-xl text-white focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                            </div>
                         </div>
+                        <div id="auth-email-container" class="hidden">
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-amber-200">Địa chỉ Gmail</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 text-sm"></i>
+                                <input type="email" id="auth-email" placeholder="VD: example@gmail.com" class="w-full pl-10 pr-4 py-3 bg-slate-900/80 border border-emerald-500/30 rounded-xl text-white focus:ring-2 focus:ring-emerald-400 outline-none text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-amber-200">Mật khẩu</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400 text-sm"></i>
+                                <input type="password" id="auth-password" required minlength="6" placeholder="Nhập mật khẩu" class="w-full pl-10 pr-12 py-3 bg-slate-900/80 border border-rose-500/30 rounded-xl text-white focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                                <button type="button" id="toggle-password" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-300"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div id="forgot-password-link-container" class="text-right">
+                            <button type="button" onclick="switchTab('forgot')" class="text-xs text-amber-300 hover:underline font-bold">Quên mật khẩu?</button>
+                        </div>
+                        <button type="submit" class="btn-sheen w-full bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-rose-900/40" id="auth-submit-btn">Đăng nhập</button>
+                    </form>
+                    <div class="mt-6 pt-5 border-t border-white/10 text-center text-sm text-slate-300">
+                        <span id="auth-toggle-text">Chưa có tài khoản?</span>
+                        <button id="auth-toggle-btn" class="text-emerald-400 font-extrabold hover:underline ml-1">Đăng ký ngay</button>
                     </div>
-                    <div id="forgot-password-link-container" class="text-right">
-                        <button type="button" onclick="switchTab('forgot')" class="text-xs text-cyan-400 hover:underline font-semibold">Quên mật khẩu?</button>
-                    </div>
-                    <button type="submit" class="btn-sheen w-full bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-rose-900/30" id="auth-submit-btn">Đăng nhập</button>
-                </form>
-                <div class="mt-6 pt-5 border-t border-slate-800 text-center text-sm text-slate-400">
-                    <span id="auth-toggle-text">Chưa có tài khoản?</span>
-                    <button id="auth-toggle-btn" class="text-cyan-400 font-bold hover:underline ml-1">Đăng ký ngay</button>
                 </div>
             </div>
         </section>
@@ -2263,6 +2364,34 @@
                 customAlert("Lỗi khi cộng tiền: " + error.message, 'error');
             }
         });
+
+
+        // CHRISTMAS COUNTDOWN TO 24/12
+        (function initChristmasCountdown() {
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-mins');
+            const sEl = document.getElementById('cd-secs');
+            if (!dEl || !hEl || !mEl || !sEl) return;
+
+            function update() {
+                const now = new Date();
+                let year = now.getFullYear();
+                let target = new Date(year, 11, 24, 23, 59, 59);
+                if (now > target) target = new Date(year + 1, 11, 24, 23, 59, 59);
+                const diff = Math.max(0, target - now);
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+                dEl.textContent = String(days).padStart(2, '0');
+                hEl.textContent = String(hours).padStart(2, '0');
+                mEl.textContent = String(mins).padStart(2, '0');
+                sEl.textContent = String(secs).padStart(2, '0');
+            }
+            update();
+            setInterval(update, 1000);
+        })();
 
         // CHRISTMAS FALLING SNOW
         (function initSnow() {
