@@ -616,3 +616,74 @@ body.light-mode .countdown-box {
     animation: fadeSlideUp 0.2s ease;
 }
 body.light-mode .toast-item { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+/* ===== NOEL EXTRA (dán vào cuối noel.css) ===== */
+/* Thanh cuộn đỏ-xanh */
+::-webkit-scrollbar-thumb { background: linear-gradient(#ef4444, #22c55e) !important; }
+
+/* Thanh tiêu đề mục: sọc kẹo */
+.page-section span.w-1\.5.h-6 {
+    background: repeating-linear-gradient(45deg, #ef4444 0 5px, #f8fafc 5px 10px) !important;
+}
+
+/* Thẻ acc: tuyết phủ trên đầu + ảnh mặc định đỏ-xanh */
+.acc-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; z-index: 11; pointer-events: none;
+    background: radial-gradient(circle at 10px 0, #f8fafc 8px, transparent 9px) repeat-x;
+    background-size: 20px 14px;
+}
+body.light-mode .acc-card::before { filter: drop-shadow(0 1px 0 #cbd5e1); }
+.acc-card [class*="from-indigo-600"] { background-image: linear-gradient(135deg, #991b1b, #14532d) !important; }
+
+/* Mũ ông già Noel trên avatar */
+.avatar-circle { position: relative; overflow: visible !important; }
+.avatar-circle::before {
+    content: ""; position: absolute; top: -9px; left: -2px; width: 20px; height: 12px;
+    background: #dc2626; border-bottom: 3px solid #fff; border-radius: 90% 90% 0 0 / 100% 100% 0 0;
+    transform: rotate(-18deg); z-index: 2;
+}
+.avatar-circle::after {
+    content: ""; position: absolute; top: -10px; left: 15px; width: 7px; height: 7px;
+    background: #fff; border-radius: 50%; z-index: 3;
+}
+
+/* Popup chào mừng */
+.welcome-box { position: relative; }
+.welcome-box::before { content: "❄️ 🎄 ❄️"; display: block; font-size: 14px; letter-spacing: 6px; margin-bottom: 8px; }
+
+/* Đèn quanh vòng quay */
+.wheel-bulb {
+    position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%;
+    animation: wheelBulbBlink 1.4s ease-in-out infinite alternate; z-index: 6;
+}
+@keyframes wheelBulbBlink { 0% { opacity: .35; } 100% { opacity: 1; } }
+
+/* Footer: viền sọc kẹo + dải trang trí */
+footer { position: relative; }
+footer::before {
+    content: ""; position: absolute; top: -4px; left: 0; right: 0; height: 4px;
+    background: repeating-linear-gradient(45deg, #ef4444 0 8px, #f8fafc 8px 16px, #22c55e 16px 24px, #f8fafc 24px 32px);
+}
+.xmas-footer-deco { text-align: center; padding: 14px 0 0; font-size: 22px; letter-spacing: 10px; }
+.xmas-footer-deco small { display: block; font-size: 12px; letter-spacing: 1px; margin-top: 4px; font-weight: 800; color: #fca5a5; }
+
+/* Xe tuyết bay ngang màn hình */
+#xmas-sleigh {
+    position: fixed; top: 16%; left: -260px; font-size: 34px; white-space: nowrap; z-index: 46;
+    pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4));
+}
+#xmas-sleigh.fly { animation: sleighFly 14s linear forwards; }
+@keyframes sleighFly {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(55vw, -28px); }
+    100% { transform: translate(calc(100vw + 300px), 10px); }
+}
+
+/* Nút bật/tắt tuyết */
+#snow-toggle {
+    position: fixed; left: 16px; bottom: 16px; width: 42px; height: 42px; border-radius: 50%; z-index: 10001;
+    background: linear-gradient(135deg, #dc2626, #15803d); color: #fff; font-size: 18px; border: 2px solid #fef08a;
+    cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.4); transition: transform .2s;
+}
+#snow-toggle:hover { transform: scale(1.12) rotate(20deg); }
+#snow-toggle.off { filter: grayscale(1); opacity: .7; }
