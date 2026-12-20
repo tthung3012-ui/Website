@@ -753,3 +753,30 @@ footer::before {
     45% { transform: translateY(-2px) rotate(-4deg); }
     60% { transform: translateY(0) rotate(0deg); }
 }
+/* Nút bật/tắt nhạc nền */
+#music-toggle {
+    position: fixed;
+    left: 68px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    z-index: 10001;
+    background: linear-gradient(135deg, #15803d, #dc2626);
+    color: #fff;
+    font-size: 18px;
+    border: 2px solid #fef08a;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#music-toggle:hover { transform: scale(1.12); }
+#music-toggle.playing { animation: musicSpin 3s linear infinite; }
+#music-toggle.off { filter: grayscale(1); opacity: 0.75; }
+@keyframes musicSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
