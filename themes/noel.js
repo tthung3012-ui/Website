@@ -172,3 +172,38 @@
     zaloBtn.innerHTML = '<span class="zalo-label">Zalo</span>';
     document.body.appendChild(zaloBtn);
 })();
+// NÚT BẬT/TẮT NHẠC NỀN
+(function initBgMusic() {
+    if (document.getElementById('music-toggle')) return;
+    const audio = document.createElement('audio');
+    audio.src = 'nhacnoel.mp3.mp3'; // Đổi thành đúng tên file .mp3 của bạn
+    audio.loop = true;
+    audio.volume = 0.35; // Âm lượng vừa phải (0.1 đến 1.0)
+    document.body.appendChild(audio);
+
+    const btn = document.createElement('button');
+    btn.id = 'music-toggle';
+    btn.type = 'button';
+    btn.title = 'Bật/tắt nhạc nền';
+    btn.className = 'off';
+    btn.textContent = '🎵';
+    document.body.appendChild(btn);
+
+    let isPlaying = false;
+    btn.addEventListener('click', () => {
+        if (isPlaying) {
+            audio.pause();
+            isPlaying = false;
+            btn.classList.remove('playing');
+            btn.classList.add('off');
+            btn.textContent = '🔇';
+        } else {
+            audio.play().then(() => {
+                isPlaying = true;
+                btn.classList.remove('off');
+                btn.classList.add('playing');
+                btn.textContent = '🎵';
+            }).catch(() => {});
+        }
+    });
+})();
