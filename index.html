@@ -1234,7 +1234,7 @@
                 cats.forEach(cat => {
                     const count = allAvailableAccounts.filter(a => a.subCategoryId === cat.id).length;
                     const imgHtml = cat.imageUrl
-                        ? `<img src="${escapeHtml(cat.imageUrl)}" alt="${escapeHtml(cat.name)}" class="w-full h-28 sm:h-36 object-cover group-hover:scale-105 transition-transform duration-300">`
+                        ? `<img src="${escapeHtml(cat.imageUrl)}" alt="${escapeHtml(cat.name)}" class="w-full h-auto object-contain block group-hover:scale-[1.03] transition-transform duration-300">`
                         : `<div class="w-full h-28 sm:h-36 bg-gradient-to-br ${gmeta.bg} flex items-center justify-center"><i class="${gmeta.icon.replace(/text-\w+-\d+/, 'text-white')} text-3xl sm:text-4xl force-white drop-shadow"></i></div>`;
                     cardsHtml += `
                         <div class="product-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="filterSubCategory('${escapeHtml(cat.id)}', '${group}')">
