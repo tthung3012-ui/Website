@@ -255,6 +255,9 @@
                 </div>
             </div>
 
+            <!-- Dynamic Sub-Category Sections (Bi Huynh style) -->
+            <div id="dynamic-category-sections" class="space-y-7"></div>
+
             <!-- Product Catalog Anchor -->
             <div id="catalog-anchor" class="space-y-4 scroll-mt-20">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -262,6 +265,7 @@
                         <span class="w-1.5 h-5 rounded-full bg-amber-400"></span>
                         Sản phẩm đang bán
                         <span id="product-count-badge" class="ml-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">0</span>
+                        <button type="button" id="clear-subcat-btn" onclick="filterCategory('all')" class="hidden ml-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition"></button>
                     </h2>
                     <!-- Filter Pills -->
                     <div class="flex items-center gap-2 overflow-x-auto pb-1">
@@ -633,6 +637,15 @@
         let currentUserData = null;
         let allAvailableAccounts = [];
         let activeCategory = 'all';
+        let activeSubCategory = '';
+        let allCategories = [];
+        const GROUP_ORDER = ['fruit', 'acc', 'robux', 'service'];
+        const GROUP_TITLES = {
+            fruit: { title: 'Gamepass & Trái Ác Quỷ', icon: 'fa-solid fa-apple-whole text-amber-400', bg: 'from-amber-500 to-rose-600' },
+            acc: { title: 'Acc Blox Fruits', icon: 'fa-solid fa-user-ninja text-sky-400', bg: 'from-sky-500 to-blue-700' },
+            robux: { title: 'Robux Quốc Tế & VNG', icon: 'fa-solid fa-coins text-yellow-400', bg: 'from-yellow-500 to-orange-600' },
+            service: { title: 'Dịch vụ cày thuê', icon: 'fa-solid fa-bolt text-emerald-400', bg: 'from-emerald-500 to-teal-700' }
+        };
 
         const CATEGORY_META = {
             acc: {
@@ -900,8 +913,22 @@
             }
         };
 
+        window.filterSubCategory = function(subId, group) {
+            activeCategory = group || 'all';
+            activeSubCategory = subId || '';
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                pill.classList.toggle('active-pill', pill.dataset.cat === activeCategory);
+            });
+            switchTab('home');
+            renderProductList();
+            setTimeout(() => {
+                document.getElementById('catalog-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        };
+
         window.filterCategory = function(cat) {
             activeCategory = cat || 'all';
+            activeSubCategory = '';
             document.querySelectorAll('.cat-pill').forEach(pill => {
                 pill.classList.toggle('active-pill', pill.dataset.cat === activeCategory);
             });
@@ -1072,19 +1099,30 @@
             let filtered = allAvailableAccounts.filter(item => {
                 const cat = getItemCategory(item);
                 const catMatch = (activeCategory === 'all') || (cat === activeCategory);
+                const subMatch = !activeSubCategory || (item.subCategoryId === activeSubCategory);
                 const titleMatch = (item.title || '').toLowerCase().includes(keyword);
                 const p = Number(item.price || 0);
                 let priceMatch = true;
                 if (priceFilter === 'under50') priceMatch = p < 50000;
                 else if (priceFilter === '50to200') priceMatch = p >= 50000 && p <= 200000;
                 else if (priceFilter === 'over200') priceMatch = p > 200000;
-                return catMatch && titleMatch && priceMatch;
+                return catMatch && subMatch && titleMatch && priceMatch;
             });
 
             if (sortType === 'price-asc') filtered.sort((a, b) => Number(a.price) - Number(b.price));
             else if (sortType === 'price-desc') filtered.sort((a, b) => Number(b.price) - Number(a.price));
 
             if (countBadge) countBadge.textContent = filtered.length;
+            const clearSubBtn = document.getElementById('clear-subcat-btn');
+            if (clearSubBtn) {
+                if (activeSubCategory) {
+                    const subObj = allCategories.find(c => c.id === activeSubCategory);
+                    clearSubBtn.innerHTML = `${escapeHtml(subObj ? subObj.name : 'Mục đã chọn')} <i class="fa-solid fa-xmark"></i>`;
+                    clearSubBtn.classList.remove('hidden');
+                } else {
+                    clearSubBtn.classList.add('hidden');
+                }
+            }
             productList.innerHTML = '';
 
             if (filtered.length === 0) {
@@ -1169,6 +1207,7 @@
                 allAvailableAccounts.push({ id: docSnap.id, ...docSnap.data() });
             });
             updateCategoryCounts();
+            renderDynamicCategorySections();
             renderProductList();
         }, () => {
             const productList = document.getElementById('product-list');
@@ -1176,6 +1215,67 @@
                 productList.innerHTML = '<p class="text-slate-400 col-span-full text-center py-12">Không thể tải dữ liệu sản phẩm lúc này.</p>';
             }
         });
+
+        
+        // RENDER SUB-CATEGORY SECTIONS (Bi Huynh style)
+        function renderDynamicCategorySections() {
+            const container = document.getElementById('dynamic-category-sections');
+            if (!container) return;
+            if (allCategories.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            let out = '';
+            GROUP_ORDER.forEach(group => {
+                const cats = allCategories.filter(c => c.group === group);
+                if (cats.length === 0) return;
+                const gmeta = GROUP_TITLES[group];
+                let cardsHtml = '';
+                cats.forEach(cat => {
+                    const count = allAvailableAccounts.filter(a => a.subCategoryId === cat.id).length;
+                    const imgHtml = cat.imageUrl
+                        ? `<img src="${escapeHtml(cat.imageUrl)}" alt="${escapeHtml(cat.name)}" class="w-full h-28 sm:h-36 object-cover group-hover:scale-105 transition-transform duration-300">`
+                        : `<div class="w-full h-28 sm:h-36 bg-gradient-to-br ${gmeta.bg} flex items-center justify-center"><i class="${gmeta.icon.replace(/text-\w+-\d+/, 'text-white')} text-3xl sm:text-4xl force-white drop-shadow"></i></div>`;
+                    cardsHtml += `
+                        <div class="product-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="filterSubCategory('${escapeHtml(cat.id)}', '${group}')">
+                            <div>
+                                <div class="overflow-hidden bg-slate-950">${imgHtml}</div>
+                                <div class="p-3 sm:p-4">
+                                    <h3 class="font-extrabold text-white text-sm sm:text-base leading-snug line-clamp-2 min-h-[2.4rem]">${escapeHtml(cat.name)}</h3>
+                                    <p class="text-xs text-slate-400 mt-1">${count} sản phẩm</p>
+                                </div>
+                            </div>
+                            <div class="px-3 pb-3 sm:px-4 sm:pb-4">
+                                <button type="button" class="force-white w-full py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow transition">
+                                    Xem danh sách <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>`;
+                });
+                out += `
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                                <i class="${gmeta.icon}"></i> ${gmeta.title}
+                            </h2>
+                            <button type="button" onclick="filterCategory('${group}')" class="text-xs sm:text-sm font-bold text-sky-400 hover:underline whitespace-nowrap">
+                                Xem tất cả <i class="fa-solid fa-arrow-right text-[10px] ml-0.5"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                            ${cardsHtml}
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = out;
+        }
+
+        onSnapshot(collection(db, "categories"), (snapshot) => {
+            allCategories = [];
+            snapshot.forEach(d => allCategories.push({ id: d.id, ...d.data() }));
+            allCategories.sort((a, b) => Number(a.order ?? 99) - Number(b.order ?? 99));
+            renderDynamicCategorySections();
+        }, () => {});
 
         window.buyAccount = async function(accId) {
             if (!currentUser) {
