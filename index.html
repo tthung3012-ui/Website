@@ -101,17 +101,6 @@
                         <i class="fa-solid fa-headset w-5 text-sky-400"></i> Hỗ trợ 24/7
                     </button>
                 </div>
-                <div class="pt-3 mt-3 border-t border-slate-800 space-y-1.5">
-                    <button id="nav-admin-mobile" onclick="requestAdminAccess('admin'); toggleMobileMenu();" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-rose-400 hover:bg-rose-500/10 transition">
-                        <i class="fa-solid fa-cloud-arrow-up w-5"></i> Admin: Đăng bán
-                    </button>
-                    <button id="nav-manage-mobile" onclick="requestAdminAccess('manage-acc'); toggleMobileMenu();" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-indigo-400 hover:bg-indigo-500/10 transition">
-                        <i class="fa-solid fa-list-check w-5"></i> Admin: Quản lý SP
-                    </button>
-                    <button id="nav-users-mobile" onclick="requestAdminAccess('users-data'); toggleMobileMenu();" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-cyan-400 hover:bg-cyan-500/10 transition">
-                        <i class="fa-solid fa-users w-5"></i> Admin: Khách hàng
-                    </button>
-                </div>
             </div>
             <a href="https://zalo.me/0334671178" target="_blank" rel="noopener noreferrer" class="force-white mt-4 w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-center text-sm font-bold transition">
                 <i class="fa-solid fa-comment-dots mr-1.5"></i> Zalo: 0334671178
@@ -147,9 +136,6 @@
                 <button onclick="switchTab('recharge')" data-tab="recharge" class="nav-link">Nạp tiền</button>
                 <button onclick="switchTab('history')" data-tab="history" class="nav-link">Đơn hàng</button>
                 <button onclick="switchTab('support')" data-tab="support" class="nav-link">Hỗ trợ</button>
-                <button id="nav-admin" onclick="requestAdminAccess('admin')" data-tab="admin" class="hidden nav-link text-rose-400"><i class="fa-solid fa-plus mr-1"></i>Đăng bán</button>
-                <button id="nav-manage" onclick="requestAdminAccess('manage-acc')" data-tab="manage-acc" class="hidden nav-link text-indigo-400">Quản lý</button>
-                <button id="nav-users" onclick="requestAdminAccess('users-data')" data-tab="users-data" class="hidden nav-link text-cyan-400">Khách</button>
             </nav>
 
             <!-- User Area -->
@@ -480,10 +466,10 @@
                 </div>
                 <form id="auth-form" class="space-y-4">
                     <div>
-                        <label id="auth-username-label" class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-300">Email hoặc tên người dùng</label>
+                        <label id="auth-username-label" class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-300">Địa chỉ Gmail</label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400 text-sm"></i>
-                            <input type="text" id="auth-username" required placeholder="Nhập email hoặc tên người dùng" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                            <input type="email" id="auth-username" required placeholder="Nhập Gmail đã đăng ký" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
                         </div>
                     </div>
                     <div id="auth-email-container" class="hidden">
@@ -587,113 +573,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- ADMIN: MANAGE PRODUCTS -->
-        <section id="section-manage-acc" class="page-section">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
-                    <h3 class="text-xl font-extrabold text-white">Quản Lý Sản Phẩm</h3>
-                </div>
-                <div id="manage-stats" class="flex flex-wrap gap-2 text-xs font-bold"></div>
-            </div>
-            <div class="store-panel rounded-2xl overflow-x-auto">
-                <table class="w-full text-left min-w-[1020px]">
-                    <thead>
-                        <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
-                            <th class="p-4">Sản phẩm &amp; Danh mục</th>
-                            <th class="p-4">Giá bán</th>
-                            <th class="p-4">Thông tin giao</th>
-                            <th class="p-4">Tình trạng</th>
-                            <th class="p-4">Thống kê</th>
-                            <th class="p-4 text-center">Hành động</th>
-                        </tr>
-                    </thead>
-                    <tbody id="manage-acc-list" class="text-sm divide-y divide-slate-800">
-                        <tr><td colspan="6" class="p-4 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- ADMIN: ADD PRODUCT & BALANCE -->
-        <section id="section-admin" class="page-section">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="store-panel p-6 rounded-2xl">
-                    <h3 class="text-xl font-bold text-sky-400 mb-6 border-b border-slate-800 pb-4"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Đăng Sản Phẩm Blox Fruits</h3>
-                    <form id="admin-add-acc-form" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Danh mục</label>
-                            <select id="add-category" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
-                                <option value="acc">Acc Blox Fruits (Max LV, Random, Tộc V4...)</option>
-                                <option value="fruit">Trái Ác Quỷ / Gamepass</option>
-                                <option value="robux">Nạp Robux (Quốc Tế / VNG)</option>
-                                <option value="service">Dịch Vụ Cày Thuê</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Tiêu đề sản phẩm</label>
-                            <input type="text" id="add-title" required placeholder="VD: Acc Max LV + Godhuman + CDK" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Giá bán (VNĐ)</label>
-                            <input type="number" id="add-price" required min="0" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Thông tin giao (TK|MK hoặc ghi chú bàn giao)</label>
-                            <input type="text" id="add-info" required placeholder="VD: user|pass hoặc Nhắn Zalo 0334671178 kèm mã đơn" class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white font-mono focus:ring-2 focus:ring-sky-500 outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Ảnh sản phẩm (Tùy chọn)</label>
-                            <input type="file" id="add-image" accept="image/*" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 text-sm file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500">
-                            <div id="image-preview-container" class="mt-3 hidden">
-                                <img id="image-preview" src="" alt="Preview" class="w-full h-40 object-cover rounded-xl border border-slate-700">
-                            </div>
-                        </div>
-                        <button type="submit" id="add-acc-submit-btn" class="force-white w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold py-3 rounded-xl mt-2 transition shadow-lg">Đăng Lên Cửa Hàng</button>
-                    </form>
-                </div>
-
-                <div class="store-panel p-6 rounded-2xl h-fit">
-                    <h3 class="text-xl font-bold text-emerald-400 mb-6 border-b border-slate-800 pb-4"><i class="fa-solid fa-money-bill-transfer mr-2"></i>Cộng Tiền Thành Viên</h3>
-                    <form id="admin-add-balance-form" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Username hoặc Gmail Khách Hàng</label>
-                            <input type="text" id="add-bal-username" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="Nhập username hoặc gmail">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Số Tiền Cần Cộng (+/-)</label>
-                            <input type="text" id="add-bal-amount" required class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white font-mono focus:ring-2 focus:ring-emerald-500 outline-none text-sm" placeholder="VD: 50.000">
-                        </div>
-                        <button type="submit" class="force-white w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-3 rounded-xl mt-2 transition shadow-lg">Thực Hiện Cộng Tiền</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ADMIN: USERS DATA -->
-        <section id="section-users-data" class="page-section">
-            <div class="flex items-center gap-2.5 mb-5">
-                <span class="w-1.5 h-6 bg-sky-500 rounded-full"></span>
-                <h3 class="text-xl font-extrabold text-white">Dữ Liệu Khách Hàng (Chỉ Admin)</h3>
-            </div>
-            <div class="store-panel rounded-2xl overflow-x-auto">
-                <table class="w-full text-left min-w-[600px]">
-                    <thead>
-                        <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
-                            <th class="p-4">Tên đăng nhập</th>
-                            <th class="p-4">Email</th>
-                            <th class="p-4">Mật khẩu</th>
-                            <th class="p-4">Số dư (VNĐ)</th>
-                            <th class="p-4">Quyền</th>
-                        </tr>
-                    </thead>
-                    <tbody id="users-data-list" class="text-sm divide-y divide-slate-800">
-                        <tr><td colspan="5" class="p-4 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
     </main>
 
     <!-- Footer -->
@@ -735,9 +614,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, query, where, doc, getDocs, onSnapshot, serverTimestamp, setDoc, updateDoc, increment, getDoc, orderBy, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        const ADMIN_SECRET_PASSWORD = "845376";
+        import { getFirestore, collection, query, where, doc, onSnapshot, serverTimestamp, setDoc, updateDoc, increment, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBuovkNlYRF_ECaqQEujJ9Lc6gn4ZjCmSA",
@@ -1040,18 +917,6 @@
             }, 60);
         };
 
-        window.requestAdminAccess = async function(tabId) {
-            const pwd = await customPrompt("Vui lòng nhập mật khẩu quản trị:");
-            if (pwd === null) return;
-            if (pwd === ADMIN_SECRET_PASSWORD) {
-                if (tabId === 'manage-acc') loadManageAccounts();
-                if (tabId === 'users-data') loadUsersData();
-                switchTab(tabId);
-            } else {
-                await customAlert("Mật khẩu không chính xác!", 'error');
-            }
-        };
-
         // PASSWORD TOGGLE
         document.getElementById('toggle-password')?.addEventListener('click', function() {
             const input = document.getElementById('auth-password');
@@ -1074,12 +939,14 @@
             const emailContainer = document.getElementById('auth-email-container');
             const emailInput = document.getElementById('auth-email');
             if (isLoginMode) {
-                userLabel.innerHTML = 'Email hoặc tên người dùng';
-                userInput.placeholder = "Nhập email hoặc tên người dùng";
+                userLabel.innerHTML = 'Địa chỉ Gmail';
+                userInput.type = 'email';
+                userInput.placeholder = "Nhập Gmail đã đăng ký";
                 emailContainer.classList.add('hidden');
                 emailInput.removeAttribute('required');
             } else {
                 userLabel.innerHTML = 'Tên đăng nhập';
+                userInput.type = 'text';
                 userInput.placeholder = "Nhập tên đăng nhập (VD: bloxvip123)";
                 emailContainer.classList.remove('hidden');
                 emailInput.setAttribute('required', 'true');
@@ -1094,17 +961,8 @@
             const password = document.getElementById('auth-password').value;
             try {
                 if (isLoginMode) {
-                    let userEmailToLogin = "";
-                    if (inputValue.includes('@')) {
-                        userEmailToLogin = inputValue;
-                    } else {
-                        const usersRef = collection(db, "users");
-                        const q = query(usersRef, where("username", "==", inputValue));
-                        const querySnapshot = await getDocs(q);
-                        if (querySnapshot.empty) return customAlert("Tên đăng nhập không tồn tại!", 'error');
-                        querySnapshot.forEach((docSnap) => { userEmailToLogin = docSnap.data().email; });
-                    }
-                    await signInWithEmailAndPassword(auth, userEmailToLogin, password);
+                    if (!inputValue.includes('@')) return customAlert("Vui lòng đăng nhập bằng địa chỉ Gmail của bạn!", 'warning');
+                    await signInWithEmailAndPassword(auth, inputValue, password);
                     await customAlert("Đăng nhập thành công! Chào mừng bạn đến với accreggiatot.site", 'success');
                 } else {
                     const registerEmail = document.getElementById('auth-email').value.trim();
@@ -1148,12 +1006,6 @@
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
             const userArea = document.getElementById('user-area');
-            const navAdmin = document.getElementById('nav-admin');
-            const navManage = document.getElementById('nav-manage');
-            const navAdminMobile = document.getElementById('nav-admin-mobile');
-            const navManageMobile = document.getElementById('nav-manage-mobile');
-            const navUsers = document.getElementById('nav-users');
-            const navUsersMobile = document.getElementById('nav-users-mobile');
 
             const stkVietQR = "0354426873";
             const nganHang = "MB";
@@ -1164,31 +1016,14 @@
                 onSnapshot(doc(db, 'users', user.uid), async (docSnap) => {
                     let balance = 0;
                     let username = userEmail.split('@')[0];
-                    let isAdmin = false;
                     if (docSnap.exists()) {
                         currentUserData = docSnap.data();
                         balance = currentUserData.balance || 0;
                         username = currentUserData.username || username;
-                        if (currentUserData.role === 'admin') isAdmin = true;
                     } else {
                         await setDoc(doc(db, 'users', user.uid), {
                             username, email: user.email, balance: 0, role: 'user'
                         }, { merge: true });
-                    }
-                    if (isAdmin) {
-                        navAdmin.classList.remove('hidden');
-                        navManage.classList.remove('hidden');
-                        navAdminMobile.classList.remove('hidden');
-                        navManageMobile.classList.remove('hidden');
-                        if (navUsers) navUsers.classList.remove('hidden');
-                        if (navUsersMobile) navUsersMobile.classList.remove('hidden');
-                    } else {
-                        navAdmin.classList.add('hidden');
-                        navManage.classList.add('hidden');
-                        navAdminMobile.classList.add('hidden');
-                        navManageMobile.classList.add('hidden');
-                        if (navUsers) navUsers.classList.add('hidden');
-                        if (navUsersMobile) navUsersMobile.classList.add('hidden');
                     }
                     userArea.innerHTML = userMenuHtml(username, balance);
                     bindThemeToggle();
@@ -1199,12 +1034,6 @@
                 });
                 loadHistory();
             } else {
-                navAdmin.classList.add('hidden');
-                navManage.classList.add('hidden');
-                navAdminMobile.classList.add('hidden');
-                navManageMobile.classList.add('hidden');
-                if (navUsers) navUsers.classList.add('hidden');
-                if (navUsersMobile) navUsersMobile.classList.add('hidden');
                 userArea.innerHTML = `
                     ${themeBtnHtml()}
                     <button onclick="switchTab('auth')" class="force-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white px-3.5 sm:px-4 py-2 rounded-xl font-bold transition text-xs sm:text-sm shadow-lg">Đăng nhập</button>
@@ -1421,304 +1250,7 @@
                 });
             });
         }
-
-        function loadManageAccounts() {
-            const manageList = document.getElementById('manage-acc-list');
-            const statsEl = document.getElementById('manage-stats');
-            onSnapshot(query(collection(db, "accounts"), orderBy("created_at", "desc")), (snapshot) => {
-                manageList.innerHTML = '';
-                let total = 0, avail = 0, sold = 0;
-                if (snapshot.empty) {
-                    if (statsEl) statsEl.innerHTML = '';
-                    return manageList.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Chưa có sản phẩm nào.</td></tr>`;
-                }
-                snapshot.forEach(docSnap => {
-                    const acc = docSnap.data();
-                    total++;
-                    if (acc.status === 'sold') sold++; else avail++;
-                    const accId = docSnap.id;
-                    const cat = getItemCategory(acc);
-                    const meta = CATEGORY_META[cat];
-                    const discount = acc.discount_percent || 0;
-                    const soldCount = acc.sold_count || 0;
-                    const stockLeft = acc.stock_left || 1;
-                    let statusHtml = '<span class="px-2.5 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold rounded-full">Đang bán</span>';
-                    let buyerInfoHtml = '';
-                    if (acc.status === "sold") {
-                        let dateStr = "";
-                        if (acc.sold_at) {
-                            const d = acc.sold_at.toDate();
-                            dateStr = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')} ${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1).toString().padStart(2, '0')}/${d.getFullYear()}`;
-                        }
-                        statusHtml = `<span class="px-2.5 py-1 bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold rounded-full">Đã bán</span>`;
-                        buyerInfoHtml = `<div class="mt-1.5 text-xs text-slate-400 space-y-0.5"><div><i class="fa-solid fa-user mr-1"></i>${escapeHtml(acc.buyer_email || 'Không rõ')}</div><div><i class="fa-regular fa-clock mr-1"></i>${dateStr}</div></div>`;
-                    }
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-slate-800/40 transition';
-                    tr.innerHTML = `
-                        <td class="p-4">
-                            <div class="font-semibold text-white">${escapeHtml(acc.title)}</div>
-                            <span class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold px-2 py-0.5 rounded border ${meta.badgeClass}">
-                                <i class="${meta.icon} text-[9px]"></i> ${meta.label}
-                            </span>
-                        </td>
-                        <td class="p-4 font-bold text-amber-400">${Number(acc.price).toLocaleString()}đ</td>
-                        <td class="p-4"><button data-action="view-secret" class="text-sky-400 hover:underline text-xs font-mono font-bold"><i class="fa-solid fa-eye mr-1"></i>Xem thông tin</button></td>
-                        <td class="p-4">${statusHtml}${buyerInfoHtml}</td>
-                        <td class="p-4 text-xs text-slate-400 space-y-1">
-                            <div>Giảm: <span class="text-orange-400 font-bold">${discount}%</span></div>
-                            <div>Đã bán: <span class="text-emerald-400 font-bold">${soldCount}</span></div>
-                            <div>Còn lại: <span class="text-sky-400 font-bold">${stockLeft}</span></div>
-                        </td>
-                        <td class="p-4 text-center grid grid-cols-4 gap-1.5">
-                            <button data-action="cat" class="force-white bg-sky-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-sky-500 transition" title="Đổi Danh Mục"><i class="fa-solid fa-layer-group"></i></button>
-                            <button data-action="title" class="force-white bg-indigo-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-500 transition" title="Sửa Tiêu Đề"><i class="fa-solid fa-heading"></i></button>
-                            <button data-action="info" class="force-white bg-amber-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-amber-500 transition" title="Sửa Thông Tin"><i class="fa-solid fa-key"></i></button>
-                            <button data-action="price" class="force-white bg-blue-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-500 transition" title="Sửa Giá"><i class="fa-solid fa-tag"></i></button>
-                            <button data-action="discount" class="force-white bg-orange-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-orange-500 transition" title="Sửa % Giảm Giá"><i class="fa-solid fa-percent"></i></button>
-                            <button data-action="sold" class="force-white bg-emerald-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-500 transition" title="Sửa Đã Bán"><i class="fa-solid fa-chart-simple"></i></button>
-                            <button data-action="stock" class="force-white bg-cyan-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-cyan-500 transition" title="Sửa Còn Lại"><i class="fa-solid fa-box-open"></i></button>
-                            <button data-action="delete" class="force-white bg-rose-600 text-white px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-rose-500 transition" title="Xóa"><i class="fa-solid fa-trash"></i></button>
-                        </td>`;
-                    tr.querySelector('[data-action="view-secret"]').addEventListener('click', () => window.viewSecret(accId));
-                    tr.querySelector('[data-action="cat"]').addEventListener('click', () => window.updateCategory(accId, cat));
-                    tr.querySelector('[data-action="title"]').addEventListener('click', () => window.updateTitle(accId, acc.title || ''));
-                    tr.querySelector('[data-action="info"]').addEventListener('click', () => window.updateInfo(accId));
-                    tr.querySelector('[data-action="price"]').addEventListener('click', () => window.updatePrice(accId, acc.price));
-                    tr.querySelector('[data-action="discount"]').addEventListener('click', () => window.updateStats(accId, 'discount_percent', discount, 'Nhập % giảm giá (0-100):'));
-                    tr.querySelector('[data-action="sold"]').addEventListener('click', () => window.updateStats(accId, 'sold_count', soldCount, 'Nhập số lượng đã bán:'));
-                    tr.querySelector('[data-action="stock"]').addEventListener('click', () => window.updateStats(accId, 'stock_left', stockLeft, 'Nhập số lượng còn lại:'));
-                    tr.querySelector('[data-action="delete"]').addEventListener('click', () => window.deleteAccount(accId));
-                    manageList.appendChild(tr);
-                });
-                if (statsEl) {
-                    statsEl.innerHTML = `
-                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Tổng: ${total}</span>
-                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Đang bán: ${avail}</span>
-                        <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">Đã bán: ${sold}</span>
-                    `;
-                }
-            });
-        }
-
-        function loadUsersData() {
-            const usersDataList = document.getElementById('users-data-list');
-            onSnapshot(collection(db, "users"), (snapshot) => {
-                usersDataList.innerHTML = '';
-                if (snapshot.empty) return usersDataList.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">Chưa có khách hàng nào.</td></tr>`;
-                snapshot.forEach(docSnap => {
-                    const userData = docSnap.data();
-                    const passwordDisplay = userData.password_hint
-                        ? `<span class="font-mono text-rose-400">${escapeHtml(userData.password_hint)}</span>`
-                        : '<span class="text-slate-500 italic">[Đã mã hóa Firebase]</span>';
-                    const roleBadge = userData.role === 'admin'
-                        ? '<span class="px-2.5 py-1 bg-purple-500/15 text-purple-400 border border-purple-500/30 text-xs font-bold rounded-full">Admin</span>'
-                        : '<span class="px-2.5 py-1 bg-slate-700 text-slate-300 text-xs font-bold rounded-full">User</span>';
-                    usersDataList.innerHTML += `
-                        <tr class="hover:bg-slate-800/40 transition">
-                            <td class="p-4 font-semibold text-white">${escapeHtml(userData.username || 'N/A')}</td>
-                            <td class="p-4 text-slate-400">${escapeHtml(userData.email)}</td>
-                            <td class="p-4 text-sm">${passwordDisplay}</td>
-                            <td class="p-4 font-bold text-emerald-400">${Number(userData.balance || 0).toLocaleString()}đ</td>
-                            <td class="p-4">${roleBadge}</td>
-                        </tr>`;
-                });
-            });
-        }
-
-        window.viewSecret = async function(accId) {
-            try {
-                const secretSnap = await getDoc(doc(db, "account_secrets", accId));
-                customAlert(secretSnap.exists() ? secretSnap.data().account_info : "(chưa có dữ liệu)", 'info');
-            } catch (error) {
-                customAlert("Lỗi khi tải thông tin: " + error.message, 'error');
-            }
-        };
-
-        window.deleteAccount = async function(accId) {
-            if (!(await customConfirm("Bạn có chắc chắn muốn xóa sản phẩm này khỏi shop không?"))) return;
-            try {
-                const batch = writeBatch(db);
-                batch.delete(doc(db, "accounts", accId));
-                batch.delete(doc(db, "account_secrets", accId));
-                await batch.commit();
-                customAlert("Đã xóa sản phẩm thành công!", 'success');
-            } catch (error) { customAlert("Lỗi khi xóa: " + error.message, 'error'); }
-        };
-
-        window.updateCategory = async function(accId, currentCat) {
-            const newCat = await customPrompt("Nhập danh mục mới (acc / fruit / robux / service):", currentCat);
-            if (newCat === null) return;
-            const normalized = newCat.trim().toLowerCase();
-            if (!CATEGORY_META[normalized]) return customAlert("Chỉ chấp nhận: acc, fruit, robux, hoặc service!", 'warning');
-            try {
-                await updateDoc(doc(db, "accounts", accId), { category: normalized });
-                customAlert("Cập nhật danh mục thành công!", 'success');
-            } catch (error) { customAlert("Lỗi khi cập nhật danh mục: " + error.message, 'error'); }
-        };
-
-        window.updatePrice = async function(accId, currentPrice) {
-            const newPriceStr = await customPrompt("Nhập giá tiền mới (VNĐ):", currentPrice);
-            if (newPriceStr === null) return;
-            const newPrice = Number(newPriceStr);
-            if (isNaN(newPrice) || newPrice < 0) return customAlert("Vui lòng nhập một số hợp lệ!", 'error');
-            try {
-                await updateDoc(doc(db, "accounts", accId), { price: newPrice });
-                customAlert("Cập nhật giá thành công!", 'success');
-            } catch (error) { customAlert("Lỗi khi cập nhật giá: " + error.message, 'error'); }
-        };
-
-        window.updateTitle = async function(accId, currentTitle) {
-            const newTitle = await customPrompt("Nhập tiêu đề mới:", currentTitle);
-            if (newTitle === null) return;
-            if (newTitle.trim() === "") return customAlert("Tiêu đề không được để trống!", 'error');
-            try {
-                await updateDoc(doc(db, "accounts", accId), { title: newTitle.trim() });
-                customAlert("Cập nhật tiêu đề thành công!", 'success');
-            } catch (error) { customAlert("Lỗi khi cập nhật tiêu đề: " + error.message, 'error'); }
-        };
-
-        window.updateInfo = async function(accId) {
-            let currentInfo = "";
-            try {
-                const secretSnap = await getDoc(doc(db, "account_secrets", accId));
-                if (secretSnap.exists()) currentInfo = secretSnap.data().account_info || "";
-            } catch {}
-            const newInfo = await customPrompt("Nhập thông tin giao hàng mới (TK|MK hoặc ghi chú):", currentInfo);
-            if (newInfo === null) return;
-            if (newInfo.trim() === "") return customAlert("Thông tin không được để trống!", 'error');
-            try {
-                await setDoc(doc(db, "account_secrets", accId), { account_info: newInfo.trim() }, { merge: true });
-                customAlert("Cập nhật thông tin thành công!", 'success');
-            } catch (error) { customAlert("Lỗi khi cập nhật thông tin: " + error.message, 'error'); }
-        };
-
-        window.updateStats = async function(accId, fieldName, currentValue, promptMsg) {
-            const newValStr = await customPrompt(promptMsg, currentValue);
-            if (newValStr === null) return;
-            const newVal = Number(newValStr);
-            if (isNaN(newVal) || newVal < 0) return customAlert("Vui lòng nhập một số hợp lệ lớn hơn hoặc bằng 0!", 'error');
-            if (fieldName === 'discount_percent' && newVal > 100) return customAlert("% giảm giá không được vượt quá 100!", 'error');
-            try {
-                const updateData = {}; updateData[fieldName] = newVal;
-                await updateDoc(doc(db, "accounts", accId), updateData);
-                customAlert("Cập nhật thông số thành công!", 'success');
-            } catch (error) { customAlert("Lỗi khi cập nhật: " + error.message, 'error'); }
-        };
-
-        document.getElementById('add-image').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            const previewContainer = document.getElementById('image-preview-container');
-            const previewImage = document.getElementById('image-preview');
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => { previewImage.src = event.target.result; previewContainer.classList.remove('hidden'); };
-                reader.readAsDataURL(file);
-            } else {
-                previewContainer.classList.add('hidden');
-                previewImage.src = "";
-            }
-        });
-
-        function resizeAndCompressImage(file, maxWidth = 1200, maxHeight = 1200, maxSizeBytes = 900000) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = function(event) {
-                    const img = new Image();
-                    img.src = event.target.result;
-                    img.onload = function() {
-                        let width = img.width, height = img.height;
-                        if (width > maxWidth || height > maxHeight) {
-                            if (width / height > maxWidth / maxHeight) { height = Math.round((height * maxWidth) / width); width = maxWidth; }
-                            else { width = Math.round((width * maxHeight) / height); height = maxHeight; }
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width; canvas.height = height;
-                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                        let quality = 0.8, base64String = canvas.toDataURL('image/jpeg', quality);
-                        while (base64String.length > maxSizeBytes && quality > 0.1) {
-                            quality -= 0.1;
-                            base64String = canvas.toDataURL('image/jpeg', quality);
-                        }
-                        resolve(base64String);
-                    };
-                    img.onerror = reject;
-                };
-                reader.onerror = reject;
-            });
-        }
-
-        document.getElementById('admin-add-acc-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const submitBtn = document.getElementById('add-acc-submit-btn');
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Đang nạp và xử lý nén ảnh...";
-            const category = document.getElementById('add-category').value || 'acc';
-            const title = document.getElementById('add-title').value;
-            const price = Number(document.getElementById('add-price').value);
-            const accountInfo = document.getElementById('add-info').value;
-            const imageFile = document.getElementById('add-image').files[0];
-            async function saveToFirestore(imageUrl = null) {
-                try {
-                    const newAccRef = doc(collection(db, "accounts"));
-                    const batch = writeBatch(db);
-                    batch.set(newAccRef, {
-                        category, title, price, imageUrl,
-                        status: "available", buyer_uid: null, created_at: serverTimestamp(),
-                        discount_percent: 0, sold_count: 0, stock_left: 1
-                    });
-                    batch.set(doc(db, "account_secrets", newAccRef.id), { account_info: accountInfo });
-                    await batch.commit();
-                    await customAlert("Đăng sản phẩm thành công!", 'success');
-                    e.target.reset();
-                    document.getElementById('image-preview-container').classList.add('hidden');
-                } catch (error) {
-                    customAlert("Lỗi: " + error.message, 'error');
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Đăng Lên Cửa Hàng";
-                }
-            }
-            if (imageFile) {
-                try { await saveToFirestore(await resizeAndCompressImage(imageFile)); }
-                catch {
-                    customAlert("Có lỗi khi nén và xử lý ảnh!", 'error');
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Đăng Lên Cửa Hàng";
-                }
-            } else await saveToFirestore(null);
-        });
-
-        document.getElementById('add-bal-amount').addEventListener('input', function(e) {
-            let val = e.target.value;
-            const isNegative = val.startsWith('-');
-            let rawValue = val.replace(/\D/g, '');
-            if (!rawValue) { e.target.value = isNegative ? '-' : ''; return; }
-            e.target.value = (isNegative ? '-' : '') + Number(rawValue).toLocaleString('vi-VN');
-        });
-
-        document.getElementById('admin-add-balance-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const inputVal = document.getElementById('add-bal-username').value.trim();
-            const amountToAdd = Number(document.getElementById('add-bal-amount').value.replace(/\./g, ''));
-            if (isNaN(amountToAdd) || amountToAdd === 0) return customAlert("Vui lòng nhập số tiền hợp lệ!", 'error');
-            try {
-                const usersRef = collection(db, "users");
-                const q = inputVal.includes('@')
-                    ? query(usersRef, where("email", "==", inputVal))
-                    : query(usersRef, where("username", "==", inputVal));
-                const querySnapshot = await getDocs(q);
-                if (querySnapshot.empty) return customAlert(`Không tìm thấy tài khoản nào với thông tin: ${inputVal}`, 'error');
-                let targetUid = "";
-                querySnapshot.forEach((docSnap) => { targetUid = docSnap.id; });
-                await updateDoc(doc(db, "users", targetUid), { balance: increment(amountToAdd) });
-                await customAlert(`Đã cộng/trừ ${amountToAdd.toLocaleString('vi-VN')}đ cho tài khoản (${inputVal}) thành công!`, 'success');
-                e.target.reset();
-            } catch (error) {
-                customAlert("Lỗi khi cộng tiền: " + error.message, 'error');
-            }
-        });
+    
     </script>
     <script src="themes/blox.js?v=1"></script>
 </body>
