@@ -61,6 +61,62 @@
         </div>
     </div>
 
+    
+    <!-- Search Modal (Bi Huynh style) -->
+    <div id="search-modal" class="hidden fixed inset-0 z-[10002] bg-black/75 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-20">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-2">
+                <h3 class="font-black text-white text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
+                    <span data-i18n="search_modal_title">Tìm kiếm &amp; bộ lọc</span>
+                </h3>
+                <button type="button" onclick="closeSearchModal()" data-i18n="btn_close" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Đóng</button>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input id="modal-search-input" type="text" data-i18n-placeholder="search_ph" placeholder="Tìm tên acc, trái ác quỷ, Robux, cày thuê..." class="w-full pl-9 pr-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-400 focus:ring-2 focus:ring-sky-500 outline-none">
+                </div>
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" data-i18n="search_cats_label">Danh mục trên shop</div>
+                    <div id="search-modal-cats" class="flex flex-wrap gap-2"></div>
+                </div>
+                <button type="button" onclick="submitSearchModal()" class="force-white w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-sm font-extrabold shadow-lg transition">
+                    <i class="fa-solid fa-magnifying-glass mr-1.5"></i> <span data-i18n="search_btn_go">Xem kết quả</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Modal (VI + EN only, Bi Huynh style) -->
+    <div id="lang-modal" class="hidden fixed inset-0 z-[10002] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-2">
+                <h3 class="font-black text-white text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-sky-400"></i>
+                    <span data-i18n="lang_modal_title">Chọn ngôn ngữ</span>
+                </h3>
+                <button type="button" onclick="closeLangModal()" data-i18n="btn_close" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Đóng</button>
+            </div>
+            <div class="p-4 sm:p-5 grid grid-cols-2 gap-3">
+                <button type="button" id="lang-opt-vi" onclick="setLanguage('vi')" class="p-3.5 rounded-2xl border text-left flex items-center gap-3 transition bg-sky-500/15 border-sky-500/50">
+                    <span class="text-2xl">🇻🇳</span>
+                    <div>
+                        <div class="font-extrabold text-white text-sm">Tiếng Việt</div>
+                        <div class="text-[11px] text-slate-400">Vietnamese</div>
+                    </div>
+                </button>
+                <button type="button" id="lang-opt-en" onclick="setLanguage('en')" class="p-3.5 rounded-2xl border text-left flex items-center gap-3 transition bg-slate-800/70 border-slate-700 hover:border-sky-500/40">
+                    <span class="text-2xl">🇺🇸</span>
+                    <div>
+                        <div class="font-extrabold text-white text-sm">English</div>
+                        <div class="text-[11px] text-slate-400">Tiếng Anh</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Mobile Slide-out Sidebar -->
     <div id="mobile-sidebar" class="hidden fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm">
         <div class="w-72 max-w-[82vw] h-full bg-slate-900 border-r border-slate-800 flex flex-col p-5">
@@ -118,8 +174,8 @@
                 <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left">
                     <img src="IMG_3719.png" alt="Logo" class="w-9 h-9 rounded-xl object-cover border border-sky-500/40 shrink-0">
                     <div class="leading-tight">
-                        <div class="font-black text-white text-sm sm:text-base tracking-tight">ACCREGGIATOT<span class="text-sky-400">.SITE</span></div>
-                        <div class="text-[10px] sm:text-[11px] font-semibold text-slate-400">Blox Fruits Store</div>
+                        <div class="font-black text-white text-xs sm:text-base tracking-tight">ACCREGGIATOT<span class="text-sky-400">.SITE</span></div>
+                        <div class="hidden sm:block text-[11px] font-semibold text-slate-400">Blox Fruits Store</div>
                     </div>
                 </button>
             </div>
@@ -132,18 +188,45 @@
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-1">
-                <button onclick="switchTab('home')" data-tab="home" class="nav-link active-nav">Cửa hàng</button>
-                <button onclick="switchTab('recharge')" data-tab="recharge" class="nav-link">Nạp tiền</button>
-                <button onclick="switchTab('history')" data-tab="history" class="nav-link">Đơn hàng</button>
-                <button onclick="switchTab('support')" data-tab="support" class="nav-link">Hỗ trợ</button>
+                <button onclick="switchTab('home')" data-tab="home" data-i18n="nav_shop" class="nav-link active-nav">Cửa hàng</button>
+                <button onclick="switchTab('recharge')" data-tab="recharge" data-i18n="nav_topup" class="nav-link">Nạp tiền</button>
+                <button onclick="switchTab('history')" data-tab="history" data-i18n="nav_orders" class="nav-link">Đơn hàng</button>
+                <button onclick="switchTab('support')" data-tab="support" data-i18n="nav_support" class="nav-link">Hỗ trợ</button>
             </nav>
 
-            <!-- User Area -->
-            <div id="user-area" class="flex items-center gap-2 shrink-0">
+            <!-- Header Quick Icons: Search, Lang, Bell -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="header-search-btn" onclick="openSearchModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center transition" title="Tìm kiếm" aria-label="Tìm kiếm">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </button>
+                <button type="button" id="header-lang-btn" onclick="openLangModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm flex items-center justify-center transition" title="Ngôn ngữ" aria-label="Ngôn ngữ">
+                    <span id="header-lang-flag">🇻🇳</span>
+                </button>
+                <div class="relative">
+                    <button type="button" id="header-notif-btn" onclick="toggleNotifPanel(event)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center transition relative" title="Thông báo" aria-label="Thông báo">
+                        <i class="fa-regular fa-bell text-sm"></i>
+                        <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+                    </button>
+                    <!-- Notification Popover -->
+                    <div id="notif-panel" class="hidden fixed sm:absolute right-3 sm:right-0 top-16 sm:top-[calc(100%+8px)] w-[calc(100vw-24px)] max-w-[340px] rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl z-[120] overflow-hidden">
+                        <div class="px-4 py-3 bg-amber-500/15 border-b border-slate-800 flex items-center justify-between">
+                            <div class="font-extrabold text-white text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-bell text-amber-400"></i>
+                                <span data-i18n="notif_title">Thông báo</span>
+                            </div>
+                            <button type="button" onclick="document.getElementById('notif-panel').classList.add('hidden')" class="text-slate-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div id="notif-list" class="max-h-72 overflow-y-auto p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <span data-i18n="notif_empty">Chưa có thông báo. Khi đơn của bạn được nhận, hoàn thành hoặc có thay đổi, shop sẽ báo ở đây.</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="user-area" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button id="theme-toggle" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center transition" title="Chuyển sáng/tối">
                     <i class="fa-solid fa-moon text-yellow-400" id="theme-icon"></i>
                 </button>
-                <button onclick="switchTab('auth')" class="force-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white px-3.5 sm:px-4 py-2 rounded-xl font-bold transition text-xs sm:text-sm shadow-lg">Đăng nhập</button>
+                <button onclick="switchTab('auth')" data-i18n="btn_login" class="force-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white px-3 sm:px-4 py-2 rounded-xl font-bold transition text-xs sm:text-sm shadow-lg whitespace-nowrap" data-i18n="btn_login">Đăng nhập</button>
+                </div>
             </div>
         </div>
     </header>
@@ -162,18 +245,16 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             accreggiatot.site • Giao dịch tự động 24/7
                         </div>
-                        <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-white leading-tight tracking-tight">
-                            Shop Acc, Trái Ác Quỷ &amp; <span class="text-sky-400">Cày Thuê Blox Fruits</span>
-                        </h1>
+                        <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-white leading-tight tracking-tight" data-i18n="hero_title">Shop Acc, Trái Ác Quỷ &amp; <span class="text-sky-400">Cày Thuê Blox Fruits</span></h1>
                         <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-                            Chuyên cung cấp acc Max LV, Random, Tộc V4, trái ác quỷ vĩnh viễn, Gamepass, nạp Robux và dịch vụ cày thuê uy tín.
+                            <span data-i18n="hero_sub">Chuyên cung cấp acc Max LV, Random, Tộc V4, trái ác quỷ vĩnh viễn, Gamepass, nạp Robux và dịch vụ cày thuê uy tín.</span>
                         </p>
                         <div class="flex flex-wrap items-center gap-2.5 pt-1">
                             <button type="button" onclick="filterCategory('all')" class="force-white inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg transition">
-                                <i class="fa-solid fa-store"></i> Xem sản phẩm
+                                <i class="fa-solid fa-store"></i> <span data-i18n="btn_browse">Xem sản phẩm</span>
                             </button>
                             <button onclick="switchTab('recharge')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition">
-                                <i class="fa-solid fa-wallet text-emerald-400"></i> Nạp tiền ngay
+                                <i class="fa-solid fa-wallet text-emerald-400"></i> <span data-i18n="btn_topup_now">Nạp tiền ngay</span>
                             </button>
                             <a href="https://zalo.me/0334671178" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 font-bold text-sm border border-amber-500/30 transition">
                                 <i class="fa-solid fa-comment-dots"></i> Zalo Admin
@@ -209,9 +290,9 @@
             <div>
                 <div class="flex items-center justify-between mb-3.5">
                     <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-                        <span class="w-1.5 h-5 rounded-full bg-sky-400"></span> Danh mục nổi bật
+                        <span class="w-1.5 h-5 rounded-full bg-sky-400"></span> <span data-i18n="sec_featured_cats">Danh mục nổi bật</span>
                     </h2>
-                    <button onclick="filterCategory('all')" class="text-xs font-bold text-sky-400 hover:underline">Xem tất cả</button>
+                    <button onclick="filterCategory('all')" data-i18n="btn_view_all" class="text-xs font-bold text-sky-400 hover:underline">Xem tất cả</button>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div id="cat-card-acc" onclick="filterCategory('acc')" class="cat-card rounded-2xl p-5 flex items-center gap-4">
@@ -219,7 +300,7 @@
                             <i class="fa-solid fa-user-ninja"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="font-extrabold text-white text-base">Acc Blox Fruits</div>
+                            <div class="font-extrabold text-white text-base" data-i18n="cat_acc">Acc Blox Fruits</div>
                             <div class="text-xs text-slate-400 mt-0.5 truncate">Max LV, Random, Tộc V4</div>
                             <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-sky-400">
                                 <span id="cat-count-acc">0</span> sản phẩm đang bán <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -232,7 +313,7 @@
                             <i class="fa-solid fa-apple-whole"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="font-extrabold text-white text-base">Trái Ác Quỷ &amp; Robux</div>
+                            <div class="font-extrabold text-white text-base" data-i18n="cat_fruit">Trái Ác Quỷ &amp; Robux</div>
                             <div class="text-xs text-slate-400 mt-0.5 truncate">Gamepass, Perm, Nạp Robux</div>
                             <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-amber-400">
                                 <span id="cat-count-fruit">0</span> sản phẩm đang bán <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -245,7 +326,7 @@
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="font-extrabold text-white text-base">Dịch Vụ Cày Thuê</div>
+                            <div class="font-extrabold text-white text-base" data-i18n="cat_service">Dịch Vụ Cày Thuê</div>
                             <div class="text-xs text-slate-400 mt-0.5 truncate">Up V4, Farm LV, Săn Boss</div>
                             <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
                                 <span id="cat-count-service">0</span> gói đang mở <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -261,7 +342,7 @@
             <!-- Product Catalog Anchor -->
             <div id="catalog-anchor" class="hidden space-y-4 scroll-mt-20">
                 <button type="button" onclick="resetHomeView()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i> Quay lại danh mục
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i> <span data-i18n="btn_back_cats">Quay lại danh mục</span>
                 </button>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
@@ -315,7 +396,7 @@
             <!-- 4-Step Buying Guide (Bi Huynh style) -->
             <div class="store-panel rounded-3xl p-5 sm:p-7">
                 <h2 class="text-lg sm:text-xl font-black text-white mb-5 flex items-center gap-2">
-                    <i class="fa-solid fa-list-ol text-sky-400"></i> Mua hàng trong 4 bước
+                    <i class="fa-solid fa-list-ol text-sky-400"></i> <span data-i18n="sec_4steps">Mua hàng trong 4 bước</span>
                 </h2>
                 <div class="space-y-4">
                     <div class="flex items-start gap-3.5">
@@ -348,7 +429,7 @@
                     </div>
                 </div>
                 <button type="button" onclick="switchTab('guide')" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-extrabold transition">
-                    Xem hướng dẫn chi tiết <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    <span data-i18n="btn_view_guide">Xem hướng dẫn chi tiết</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
                 </button>
             </div>
 
@@ -357,9 +438,9 @@
                 <div class="store-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div>
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold mb-2.5">
-                            <i class="fa-solid fa-handshake"></i> Thu mua &amp; Giao dịch riêng
+                            <i class="fa-solid fa-handshake"></i> <span data-i18n="buyback_badge">Thu mua &amp; Giao dịch riêng</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-white mb-1.5">Shop nhận thu mua acc &amp; trái hiếm</h3>
+                        <h3 class="text-lg font-extrabold text-white mb-1.5" data-i18n="buyback_title">Shop nhận thu mua acc &amp; trái hiếm</h3>
                         <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                             Cần bán acc Blox Fruits cũ, trái Dragon, Kitsune hoặc cần báo giá cày thuê theo yêu cầu? Nhắn trực tiếp Zalo Admin để được định giá nhanh.
                         </p>
@@ -371,9 +452,9 @@
 
                 <div class="store-panel rounded-2xl p-5 sm:p-6 border-amber-500/30">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold mb-2.5">
-                        <i class="fa-solid fa-triangle-exclamation"></i> Cảnh báo giả mạo
+                        <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="scam_badge">Cảnh báo giả mạo</span>
                     </div>
-                    <h3 class="text-lg font-extrabold text-white mb-1.5">Chỉ giao dịch tại tên miền chính chủ</h3>
+                    <h3 class="text-lg font-extrabold text-white mb-1.5" data-i18n="scam_title">Chỉ giao dịch tại tên miền chính chủ</h3>
                     <ul class="text-xs sm:text-sm text-slate-400 space-y-1.5 leading-relaxed">
                         <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>Website duy nhất: <strong class="text-white">accreggiatot.site</strong></li>
                         <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>STK MB Bank duy nhất: <strong class="text-white">0354426873</strong> (TRAN THE HIEN)</li>
@@ -387,14 +468,14 @@
         <section id="section-guide" class="page-section space-y-6">
             <div class="flex items-center justify-between gap-3">
                 <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i> Quay lại cửa hàng
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i> <span data-i18n="btn_back_shop">Quay lại cửa hàng</span>
                 </button>
                 <span class="text-xs font-bold text-sky-400">accreggiatot.site</span>
             </div>
 
             <div class="space-y-3">
                 <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                    <i class="fa-solid fa-book-open text-sky-400"></i> Hướng dẫn mua hàng chi tiết
+                    <i class="fa-solid fa-book-open text-sky-400"></i> <span data-i18n="sec_guide_title">Hướng dẫn mua hàng chi tiết</span>
                 </h2>
                 <p class="text-sm text-slate-400">Làm theo 6 bước dưới đây để đặt hàng nhanh chóng và an toàn trên shop.</p>
             </div>
@@ -447,7 +528,7 @@
             <!-- FAQ ACCORDION -->
             <div class="space-y-3 pt-2">
                 <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                    <i class="fa-solid fa-circle-question text-amber-400"></i> Câu hỏi thường gặp
+                    <i class="fa-solid fa-circle-question text-amber-400"></i> <span data-i18n="sec_faq_title">Câu hỏi thường gặp</span>
                 </h2>
                 <div class="space-y-2.5" id="faq-list">
                     <div class="store-panel rounded-2xl overflow-hidden">
@@ -502,7 +583,7 @@
         <!-- MY ACCOUNT SECTION (Bi Huynh style) -->
         <section id="section-account" class="page-section max-w-2xl mx-auto space-y-5">
             <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                <i class="fa-solid fa-user-circle text-sky-400"></i> Tài khoản của tôi
+                <i class="fa-solid fa-user-circle text-sky-400"></i> <span data-i18n="sec_my_account">Tài khoản của tôi</span>
             </h2>
 
             <!-- Card 1: Profile Summary -->
@@ -538,7 +619,7 @@
 
             <!-- Card 2: Basic Info -->
             <div class="store-panel rounded-3xl p-5 sm:p-6">
-                <h3 class="text-xl font-black text-white mb-5">Thông tin cơ bản</h3>
+                <h3 class="text-xl font-black text-white mb-5" data-i18n="sec_basic_info">Thông tin cơ bản</h3>
                 <form id="account-info-form" class="space-y-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-200 mb-1.5">Tên đăng nhập</label>
@@ -557,13 +638,13 @@
                         <label class="block text-sm font-bold text-slate-200 mb-1.5">Link ảnh đại diện (https)</label>
                         <input type="url" id="acc-info-avatar" placeholder="https://..." class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
                     </div>
-                    <button type="submit" id="acc-info-save-btn" class="force-white px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition">Lưu thông tin</button>
+                    <button type="submit" id="acc-info-save-btn" class="force-white px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition"><span data-i18n="btn_save_info">Lưu thông tin</span></button>
                 </form>
             </div>
 
             <!-- Card 3: Change Password -->
             <div class="store-panel rounded-3xl p-5 sm:p-6">
-                <h3 class="text-xl font-black text-white mb-5">Đổi mật khẩu</h3>
+                <h3 class="text-xl font-black text-white mb-5" data-i18n="sec_change_pwd">Đổi mật khẩu</h3>
                 <form id="account-password-form" class="space-y-4">
                     <div>
                         <label class="block text-sm font-bold text-slate-200 mb-1.5">Mật khẩu hiện tại</label>
@@ -577,7 +658,7 @@
                         <label class="block text-sm font-bold text-slate-200 mb-1.5">Nhập lại mật khẩu mới</label>
                         <input type="password" id="acc-pwd-confirm" required minlength="6" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
                     </div>
-                    <button type="submit" id="acc-pwd-save-btn" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-extrabold transition">Đổi mật khẩu</button>
+                    <button type="submit" id="acc-pwd-save-btn" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-extrabold transition"><span data-i18n="btn_change_pwd">Đổi mật khẩu</span></button>
                 </form>
             </div>
         </section>
@@ -586,16 +667,16 @@
         <section id="section-wallet" class="page-section max-w-2xl mx-auto space-y-5">
             <div class="space-y-2">
                 <h2 class="text-2xl font-black text-white flex items-center gap-2">
-                    <i class="fa-solid fa-wallet text-sky-400"></i> Ví của tôi
+                    <i class="fa-solid fa-wallet text-sky-400"></i> <span data-i18n="sec_my_wallet">Ví của tôi</span>
                 </h2>
-                <p class="text-sm text-slate-400 leading-relaxed">Mọi thay đổi số dư đều có mã tham chiếu và được lưu vĩnh viễn.</p>
+                <p class="text-sm text-slate-400 leading-relaxed"><span data-i18n="wallet_sub">Mọi thay đổi số dư đều có mã tham chiếu và được lưu vĩnh viễn.</span></p>
                 <div class="pt-1">
                     <button type="button" onclick="switchTab('recharge')" class="force-white px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition">Nạp tiền</button>
                 </div>
             </div>
 
             <div class="store-panel rounded-3xl p-5 sm:p-6">
-                <div class="text-xs font-semibold text-slate-400 mb-1">Số dư hiện tại</div>
+                <div class="text-xs font-semibold text-slate-400 mb-1"><span data-i18n="label_cur_balance">Số dư hiện tại</span></div>
                 <div id="wallet-balance-display" class="text-3xl font-black text-rose-400">0đ</div>
             </div>
 
@@ -615,7 +696,7 @@
         <section id="section-recharge" class="page-section">
             <div class="flex items-center gap-2.5 mb-5">
                 <span class="w-1.5 h-6 bg-gradient-to-b from-emerald-400 to-sky-500 rounded-full"></span>
-                <h3 class="text-xl font-extrabold text-white">Nạp Tiền Vào Tài Khoản</h3>
+                <h3 class="text-xl font-extrabold text-white" data-i18n="sec_topup_title">Nạp Tiền Vào Tài Khoản</h3>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="store-panel p-6 rounded-2xl">
@@ -739,7 +820,7 @@
                     <div id="forgot-password-link-container" class="text-right">
                         <button type="button" onclick="switchTab('forgot')" class="text-xs text-sky-400 hover:underline font-bold">Quên mật khẩu?</button>
                     </div>
-                    <button type="submit" class="force-white w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg" id="auth-submit-btn">Đăng nhập</button>
+                    <button type="submit" class="force-white w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg" id="auth-submit-btn" data-i18n="btn_login">Đăng nhập</button>
                 </form>
                 <div class="mt-6 pt-5 border-t border-slate-800 text-center text-sm text-slate-400">
                     <span id="auth-toggle-text">Chưa có tài khoản?</span>
@@ -775,7 +856,7 @@
         <section id="section-history" class="page-section">
             <div class="flex items-center gap-2.5 mb-5">
                 <span class="w-1.5 h-6 bg-gradient-to-b from-sky-400 to-blue-500 rounded-full"></span>
-                <h3 class="text-xl font-extrabold text-white">Đơn Hàng &amp; Lịch Sử Mua</h3>
+                <h3 class="text-xl font-extrabold text-white" data-i18n="sec_orders_title">Đơn Hàng &amp; Lịch Sử Mua</h3>
             </div>
             <div class="store-panel rounded-2xl overflow-x-auto">
                 <table class="w-full text-left min-w-[650px]">
@@ -800,7 +881,7 @@
                     <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-3xl text-sky-400">
                         <i class="fa-solid fa-headset"></i>
                     </div>
-                    <h3 class="text-2xl font-black mb-2 text-white">Hỗ Trợ Khách Hàng 24/7</h3>
+                    <h3 class="text-2xl font-black mb-2 text-white" data-i18n="sec_support_title">Hỗ Trợ Khách Hàng 24/7</h3>
                     <p class="mb-6 text-slate-400 text-sm sm:text-base max-w-lg mx-auto">Cần tư vấn chọn acc Blox Fruits, nhận trái ác quỷ, nạp Robux hoặc gửi thông tin cày thuê? Nhắn ngay Zalo Admin.</p>
                     <a href="https://zalo.me/0334671178" target="_blank" rel="noopener noreferrer" class="force-white inline-flex items-center gap-2.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold py-3.5 px-8 rounded-2xl transition shadow-lg">
                         <i class="fa-solid fa-comment-dots text-lg"></i> Chat Zalo Admin: 0334671178
@@ -844,19 +925,19 @@
     <nav class="mobile-bottom-nav md:hidden" aria-label="Điều hướng di động">
         <button type="button" data-mbn="home" onclick="switchTab('home')" class="mbn-item active-mbn">
             <i class="fa-solid fa-store"></i>
-            <span>Cửa hàng</span>
+            <span data-i18n="nav_shop">Cửa hàng</span>
         </button>
         <button type="button" data-mbn="recharge" onclick="switchTab('recharge')" class="mbn-item">
             <i class="fa-solid fa-wallet"></i>
-            <span>Nạp tiền</span>
+            <span data-i18n="nav_topup">Nạp tiền</span>
         </button>
         <button type="button" data-mbn="history" onclick="switchTab('history')" class="mbn-item">
             <i class="fa-solid fa-receipt"></i>
-            <span>Đơn hàng</span>
+            <span data-i18n="nav_orders">Đơn hàng</span>
         </button>
         <button type="button" data-mbn="account" onclick="openAccountTab()" class="mbn-item">
             <i class="fa-solid fa-user"></i>
-            <span>Tài khoản</span>
+            <span data-i18n="nav_account">Tài khoản</span>
         </button>
     </nav>
 
@@ -1363,7 +1444,7 @@
             } else {
                 userArea.innerHTML = `
                     ${themeBtnHtml()}
-                    <button onclick="switchTab('auth')" class="force-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white px-3.5 sm:px-4 py-2 rounded-xl font-bold transition text-xs sm:text-sm shadow-lg">Đăng nhập</button>
+                    <button onclick="switchTab('auth')" class="force-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white px-3.5 sm:px-4 py-2 rounded-xl font-bold transition text-xs sm:text-sm shadow-lg" data-i18n="btn_login">Đăng nhập</button>
                 `;
                 bindThemeToggle();
                 document.getElementById('bank-syntax').innerText = "NAPTIEN";
@@ -1400,7 +1481,7 @@
                 const cat = getItemCategory(item);
                 const catMatch = (activeCategory === 'all') || (cat === activeCategory);
                 const subMatch = !activeSubCategory || (item.subCategoryId === activeSubCategory);
-                const titleMatch = (item.title || '').toLowerCase().includes(keyword);
+                const titleMatch = normalizeVN(item.title || '').includes(normalizeVN(keyword));
                 const p = Number(item.price || 0);
                 let priceMatch = true;
                 if (priceFilter === 'under50') priceMatch = p < 50000;
@@ -1724,6 +1805,7 @@
                 const items = [];
                 snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
                 items.sort((a, b) => (b.created_at?.toMillis?.() || 0) - (a.created_at?.toMillis?.() || 0));
+                renderNotifPanel(items);
                 if (items.length === 0) {
                     listEl.innerHTML = `
                         <div class="py-10 text-center">
@@ -1787,6 +1869,190 @@
                 customAlert('Lỗi tạo yêu cầu nạp tiền: ' + (err.message || ''), 'error');
             }
         });
+
+        // ===== ACCENT-INSENSITIVE VIETNAMESE NORMALIZER =====
+        function normalizeVN(str) {
+            return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+        }
+
+        // ===== SEARCH MODAL =====
+        window.openSearchModal = function() {
+            const modal = document.getElementById('search-modal');
+            const input = document.getElementById('modal-search-input');
+            const catsEl = document.getElementById('search-modal-cats');
+            if (!modal || !catsEl) return;
+            const lang = getSavedLang();
+            const baseCats = [
+                { label: lang === 'en' ? 'All' : 'Tất cả', action: () => { closeSearchModal(); filterCategory('all'); } },
+                { label: lang === 'en' ? 'Blox Fruits Acc' : 'Acc Blox Fruits', action: () => { closeSearchModal(); filterCategory('acc'); } },
+                { label: lang === 'en' ? 'Fruits & Gamepass' : 'Gamepass & Trái Ác Quỷ', action: () => { closeSearchModal(); filterCategory('fruit'); } },
+                { label: 'Robux', action: () => { closeSearchModal(); filterCategory('robux'); } },
+                { label: lang === 'en' ? 'Boosting Services' : 'Dịch vụ cày thuê', action: () => { closeSearchModal(); filterCategory('service'); } }
+            ];
+            catsEl.innerHTML = '';
+            baseCats.forEach(c => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-3 py-1.5 rounded-full bg-slate-800 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-500/40 text-slate-200 text-xs font-bold transition';
+                btn.textContent = c.label;
+                btn.addEventListener('click', c.action);
+                catsEl.appendChild(btn);
+            });
+            allCategories.forEach(sub => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 text-xs font-bold transition';
+                btn.textContent = sub.name;
+                btn.addEventListener('click', () => { closeSearchModal(); filterSubCategory(sub.id, sub.group); });
+                catsEl.appendChild(btn);
+            });
+            if (input && catalogSearch) input.value = catalogSearch.value;
+            modal.classList.remove('hidden');
+            setTimeout(() => input?.focus(), 60);
+        };
+        window.closeSearchModal = function() {
+            document.getElementById('search-modal')?.classList.add('hidden');
+        };
+        window.submitSearchModal = function() {
+            const val = document.getElementById('modal-search-input')?.value || '';
+            if (catalogSearch) catalogSearch.value = val;
+            if (headerSearch) headerSearch.value = val;
+            closeSearchModal();
+            document.getElementById('catalog-anchor')?.classList.remove('hidden');
+            switchTab('home');
+            renderProductList();
+            setTimeout(() => document.getElementById('catalog-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        };
+        document.getElementById('search-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'search-modal') closeSearchModal();
+        });
+        document.getElementById('modal-search-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitSearchModal();
+            if (e.key === 'Escape') closeSearchModal();
+        });
+
+        // ===== NOTIFICATIONS PANEL =====
+        window.toggleNotifPanel = function(e) {
+            if (e) e.stopPropagation();
+            document.getElementById('notif-panel')?.classList.toggle('hidden');
+        };
+        document.addEventListener('click', () => {
+            document.getElementById('notif-panel')?.classList.add('hidden');
+        });
+        document.getElementById('notif-panel')?.addEventListener('click', (e) => e.stopPropagation());
+
+        function renderNotifPanel(items) {
+            const listEl = document.getElementById('notif-list');
+            const dot = document.getElementById('notif-dot');
+            if (!listEl) return;
+            const lang = getSavedLang();
+            if (!items || items.length === 0) {
+                if (dot) dot.classList.add('hidden');
+                listEl.innerHTML = lang === 'en'
+                    ? 'No notifications yet. When your order is received, completed, or updated, updates will appear here.'
+                    : 'Chưa có thông báo. Khi đơn của bạn được nhận, hoàn thành hoặc có thay đổi, shop sẽ báo ở đây.';
+                return;
+            }
+            if (dot) dot.classList.remove('hidden');
+            listEl.innerHTML = items.slice(0, 8).map(tx => {
+                const amt = Number(tx.amount || 0);
+                const amtStr = (amt >= 0 ? '+' : '') + amt.toLocaleString('vi-VN') + 'đ';
+                let stText = lang === 'en' ? 'Pending' : 'Đang chờ';
+                let stColor = 'text-amber-400';
+                if (tx.status === 'success') { stText = lang === 'en' ? 'Completed' : 'Thành công'; stColor = 'text-emerald-400'; }
+                else if (tx.status === 'failed') { stText = lang === 'en' ? 'Failed' : 'Thất bại'; stColor = 'text-rose-400'; }
+                return `<div class="py-2.5 border-b border-slate-800 last:border-b-0 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="font-bold text-white text-xs truncate">${escapeHtml(tx.note || (lang === 'en' ? 'Wallet update' : 'Biến động ví'))}</div>
+                        <div class="text-[11px] ${stColor} font-semibold">${stText}</div>
+                    </div>
+                    <div class="text-xs font-black shrink-0 ${amt >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${amtStr}</div>
+                </div>`;
+            }).join('');
+        }
+
+        // ===== LANGUAGE SWITCHER (VI + EN ONLY) =====
+        const I18N = {
+            vi: {
+                nav_shop: 'Cửa hàng', nav_topup: 'Nạp tiền', nav_orders: 'Đơn hàng', nav_support: 'Hỗ trợ', nav_account: 'Tài khoản',
+                btn_login: 'Đăng nhập', btn_close: 'Đóng', btn_view_all: 'Xem tất cả', btn_view_guide: 'Xem hướng dẫn chi tiết',
+                btn_browse: 'Xem sản phẩm', btn_topup_now: 'Nạp tiền ngay', btn_back_cats: 'Quay lại danh mục', btn_back_shop: 'Quay lại cửa hàng',
+                btn_save_info: 'Lưu thông tin', btn_change_pwd: 'Đổi mật khẩu',
+                sec_featured_cats: 'Danh mục nổi bật', sec_4steps: 'Mua hàng trong 4 bước', sec_guide_title: 'Hướng dẫn mua hàng chi tiết',
+                sec_faq_title: 'Câu hỏi thường gặp', sec_my_account: 'Tài khoản của tôi', sec_my_wallet: 'Ví của tôi',
+                sec_topup_title: 'Nạp Tiền Vào Tài Khoản', sec_orders_title: 'Đơn Hàng & Lịch Sử Mua', sec_support_title: 'Hỗ Trợ Khách Hàng 24/7',
+                sec_basic_info: 'Thông tin cơ bản', sec_change_pwd: 'Đổi mật khẩu',
+                cat_acc: 'Acc Blox Fruits', cat_fruit: 'Trái Ác Quỷ & Robux', cat_service: 'Dịch Vụ Cày Thuê',
+                hero_title: 'Shop Acc, Trái Ác Quỷ & <span class="text-sky-400">Cày Thuê Blox Fruits</span>',
+                hero_sub: 'Chuyên cung cấp acc Max LV, Random, Tộc V4, trái ác quỷ vĩnh viễn, Gamepass, nạp Robux và dịch vụ cày thuê uy tín.',
+                label_cur_balance: 'Số dư hiện tại', wallet_sub: 'Mọi thay đổi số dư đều có mã tham chiếu và được lưu vĩnh viễn.',
+                buyback_badge: 'Thu mua & Giao dịch riêng', buyback_title: 'Shop nhận thu mua acc & trái hiếm',
+                scam_badge: 'Cảnh báo giả mạo', scam_title: 'Chỉ giao dịch tại tên miền chính chủ',
+                notif_title: 'Thông báo', notif_empty: 'Chưa có thông báo. Khi đơn của bạn được nhận, hoàn thành hoặc có thay đổi, shop sẽ báo ở đây.',
+                search_modal_title: 'Tìm kiếm & bộ lọc', search_cats_label: 'Danh mục trên shop', search_btn_go: 'Xem kết quả',
+                search_ph: 'Tìm tên acc, trái ác quỷ, Robux, cày thuê...', lang_modal_title: 'Chọn ngôn ngữ'
+            },
+            en: {
+                nav_shop: 'Shop', nav_topup: 'Top up', nav_orders: 'Orders', nav_support: 'Support', nav_account: 'Account',
+                btn_login: 'Sign in', btn_close: 'Close', btn_view_all: 'View all', btn_view_guide: 'View detailed guide',
+                btn_browse: 'Browse items', btn_topup_now: 'Top up now', btn_back_cats: 'Back to categories', btn_back_shop: 'Back to shop',
+                btn_save_info: 'Save changes', btn_change_pwd: 'Change password',
+                sec_featured_cats: 'Featured Categories', sec_4steps: 'Buy in 4 simple steps', sec_guide_title: 'Detailed Buying Guide',
+                sec_faq_title: 'Frequently Asked Questions', sec_my_account: 'My Account', sec_my_wallet: 'My Wallet',
+                sec_topup_title: 'Top Up Your Account', sec_orders_title: 'Orders & Purchase History', sec_support_title: '24/7 Customer Support',
+                sec_basic_info: 'Basic Information', sec_change_pwd: 'Change Password',
+                cat_acc: 'Blox Fruits Accounts', cat_fruit: 'Fruits & Robux', cat_service: 'Boosting Services',
+                hero_title: 'Blox Fruits <span class="text-sky-400">Accounts, Fruits &amp; Boosting</span>',
+                hero_sub: 'Trusted store for Max LV accounts, Random, Race V4, Permanent Fruits, Gamepass, Robux and boosting services.',
+                label_cur_balance: 'Current Balance', wallet_sub: 'Every balance change includes a reference code and is saved permanently.',
+                buyback_badge: 'Buy-back & Direct Trade', buyback_title: 'We buy accounts & rare fruits',
+                scam_badge: 'Anti-scam Warning', scam_title: 'Only trade on our official domain',
+                notif_title: 'Notifications', notif_empty: 'No notifications yet. When your order is received, completed, or updated, updates will appear here.',
+                search_modal_title: 'Search & Filters', search_cats_label: 'Shop Categories', search_btn_go: 'Show results',
+                search_ph: 'Search accounts, fruits, Robux, boosting...', lang_modal_title: 'Select Language'
+            }
+        };
+
+        function getSavedLang() {
+            try { return localStorage.getItem('accreg-lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; }
+        }
+        window.openLangModal = function() {
+            document.getElementById('lang-modal')?.classList.remove('hidden');
+        };
+        window.closeLangModal = function() {
+            document.getElementById('lang-modal')?.classList.add('hidden');
+        };
+        document.getElementById('lang-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'lang-modal') closeLangModal();
+        });
+        window.setLanguage = function(lang) {
+            const code = lang === 'en' ? 'en' : 'vi';
+            try { localStorage.setItem('accreg-lang', code); } catch {}
+            applyLanguage(code);
+            closeLangModal();
+        };
+        function applyLanguage(code) {
+            const dict = I18N[code] || I18N.vi;
+            document.documentElement.lang = code;
+            const flagEl = document.getElementById('header-lang-flag');
+            if (flagEl) flagEl.textContent = code === 'en' ? '🇺🇸' : '🇻🇳';
+            const viBtn = document.getElementById('lang-opt-vi');
+            const enBtn = document.getElementById('lang-opt-en');
+            if (viBtn && enBtn) {
+                viBtn.className = 'p-3.5 rounded-2xl border text-left flex items-center gap-3 transition ' + (code === 'vi' ? 'bg-sky-500/15 border-sky-500/50' : 'bg-slate-800/70 border-slate-700 hover:border-sky-500/40');
+                enBtn.className = 'p-3.5 rounded-2xl border text-left flex items-center gap-3 transition ' + (code === 'en' ? 'bg-sky-500/15 border-sky-500/50' : 'bg-slate-800/70 border-slate-700 hover:border-sky-500/40');
+            }
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k] !== undefined) el.innerHTML = dict[k];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-i18n-placeholder');
+                if (dict[k] !== undefined) el.placeholder = dict[k];
+            });
+            if (!currentUser) renderNotifPanel([]);
+        }
+        applyLanguage(getSavedLang());
     </script>
     <script src="themes/blox.js?v=1"></script>
 </body>
