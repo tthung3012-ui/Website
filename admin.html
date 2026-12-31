@@ -99,6 +99,9 @@
                 <button type="button" data-atab="manage" onclick="switchAdminTab('manage')" class="cat-pill">
                     <i class="fa-solid fa-list-check mr-1"></i> Quản lý sản phẩm
                 </button>
+                <button type="button" data-atab="tx" onclick="switchAdminTab('tx')" class="cat-pill">
+                    <i class="fa-solid fa-wallet mr-1"></i> Duyệt nạp / Ví
+                </button>
                 <button type="button" data-atab="users" onclick="switchAdminTab('users')" class="cat-pill">
                     <i class="fa-solid fa-users mr-1"></i> Khách hàng
                 </button>
@@ -242,6 +245,28 @@
                 </div>
             </div>
 
+            <!-- TAB 3: TRANSACTIONS / TOPUP APPROVAL -->
+            <div id="atab-tx" class="hidden space-y-4">
+                <h2 class="text-xl font-extrabold text-white">Duyệt Yêu Cầu Nạp &amp; Biến Động Số Dư</h2>
+                <div class="store-panel rounded-2xl overflow-x-auto">
+                    <table class="w-full text-left min-w-[780px]">
+                        <thead>
+                            <tr class="bg-slate-800/70 text-xs uppercase tracking-wider border-b border-slate-700 text-slate-300">
+                                <th class="p-4">Mã / Thời gian</th>
+                                <th class="p-4">Khách hàng</th>
+                                <th class="p-4">Nội dung</th>
+                                <th class="p-4">Số tiền</th>
+                                <th class="p-4">Trạng thái</th>
+                                <th class="p-4 text-center">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-tx-list" class="text-sm divide-y divide-slate-800">
+                            <tr><td colspan="6" class="p-6 text-center text-slate-500">Đang tải dữ liệu...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- TAB 3: USERS DATA -->
             <div id="atab-users" class="hidden space-y-4">
                 <h2 class="text-xl font-extrabold text-white">Dữ Liệu Khách Hàng</h2>
@@ -373,7 +398,7 @@
 
         // Admin Tabs
         window.switchAdminTab = function(tab) {
-            ['categories', 'add', 'manage', 'users'].forEach(t => {
+            ['categories', 'add', 'manage', 'tx', 'users'].forEach(t => {
                 document.getElementById('atab-' + t)?.classList.toggle('hidden', t !== tab);
             });
             document.querySelectorAll('[data-atab]').forEach(btn => {
@@ -398,6 +423,7 @@
                     listenersStarted = true;
                     loadCategories();
                     loadManageAccounts();
+                    loadAdminTransactions();
                     loadUsersData();
                 }
             } else {
@@ -690,7 +716,19 @@
                 if (querySnapshot.empty) return customAlert(`Không tìm thấy tài khoản nào với thông tin: ${inputVal}`, 'error');
                 let targetUid = "";
                 querySnapshot.forEach((docSnap) => { targetUid = docSnap.id; });
+                let targetEmail = inputVal.includes('@') ? inputVal : '';
+                let targetUsername = inputVal.includes('@') ? '' : inputVal;
+                querySnapshot.forEach((docSnap) => { targetEmail = docSnap.data().email || targetEmail; targetUsername = docSnap.data().username || targetUsername; });
                 await updateDoc(doc(db, "users", targetUid), { balance: increment(amountToAdd) });
+                try {
+                    await addDoc(collection(db, "transactions"), {
+                        uid: targetUid, email: targetEmail, username: targetUsername,
+                        type: amountToAdd >= 0 ? 'topup' : 'adjust',
+                        amount: amountToAdd, status: 'success',
+                        note: amountToAdd >= 0 ? 'Admin cộng tiền vào ví' : 'Admin điều chỉnh trừ tiền',
+                        created_at: serverTimestamp()
+                    });
+                } catch {}
                 await customAlert(`Đã cộng/trừ ${amountToAdd.toLocaleString('vi-VN')}đ cho tài khoản (${inputVal}) thành công!`, 'success');
                 e.target.reset();
             } catch (error) {
@@ -871,6 +909,77 @@
                 await updateDoc(doc(db, "accounts", accId), updateData);
                 customAlert("Cập nhật thông số thành công!", 'success');
             } catch (error) { customAlert("Lỗi: " + error.message, 'error'); }
+        }
+
+        function loadAdminTransactions() {
+            const tbody = document.getElementById('admin-tx-list');
+            if (!tbody) return;
+            onSnapshot(collection(db, "transactions"), (snapshot) => {
+                const items = [];
+                snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.created_at?.toMillis?.() || 0) - (a.created_at?.toMillis?.() || 0));
+                if (items.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-500">Chưa có giao dịch nào.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = '';
+                items.forEach(tx => {
+                    const amt = Number(tx.amount || 0);
+                    const amtStr = (amt >= 0 ? '+' : '') + amt.toLocaleString('vi-VN') + 'đ';
+                    const amtClass = amt >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                    const refCode = '#' + (tx.id || '').slice(0, 8).toUpperCase();
+                    let dateStr = 'Vừa xong';
+                    if (tx.created_at?.toDate) {
+                        const d = tx.created_at.toDate();
+                        dateStr = `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')} ${d.getDate().toString().padStart(2,'0')}/${(d.getMonth()+1).toString().padStart(2,'0')}`;
+                    }
+                    let badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">Đang chờ</span>';
+                    if (tx.status === 'success') badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Thành công</span>';
+                    else if (tx.status === 'failed') badge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">Thất bại</span>';
+
+                    const actionsHtml = (tx.status === 'pending' && tx.type === 'topup')
+                        ? `<div class="flex items-center justify-center gap-1.5">
+                               <button data-txact="approve" class="force-white px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Duyệt</button>
+                               <button data-txact="reject" class="force-white px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Từ chối</button>
+                           </div>`
+                        : `<span class="text-xs text-slate-500">Đã xử lý</span>`;
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-800/40 transition';
+                    tr.innerHTML = `
+                        <td class="p-4 text-xs font-mono text-slate-300"><div>${refCode}</div><div class="text-slate-500">${dateStr}</div></td>
+                        <td class="p-4 text-xs"><div class="font-bold text-white">${escapeHtml(tx.username || '-')}</div><div class="text-slate-400">${escapeHtml(tx.email || '')}</div></td>
+                        <td class="p-4 text-xs text-slate-200">${escapeHtml(tx.note || '')}</td>
+                        <td class="p-4 font-black text-sm ${amtClass}">${amtStr}</td>
+                        <td class="p-4">${badge}</td>
+                        <td class="p-4 text-center">${actionsHtml}</td>`;
+
+                    const approveBtn = tr.querySelector('[data-txact="approve"]');
+                    const rejectBtn = tr.querySelector('[data-txact="reject"]');
+                    if (approveBtn) {
+                        approveBtn.addEventListener('click', async () => {
+                            if (!(await customConfirm(`Duyệt nạp +${amt.toLocaleString('vi-VN')}đ cho ${tx.email || tx.username}?`))) return;
+                            try {
+                                await updateDoc(doc(db, "users", tx.uid), { balance: increment(amt) });
+                                await updateDoc(doc(db, "transactions", tx.id), { status: 'success' });
+                                customAlert('Đã duyệt nạp tiền thành công!', 'success');
+                            } catch (err) { customAlert('Lỗi: ' + err.message, 'error'); }
+                        });
+                    }
+                    if (rejectBtn) {
+                        rejectBtn.addEventListener('click', async () => {
+                            if (!(await customConfirm(`Đánh dấu giao dịch ${refCode} là Thất bại?`))) return;
+                            try {
+                                await updateDoc(doc(db, "transactions", tx.id), { status: 'failed' });
+                                customAlert('Đã đánh dấu Thất bại!', 'info');
+                            } catch (err) { customAlert('Lỗi: ' + err.message, 'error'); }
+                        });
+                    }
+                    tbody.appendChild(tr);
+                });
+            }, () => {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-amber-300 text-xs">Chưa cấp quyền cho collection <code>transactions</code> trong Firestore Rules.</td></tr>';
+            });
         }
     </script>
 </body>
