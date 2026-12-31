@@ -1,0 +1,358 @@
+/* =========================================================
+   TẾT NGUYÊN ĐÁN — themes/tet.css
+   Tải SAU themes/blox.css. Chỉ ghi đè giao diện, không đụng logic.
+   ========================================================= */
+
+:root {
+    --tet-red-950: #2a0a0a;
+    --tet-red-900: #7f1d1d;
+    --tet-red-700: #b91c1c;
+    --tet-red-500: #dc2626;
+    --tet-gold-200: #fef3c7;
+    --tet-gold-300: #fde68a;
+    --tet-gold-400: #fbbf24;
+    --tet-gold-500: #f59e0b;
+    --tet-gold-700: #b45309;
+    --tet-jade: #22c55e;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    color: #fdf6e3;
+    background-color: #1a0707 !important;
+    background-image:
+        radial-gradient(ellipse 90% 50% at 50% -10%, rgba(220, 38, 38, 0.38), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(245, 158, 11, 0.14), transparent 70%),
+        linear-gradient(180deg, #2a0a0a 0%, #160505 55%, #0c0303 100%) !important;
+    background-attachment: scroll; /* fixed gây giật trên iOS Safari */
+}
+img, svg, video { max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* ---------- LIGHT MODE: kem vàng ấm ---------- */
+body.light-mode {
+    color: #3b0a0a !important;
+    background-color: #fff7e6 !important;
+    background-image:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(220, 38, 38, 0.12), transparent 70%),
+        linear-gradient(180deg, #fff8ea 0%, #fdecc8 100%) !important;
+}
+body.light-mode .text-white { color: #3b0a0a !important; }
+body.light-mode .text-slate-200,
+body.light-mode .text-slate-300,
+body.light-mode .text-slate-400 { color: #6b3a1e !important; }
+
+/* ---------- Bảng màu: xanh dương cũ -> vàng kim / đỏ Tết ---------- */
+.text-sky-400, .text-cyan-400 { color: var(--tet-gold-400) !important; }
+.text-blue-400 { color: var(--tet-gold-300) !important; }
+.bg-sky-500\/15, .bg-sky-500\/20, .bg-sky-500\/25 { background-color: rgba(245, 158, 11, 0.16) !important; }
+.border-sky-500\/30, .border-sky-500\/40, .border-sky-500\/50 { border-color: rgba(251, 191, 36, 0.45) !important; }
+.focus\:ring-sky-500:focus { --tw-ring-color: rgba(251, 191, 36, 0.6) !important; }
+.focus\:ring-emerald-500:focus { --tw-ring-color: rgba(251, 191, 36, 0.6) !important; }
+
+/* Nút gradient xanh -> gradient đỏ-vàng Tết */
+[class*="from-sky-"][class*="to-blue-"] {
+    background-image: linear-gradient(135deg, #b91c1c 0%, #dc2626 45%, #f59e0b 100%) !important;
+    color: #fffbeb;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.btn-sheen::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 251, 235, 0.45), transparent);
+}
+
+/* ---------- HEADER + THANH MENU ---------- */
+.store-header {
+    position: sticky;
+    background: linear-gradient(180deg, rgba(60, 8, 8, 0.97), rgba(35, 6, 6, 0.94)) !important;
+    border-bottom: none !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.store-header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, #b45309, #fde68a, #f59e0b, #fde68a, #b45309);
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
+}
+body.light-mode .store-header { background: rgba(255, 250, 235, 0.95) !important; }
+
+.nav-link:hover { color: var(--tet-gold-300) !important; background: rgba(251, 191, 36, 0.1) !important; }
+.nav-link.active-nav {
+    color: var(--tet-gold-300) !important;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.35), rgba(245, 158, 11, 0.25)) !important;
+    box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.5) !important;
+}
+body.light-mode .nav-link.active-nav {
+    color: #9a3412 !important;
+    background: linear-gradient(135deg, #fde68a, #fecaca) !important;
+}
+
+.cat-pill, .active-pill { transition: transform .15s ease; }
+.active-pill {
+    background: linear-gradient(135deg, #b91c1c, #f59e0b) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+}
+
+.mobile-bottom-nav {
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(45, 8, 8, 0.97), rgba(24, 5, 5, 0.98)) !important;
+    border-top: 1px solid rgba(251, 191, 36, 0.35) !important;
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.6);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body.light-mode .mobile-bottom-nav { background: rgba(255, 250, 235, 0.97) !important; }
+.mbn-item i { transition: transform .25s ease, filter .25s ease; }
+.mbn-item.active-mbn { color: var(--tet-gold-300) !important; }
+.mbn-item.active-mbn i { transform: translateY(-2px); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.7)); }
+
+/* Nút Zalo nổi: nâng lên trên thanh menu đáy trên iPhone */
+#zalo-float,
+a.zalo-float,
+a[href*="zalo.me"][class*="fixed"] {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 86px) !important;
+}
+@media (min-width: 768px) {
+    #zalo-float,
+    a.zalo-float,
+    a[href*="zalo.me"][class*="fixed"] { bottom: 24px !important; }
+}
+@media (max-width: 767px) {
+    main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ---------- HERO ---------- */
+.hero-surface {
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.88), rgba(69, 10, 10, 0.92) 55%, rgba(120, 53, 15, 0.85)) !important;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.hero-surface::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(253, 230, 138, 0.25);
+    border-radius: 22px;
+    pointer-events: none;
+}
+.hero-surface h1 .text-sky-400 {
+    background: linear-gradient(90deg, #fde68a, #f59e0b, #fde68a);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    animation: tetShimmer 3.5s linear infinite;
+}
+body.light-mode .hero-surface {
+    background: linear-gradient(135deg, #fff7e6, #fde9c0 60%, #fecaca) !important;
+    color: #3b0a0a;
+}
+body.light-mode .hero-surface h1 { color: #7f1d1d !important; }
+
+.tet-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #fff7d6;
+    background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+    border: 1px solid rgba(251, 191, 36, 0.7);
+    box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.6);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+.tet-ribbon-dot { width: 4px; height: 4px; border-radius: 50%; background: #fde68a; }
+
+.tet-lantern {
+    display: none;
+    position: absolute;
+    top: 0;
+    transform-origin: 50% 0;
+    animation: tetSwing 4s ease-in-out infinite;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+.tet-lantern svg { width: 26px; height: auto; display: block; }
+.tet-lantern.l { left: 14px; }
+.tet-lantern.r { right: 14px; animation-delay: -2s; }
+@media (min-width: 768px) { .tet-lantern { display: block; } }
+
+.tet-couplet {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .3em;
+    color: var(--tet-gold-300);
+    opacity: .5;
+    pointer-events: none;
+}
+.tet-couplet.l { left: 8px; }
+.tet-couplet.r { right: 8px; }
+@media (min-width: 1024px) { .tet-couplet { display: block; } }
+
+/* ---------- PANEL, THẺ, MODAL ---------- */
+.store-panel,
+.product-card,
+.cat-card {
+    background: linear-gradient(160deg, rgba(60, 12, 12, 0.72), rgba(28, 8, 8, 0.82)) !important;
+    border: 1px solid rgba(251, 191, 36, 0.28) !important;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(253, 230, 138, 0.08) !important;
+}
+.product-card:hover, .cat-card:hover { border-color: rgba(251, 191, 36, 0.6) !important; }
+body.light-mode .store-panel,
+body.light-mode .product-card,
+body.light-mode .cat-card {
+    background: linear-gradient(160deg, #fffdf6, #fff4dc) !important;
+    border-color: rgba(180, 83, 9, 0.25) !important;
+    box-shadow: 0 14px 30px -18px rgba(120, 53, 15, 0.35) !important;
+}
+
+#custom-modal .modal-box,
+#search-modal > div,
+#lang-modal > div {
+    background: linear-gradient(160deg, #3b0d0d, #1a0606) !important;
+    border: 1px solid rgba(251, 191, 36, 0.4) !important;
+}
+body.light-mode #custom-modal .modal-box,
+body.light-mode #search-modal > div,
+body.light-mode #lang-modal > div {
+    background: linear-gradient(160deg, #fffdf6, #fff1d6) !important;
+}
+
+#welcome-modal { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.welcome-box {
+    background: linear-gradient(170deg, #4a0e0e, #1f0606) !important;
+    border: 1px solid rgba(251, 191, 36, 0.5) !important;
+    box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.08), 0 30px 60px -20px rgba(0, 0, 0, 0.7) !important;
+}
+.welcome-box::before {
+    content: "";
+    display: block;
+    height: 4px;
+    margin: -28px -24px 16px;
+    background: linear-gradient(90deg, #b45309, #fde68a, #b45309);
+    border-radius: 24px 24px 0 0;
+}
+body.light-mode .welcome-box {
+    background: linear-gradient(170deg, #fffdf6, #fff1d6) !important;
+    border-color: rgba(180, 83, 9, 0.35) !important;
+}
+
+.toast-item {
+    background: linear-gradient(135deg, #2a0a0a, #3b0d0d) !important;
+    border: 1px solid rgba(251, 191, 36, 0.45) !important;
+    color: #fdf6e3 !important;
+}
+body.light-mode .toast-item { background: #fffdf6 !important; color: #3b0a0a !important; }
+
+footer {
+    background: linear-gradient(180deg, rgba(40, 8, 8, 0.92), rgba(20, 4, 4, 0.96)) !important;
+    border-top: 1px solid rgba(251, 191, 36, 0.3) !important;
+}
+body.light-mode footer { background: #fff3d6 !important; border-color: rgba(180, 83, 9, 0.25) !important; }
+
+/* ---------- TÍCH XANH ĐỘNG (dùng chung) ---------- */
+.tet-tick {
+    display: inline-block;
+    overflow: visible;
+    animation: tetPop .5s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.tet-tick .c {
+    fill: rgba(34, 197, 94, 0.14);
+    stroke: var(--tet-jade);
+    stroke-width: 3;
+    stroke-dasharray: 164;
+    stroke-dashoffset: 164;
+    animation: tetDrawCircle .6s cubic-bezier(.65, 0, .45, 1) forwards;
+}
+.tet-tick .k {
+    fill: none;
+    stroke: var(--tet-jade);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 34;
+    stroke-dashoffset: 34;
+    animation: tetDrawCheck .4s ease-out .5s forwards;
+}
+.tet-modal-tick { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.5)); }
+
+/* ---------- HOA MAI / HOA ĐÀO RƠI ---------- */
+#tet-petals {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 44;
+}
+.tet-petal {
+    position: absolute;
+    top: -40px;
+    width: var(--sz, 14px);
+    height: calc(var(--sz, 14px) * 1.2);
+    opacity: var(--op, .7);
+    animation: tetFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+    will-change: transform;
+}
+.tet-petal svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: tetSpin var(--spin, 6s) linear infinite;
+}
+
+/* ---------- PHÁO HOA NHỎ ---------- */
+.tet-spark {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10003;
+    animation: tetSparkOut .9s ease-out forwards;
+}
+
+/* ---------- CHUYỂN THEME / NGÔN NGỮ MƯỢT ---------- */
+html.tet-switching,
+html.tet-switching * {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important;
+}
+html.tet-lang [data-i18n] { animation: tetLangFade .4s ease; }
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes tetPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes tetDrawCircle { to { stroke-dashoffset: 0; } }
+@keyframes tetDrawCheck { to { stroke-dashoffset: 0; } }
+@keyframes tetFall {
+    0%   { transform: translate3d(0, -40px, 0); }
+    100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+@keyframes tetSpin { to { transform: rotate(360deg); } }
+@keyframes tetSparkOut {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+}
+@keyframes tetShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes tetSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes tetLangFade { from { opacity: .35; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+/* ---------- GIẢM CHUYỂN ĐỘNG ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #tet-petals, .tet-spark, .tet-lantern { display: none !important; }
+    .tet-tick .c, .tet-tick .k { animation: none; stroke-dashoffset: 0; }
+    .hero-surface h1 .text-sky-400 { animation: none; }
+}
