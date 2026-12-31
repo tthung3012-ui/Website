@@ -161,6 +161,50 @@
                 height: 32px;
             }
         }
+    
+        /* Category Page Light-Mode & Active Pill Polish */
+        #catalog-subcat-pills .cat-page-pill-active,
+        #catalog-subcat-pills .cat-page-pill-active span {
+            background: linear-gradient(135deg, #c81e28 0%, #e11d48 100%) !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        body.light-mode #catalog-subcat-pills .cat-page-pill:not(.cat-page-pill-active) {
+            background: rgba(255, 255, 255, 0.94) !important;
+            border-color: rgba(217, 155, 56, 0.55) !important;
+            color: #3f1014 !important;
+            -webkit-text-fill-color: #3f1014 !important;
+            box-shadow: 0 2px 6px rgba(120, 40, 20, 0.08);
+        }
+        body.light-mode #catalog-subcat-pills .cat-page-pill:not(.cat-page-pill-active) i,
+        body.light-mode #catalog-subcat-pills .cat-page-pill:not(.cat-page-pill-active) span {
+            color: #3f1014 !important;
+            -webkit-text-fill-color: #3f1014 !important;
+        }
+        body.light-mode #catalog-filter-shell {
+            background: rgba(255, 255, 255, 0.94) !important;
+            border-color: rgba(217, 155, 56, 0.55) !important;
+            box-shadow: 0 2px 10px rgba(120, 40, 20, 0.06);
+        }
+        body.light-mode #catalog-filter-shell .catalog-filter-trigger,
+        body.light-mode #catalog-filter-shell .catalog-filter-trigger span {
+            color: #3f1014 !important;
+            -webkit-text-fill-color: #3f1014 !important;
+            background: transparent !important;
+        }
+        body.light-mode #catalog-filter-shell #catalog-filter-body {
+            border-top-color: rgba(217, 155, 56, 0.35) !important;
+        }
+        body.light-mode #catalog-filter-shell input,
+        body.light-mode #catalog-filter-shell select {
+            background: #fffaf0 !important;
+            border-color: rgba(217, 155, 56, 0.5) !important;
+            color: #3f1014 !important;
+        }
+        body.light-mode #catalog-filter-shell input::placeholder {
+            color: #9c7a5f !important;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -471,7 +515,7 @@
 
                 <!-- 4. Back Pill + Sibling Sub-category Pills -->
                 <div id="catalog-subcat-pills" class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="resetHomeView()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
+                    <button type="button" onclick="resetHomeView()" class="cat-page-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
                         <i class="fa-solid fa-arrow-left text-[11px]"></i> <span data-i18n="btn_back_cats">Tất cả danh mục</span>
                     </button>
                 </div>
@@ -480,8 +524,8 @@
                 <button type="button" id="clear-subcat-btn" onclick="filterCategory('all')" class="hidden"></button>
 
                 <!-- 5. Collapsible Search & Filter Bar -->
-                <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 overflow-hidden">
-                    <button type="button" id="toggle-filter-btn" onclick="toggleCatalogFilters()" class="w-full px-4 py-3 flex items-center justify-between text-sm font-extrabold text-white hover:bg-slate-800/80 transition">
+                <div id="catalog-filter-shell" class="catalog-filter-shell rounded-2xl border border-slate-700/80 bg-slate-800/60 overflow-hidden">
+                    <button type="button" id="toggle-filter-btn" onclick="toggleCatalogFilters()" class="catalog-filter-trigger w-full px-4 py-3 flex items-center justify-between text-sm font-extrabold text-white hover:bg-slate-800/80 transition">
                         <span class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-amber-400 text-xs"></i> Tìm kiếm &amp; bộ lọc</span>
                         <i id="toggle-filter-icon" class="fa-solid fa-caret-down text-slate-400 transition-transform"></i>
                     </button>
@@ -1435,7 +1479,7 @@
             const pillsEl = document.getElementById('catalog-subcat-pills');
             if (!pillsEl) return;
             let htmlPills = `
-                <button type="button" onclick="resetHomeView()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
+                <button type="button" onclick="resetHomeView()" class="cat-page-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
                     <i class="fa-solid fa-arrow-left text-[11px]"></i> <span data-i18n="btn_back_cats">Tất cả danh mục</span>
                 </button>`;
 
@@ -1447,16 +1491,16 @@
                 siblings.forEach(c => {
                     const isActive = activeSubCategory === c.id;
                     const cls = isActive
-                        ? 'force-white bg-gradient-to-r from-rose-600 to-rose-500 text-white border border-rose-500 shadow-md'
-                        : 'bg-slate-800/70 hover:bg-slate-700/80 text-white border border-slate-600/80';
+                        ? 'cat-page-pill cat-page-pill-active force-white bg-gradient-to-r from-rose-600 to-rose-500 text-white border border-rose-500 shadow-md'
+                        : 'cat-page-pill bg-slate-800/70 hover:bg-slate-700/80 text-white border border-slate-600/80';
                     htmlPills += `<button type="button" onclick="filterSubCategory('${escapeHtml(c.id)}', '${escapeHtml(c.group)}')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition ${cls}">${escapeHtml(c.name)}</button>`;
                 });
             } else {
                 ['all', 'acc', 'fruit', 'robux', 'service'].forEach(k => {
                     const isActive = activeCategory === k && !activeSubCategory;
                     const cls = isActive
-                        ? 'force-white bg-gradient-to-r from-rose-600 to-rose-500 text-white border border-rose-500 shadow-md'
-                        : 'bg-slate-800/70 hover:bg-slate-700/80 text-white border border-slate-600/80';
+                        ? 'cat-page-pill cat-page-pill-active force-white bg-gradient-to-r from-rose-600 to-rose-500 text-white border border-rose-500 shadow-md'
+                        : 'cat-page-pill bg-slate-800/70 hover:bg-slate-700/80 text-white border border-slate-600/80';
                     const lbl = k === 'all' ? 'Tất cả' : GROUP_LABELS_VN[k].title;
                     htmlPills += `<button type="button" onclick="filterCategory('${k}')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition ${cls}">${lbl}</button>`;
                 });
@@ -1747,16 +1791,7 @@
             else if (sortType === 'price-desc') filtered.sort((a, b) => Number(b.price) - Number(a.price));
 
             if (countBadge) countBadge.textContent = filtered.length;
-            const clearSubBtn = document.getElementById('clear-subcat-btn');
-            if (clearSubBtn) {
-                if (activeSubCategory) {
-                    const subObj = allCategories.find(c => c.id === activeSubCategory);
-                    clearSubBtn.innerHTML = `${escapeHtml(subObj ? subObj.name : 'Mục đã chọn')} <i class="fa-solid fa-xmark"></i>`;
-                    clearSubBtn.classList.remove('hidden');
-                } else {
-                    clearSubBtn.classList.add('hidden');
-                }
-            }
+            document.getElementById('clear-subcat-btn')?.classList.add('hidden');
             productList.innerHTML = '';
 
             if (filtered.length === 0) {
