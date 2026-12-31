@@ -443,56 +443,6 @@
                 </div>
             </div>
 
-            <!-- 3 Main Category Cards (Bi Huynh style) -->
-            <div>
-                <div class="flex items-center justify-between mb-3.5">
-                    <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-                        <span class="w-1.5 h-5 rounded-full bg-sky-400"></span> <span data-i18n="sec_featured_cats">Danh mục nổi bật</span>
-                    </h2>
-                    <button onclick="filterCategory('all')" data-i18n="btn_view_all" class="text-xs font-bold text-sky-400 hover:underline">Xem tất cả</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div id="cat-card-acc" onclick="filterCategory('acc')" class="cat-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-2xl text-white force-white shrink-0 shadow-lg">
-                            <i class="fa-solid fa-user-ninja"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="font-extrabold text-white text-base" data-i18n="cat_acc">Acc Blox Fruits</div>
-                            <div class="text-xs text-slate-400 mt-0.5 truncate">Max LV, Random, Tộc V4</div>
-                            <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-sky-400">
-                                <span id="cat-count-acc">0</span> sản phẩm đang bán <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="cat-card-fruit" onclick="filterCategory('fruit')" class="cat-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-2xl text-white force-white shrink-0 shadow-lg">
-                            <i class="fa-solid fa-apple-whole"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="font-extrabold text-white text-base" data-i18n="cat_fruit">Trái Ác Quỷ &amp; Robux</div>
-                            <div class="text-xs text-slate-400 mt-0.5 truncate">Gamepass, Perm, Nạp Robux</div>
-                            <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-amber-400">
-                                <span id="cat-count-fruit">0</span> sản phẩm đang bán <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="cat-card-service" onclick="filterCategory('service')" class="cat-card rounded-2xl p-5 flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-2xl text-white force-white shrink-0 shadow-lg">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="font-extrabold text-white text-base" data-i18n="cat_service">Dịch Vụ Cày Thuê</div>
-                            <div class="text-xs text-slate-400 mt-0.5 truncate">Up V4, Farm LV, Săn Boss</div>
-                            <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
-                                <span id="cat-count-service">0</span> gói đang mở <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- Dynamic Sub-Category Sections (Bi Huynh style) -->
             <div id="dynamic-category-sections" data-home-only="1" class="space-y-7"></div>
 
