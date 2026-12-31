@@ -528,7 +528,7 @@
 
                 <div class="grid grid-cols-2 gap-2.5">
                     <button type="button" onclick="switchTab('history')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-bold transition">Đơn hàng</button>
-                    <button type="button" onclick="switchTab('recharge')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-bold transition">Lịch sử ví</button>
+                    <button type="button" onclick="switchTab('wallet')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-bold transition">Lịch sử ví</button>
                 </div>
                 <div class="space-y-2.5">
                     <button type="button" onclick="switchTab('recharge')" class="force-white w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition">Nạp tiền</button>
@@ -579,6 +579,35 @@
                     </div>
                     <button type="submit" id="acc-pwd-save-btn" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-extrabold transition">Đổi mật khẩu</button>
                 </form>
+            </div>
+        </section>
+
+        <!-- WALLET & TRANSACTIONS SECTION (Bi Huynh style) -->
+        <section id="section-wallet" class="page-section max-w-2xl mx-auto space-y-5">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-wallet text-sky-400"></i> Ví của tôi
+                </h2>
+                <p class="text-sm text-slate-400 leading-relaxed">Mọi thay đổi số dư đều có mã tham chiếu và được lưu vĩnh viễn.</p>
+                <div class="pt-1">
+                    <button type="button" onclick="switchTab('recharge')" class="force-white px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition">Nạp tiền</button>
+                </div>
+            </div>
+
+            <div class="store-panel rounded-3xl p-5 sm:p-6">
+                <div class="text-xs font-semibold text-slate-400 mb-1">Số dư hiện tại</div>
+                <div id="wallet-balance-display" class="text-3xl font-black text-rose-400">0đ</div>
+            </div>
+
+            <div class="store-panel rounded-3xl p-5 sm:p-6">
+                <div id="wallet-tx-list" class="space-y-3">
+                    <div class="py-10 text-center">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div class="font-extrabold text-white text-base">Chưa có biến động số dư</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -667,6 +696,9 @@
                             </div>
                         </div>
                     </div>
+                    <button type="button" id="confirm-bank-transfer-btn" class="force-white mt-4 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-bold shadow-lg transition">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> Báo Đã Chuyển Khoản (Tạo đơn chờ duyệt)
+                    </button>
                 </div>
             </div>
         </section>
@@ -831,7 +863,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, query, where, doc, onSnapshot, serverTimestamp, setDoc, updateDoc, increment, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, query, where, doc, onSnapshot, serverTimestamp, setDoc, addDoc, updateDoc, increment, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBuovkNlYRF_ECaqQEujJ9Lc6gn4ZjCmSA",
@@ -1023,7 +1055,7 @@
             document.addEventListener('click', () => dropdown.classList.remove('show'));
             dropdown.addEventListener('click', (e) => e.stopPropagation());
             document.getElementById('ud-account')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('account'); });
-            document.getElementById('ud-wallet')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('recharge'); });
+            document.getElementById('ud-wallet')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('wallet'); });
             document.getElementById('ud-recharge')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('recharge'); });
             document.getElementById('ud-history')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('history'); });
             document.getElementById('ud-logout')?.addEventListener('click', () => { signOut(auth); location.reload(); });
@@ -1106,7 +1138,7 @@
 
         // NAVIGATION
         window.switchTab = function(tabId) {
-            const protectedTabs = ['history', 'recharge', 'account'];
+            const protectedTabs = ['history', 'recharge', 'account', 'wallet'];
             if (protectedTabs.includes(tabId) && !currentUser) {
                 customAlert("Vui lòng đăng nhập để sử dụng tính năng này!", 'warning');
                 return switchTab('auth');
@@ -1308,6 +1340,7 @@
                     setTxt('acc-profile-handle', '@' + username);
                     setTxt('acc-profile-email', 'Email khôi phục: ' + (user.email || '-'));
                     setTxt('acc-profile-balance', Number(balance).toLocaleString() + 'đ');
+                    setTxt('wallet-balance-display', Number(balance).toLocaleString() + 'đ');
                     setTxt('acc-profile-role', (currentUserData?.role === 'admin') ? 'Quản trị viên' : 'Khách hàng');
                     let joinedStr = '-';
                     if (user.metadata?.creationTime) {
@@ -1326,6 +1359,7 @@
                     document.getElementById('qr-code-img').src = `https://img.vietqr.io/image/${nganHang}-${stkVietQR}-compact2.png?amount=0&addInfo=${encodeURIComponent(cuPhap)}&accountName=${encodeURIComponent(tenChuTK)}`;
                 });
                 loadHistory();
+                loadWallet();
             } else {
                 userArea.innerHTML = `
                     ${themeBtnHtml()}
@@ -1567,6 +1601,17 @@
                         status: "sold", buyer_uid: currentUser.uid, buyer_email: buyerEmail, sold_at: serverTimestamp()
                     });
                 });
+                try {
+                    await addDoc(collection(db, "transactions"), {
+                        uid: currentUser.uid,
+                        email: currentUser.email || '',
+                        type: 'purchase',
+                        amount: -Number((allAvailableAccounts.find(a => a.id === accId)?.price) || 0),
+                        status: 'success',
+                        note: 'Mua sản phẩm: ' + ((allAvailableAccounts.find(a => a.id === accId)?.title) || accId),
+                        created_at: serverTimestamp()
+                    });
+                } catch {}
                 await customAlert("Mua thành công! Vui lòng vào mục Đơn hàng để xem thông tin nhận hàng.", 'success');
                 switchTab('history');
             } catch (error) {
@@ -1668,6 +1713,78 @@
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Đổi mật khẩu';
+            }
+        });
+
+        function loadWallet() {
+            if (!currentUser) return;
+            const listEl = document.getElementById('wallet-tx-list');
+            if (!listEl) return;
+            onSnapshot(query(collection(db, "transactions"), where("uid", "==", currentUser.uid)), (snapshot) => {
+                const items = [];
+                snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.created_at?.toMillis?.() || 0) - (a.created_at?.toMillis?.() || 0));
+                if (items.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="py-10 text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <div class="font-extrabold text-white text-base">Chưa có biến động số dư</div>
+                        </div>`;
+                    return;
+                }
+                listEl.innerHTML = items.map(tx => {
+                    const amt = Number(tx.amount || 0);
+                    const amtStr = (amt >= 0 ? '+' : '') + amt.toLocaleString('vi-VN') + 'đ';
+                    const amtClass = amt >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                    const refCode = '#' + (tx.id || '').slice(0, 8).toUpperCase();
+                    let dateStr = 'Vừa xong';
+                    if (tx.created_at?.toDate) {
+                        const d = tx.created_at.toDate();
+                        dateStr = `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')} ${d.getDate().toString().padStart(2,'0')}/${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getFullYear()}`;
+                    }
+                    let statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">Đang chờ</span>';
+                    if (tx.status === 'success') statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Thành công</span>';
+                    else if (tx.status === 'failed') statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30">Thất bại</span>';
+                    return `
+                        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/70 flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="font-bold text-white text-sm truncate">${escapeHtml(tx.note || 'Giao dịch ví')}</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5 font-mono">${refCode} • ${dateStr}</div>
+                            </div>
+                            <div class="text-right shrink-0 space-y-1">
+                                <div class="font-black text-sm ${amtClass}">${amtStr}</div>
+                                <div>${statusBadge}</div>
+                            </div>
+                        </div>`;
+                }).join('');
+            }, () => {
+                listEl.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Chưa cấp quyền đọc lịch sử ví (Firestore Rules: <code>transactions</code>).</div>`;
+            });
+        }
+
+        document.getElementById('confirm-bank-transfer-btn')?.addEventListener('click', async () => {
+            if (!currentUser) return switchTab('auth');
+            const amtStr = await customPrompt('Nhập số tiền bạn vừa chuyển khoản (VNĐ, VD: 50000):');
+            if (amtStr === null) return;
+            const amount = Number(amtStr.replace(/\D/g, ''));
+            if (!amount || amount < 1000) return customAlert('Vui lòng nhập số tiền hợp lệ (tối thiểu 1,000đ)!', 'warning');
+            try {
+                await addDoc(collection(db, "transactions"), {
+                    uid: currentUser.uid,
+                    email: currentUser.email || '',
+                    username: currentUserData?.username || '',
+                    type: 'topup',
+                    amount,
+                    status: 'pending',
+                    note: 'Nạp tiền VietQR MB Bank',
+                    created_at: serverTimestamp()
+                });
+                await customAlert(`Đã tạo yêu cầu nạp ${amount.toLocaleString('vi-VN')}đ (trạng thái: Đang chờ). Admin sẽ kiểm tra và duyệt sớm nhất!`, 'success');
+                switchTab('wallet');
+            } catch (err) {
+                customAlert('Lỗi tạo yêu cầu nạp tiền: ' + (err.message || ''), 'error');
             }
         });
     </script>
