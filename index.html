@@ -395,7 +395,7 @@
         <section id="section-home" class="page-section active space-y-7">
 
             <!-- Hero Surface -->
-            <div class="hero-surface rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+            <div data-home-only="1" class="hero-surface rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-7 space-y-4">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-400 text-xs font-bold">
@@ -494,54 +494,76 @@
             </div>
 
             <!-- Dynamic Sub-Category Sections (Bi Huynh style) -->
-            <div id="dynamic-category-sections" class="space-y-7"></div>
+            <div id="dynamic-category-sections" data-home-only="1" class="space-y-7"></div>
 
-            <!-- Product Catalog Anchor -->
+            <!-- Dedicated Category Page View -->
             <div id="catalog-anchor" class="hidden space-y-4 scroll-mt-20">
-                <button type="button" onclick="resetHomeView()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
-                    <i class="fa-solid fa-arrow-left text-[10px]"></i> <span data-i18n="btn_back_cats">Quay lại danh mục</span>
+                <!-- 1. Breadcrumb -->
+                <nav id="catalog-breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400">
+                    <button type="button" onclick="resetHomeView()" class="hover:text-amber-400 transition">Trang chủ</button>
+                    <span class="opacity-60">/</span>
+                    <span id="bc-group">Danh mục</span>
+                    <span id="bc-sub-sep" class="hidden opacity-60">/</span>
+                    <span id="bc-sub" class="hidden text-white font-bold"></span>
+                </nav>
+
+                <!-- 2. Title & Subtitle -->
+                <div class="space-y-1">
+                    <h2 id="catalog-page-title" class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">Tất cả sản phẩm</h2>
+                    <p id="catalog-page-subtitle" class="text-sm sm:text-base text-slate-400 leading-relaxed">Chọn sản phẩm phù hợp, giao tự động 24/7 ngay sau khi thanh toán.</p>
+                </div>
+
+                <!-- 3. Guide & Warranty Notice Banner -->
+                <button type="button" onclick="switchTab('guide')" class="w-full rounded-2xl border border-amber-400/70 bg-amber-100/95 hover:bg-amber-100 px-4 py-3 text-left flex items-center justify-between gap-3 transition shadow-sm">
+                    <span class="text-sm font-bold text-amber-950 leading-snug">📖 Đọc Hướng dẫn &amp; Chính sách bảo hành trước khi mua</span>
+                    <i class="fa-solid fa-arrow-down text-amber-900 shrink-0"></i>
                 </button>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-                        <span class="w-1.5 h-5 rounded-full bg-amber-400"></span>
-                        Sản phẩm đang bán
-                        <span id="product-count-badge" class="ml-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">0</span>
-                        <button type="button" id="clear-subcat-btn" onclick="filterCategory('all')" class="hidden ml-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition"></button>
-                    </h2>
-                    <!-- Filter Pills -->
-                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
-                        <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-pill active-pill">Tất cả</button>
-                        <button type="button" data-cat="acc" onclick="filterCategory('acc')" class="cat-pill">Acc Blox Fruits</button>
-                        <button type="button" data-cat="fruit" onclick="filterCategory('fruit')" class="cat-pill">Trái / Gamepass</button>
-                        <button type="button" data-cat="robux" onclick="filterCategory('robux')" class="cat-pill">Nạp Robux</button>
-                        <button type="button" data-cat="service" onclick="filterCategory('service')" class="cat-pill">Cày thuê</button>
+
+                <!-- 4. Back Pill + Sibling Sub-category Pills -->
+                <div id="catalog-subcat-pills" class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="resetHomeView()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i> <span data-i18n="btn_back_cats">Tất cả danh mục</span>
+                    </button>
+                </div>
+
+                <!-- Hidden legacy sync anchors -->
+                <button type="button" id="clear-subcat-btn" onclick="filterCategory('all')" class="hidden"></button>
+
+                <!-- 5. Collapsible Search & Filter Bar -->
+                <div class="rounded-2xl border border-slate-700/80 bg-slate-800/60 overflow-hidden">
+                    <button type="button" id="toggle-filter-btn" onclick="toggleCatalogFilters()" class="w-full px-4 py-3 flex items-center justify-between text-sm font-extrabold text-white hover:bg-slate-800/80 transition">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-amber-400 text-xs"></i> Tìm kiếm &amp; bộ lọc</span>
+                        <i id="toggle-filter-icon" class="fa-solid fa-caret-down text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="catalog-filter-body" class="hidden px-3 sm:px-4 pb-3.5 pt-1 grid grid-cols-1 sm:grid-cols-12 gap-2.5 border-t border-slate-700/60">
+                        <div class="sm:col-span-6 relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input id="search-acc-input" type="text" placeholder="Tìm tên acc, trái ác quỷ, gói cày thuê..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm placeholder-slate-400 focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <select id="filter-price-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                                <option value="all">Tất cả mức giá</option>
+                                <option value="under50">Dưới 50,000đ</option>
+                                <option value="50to200">50,000đ - 200,000đ</option>
+                                <option value="over200">Trên 200,000đ</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <select id="sort-acc-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 outline-none">
+                                <option value="default">Mới nhất</option>
+                                <option value="price-asc">Giá thấp đến cao</option>
+                                <option value="price-desc">Giá cao đến thấp</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Search / Price / Sort Controls -->
-                <div class="store-panel rounded-2xl p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                    <div class="sm:col-span-6 relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input id="search-acc-input" type="text" placeholder="Tìm tên acc, trái ác quỷ, gói cày thuê..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder-slate-400 focus:ring-2 focus:ring-sky-500 outline-none">
-                    </div>
-                    <div class="sm:col-span-3">
-                        <select id="filter-price-select" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 outline-none">
-                            <option value="all">Tất cả mức giá</option>
-                            <option value="under50">Dưới 50,000đ</option>
-                            <option value="50to200">50,000đ - 200,000đ</option>
-                            <option value="over200">Trên 200,000đ</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-3">
-                        <select id="sort-acc-select" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:ring-2 focus:ring-sky-500 outline-none">
-                            <option value="default">Mới nhất</option>
-                            <option value="price-asc">Giá thấp đến cao</option>
-                            <option value="price-desc">Giá cao đến thấp</option>
-                        </select>
-                    </div>
+                <!-- 6. Product Count -->
+                <div class="text-sm sm:text-base font-bold text-slate-300 pt-0.5">
+                    <span id="product-count-badge">0</span> sản phẩm
                 </div>
 
-                <!-- Product Grid -->
+                <!-- 7. Product Grid -->
                 <div id="product-list" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div class="col-span-full store-panel rounded-2xl py-14 text-center text-slate-400">
                         <i class="fa-solid fa-spinner fa-spin text-2xl text-sky-400 mb-2"></i>
@@ -551,7 +573,7 @@
             </div>
 
             <!-- 4-Step Buying Guide (Bi Huynh style) -->
-            <div class="store-panel rounded-3xl p-5 sm:p-7">
+            <div data-home-only="1" class="store-panel rounded-3xl p-5 sm:p-7">
                 <h2 class="text-lg sm:text-xl font-black text-white mb-5 flex items-center gap-2">
                     <i class="fa-solid fa-list-ol text-sky-400"></i> <span data-i18n="sec_4steps">Mua hàng trong 4 bước</span>
                 </h2>
@@ -591,7 +613,7 @@
             </div>
 
             <!-- Buy-back & Anti-scam Notice (Bi Huynh style) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div data-home-only="1" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="store-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div>
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold mb-2.5">
@@ -1411,50 +1433,121 @@
             if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
         };
 
+        function setHomeCatalogMode(isCatalogOpen) {
+            document.querySelectorAll('[data-home-only="1"]').forEach(el => {
+                el.classList.toggle('hidden', isCatalogOpen);
+            });
+            document.getElementById('catalog-anchor')?.classList.toggle('hidden', !isCatalogOpen);
+        }
+
+        window.toggleCatalogFilters = function() {
+            const body = document.getElementById('catalog-filter-body');
+            const icon = document.getElementById('toggle-filter-icon');
+            if (!body) return;
+            const willOpen = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            if (icon) icon.style.transform = willOpen ? 'rotate(180deg)' : '';
+        };
+
+        const GROUP_LABELS_VN = {
+            acc: { title: 'Acc Blox Fruits', desc: 'Tài khoản Blox Fruits chất lượng, thông tin rõ ràng, giao tự động ngay tại Đơn hàng.' },
+            fruit: { title: 'Trái Ác Quỷ & Gamepass', desc: 'Trái ác quỷ vĩnh viễn, trái rương và Gamepass gửi nhanh theo username Roblox.' },
+            robux: { title: 'Nạp Robux', desc: 'Nạp Robux nhanh chóng, an toàn, hỗ trợ kiểm tra đơn 24/7.' },
+            service: { title: 'Cày Thuê', desc: 'Dịch vụ cày thuê Blox Fruits uy tín, bảo mật tài khoản, đúng tiến độ.' },
+            all: { title: 'Tất cả sản phẩm', desc: 'Chọn sản phẩm phù hợp, giao tự động 24/7 ngay sau khi thanh toán.' }
+        };
+
+        function renderCatalogHeader() {
+            const gKey = (activeCategory && GROUP_LABELS_VN[activeCategory]) ? activeCategory : 'all';
+            const gInfo = GROUP_LABELS_VN[gKey];
+            const subObj = activeSubCategory ? allCategories.find(c => c.id === activeSubCategory) : null;
+
+            const bcGroup = document.getElementById('bc-group');
+            const bcSubSep = document.getElementById('bc-sub-sep');
+            const bcSub = document.getElementById('bc-sub');
+            const titleEl = document.getElementById('catalog-page-title');
+            const subEl = document.getElementById('catalog-page-subtitle');
+
+            if (bcGroup) bcGroup.innerText = gInfo.title;
+            if (subObj) {
+                if (bcSubSep) bcSubSep.classList.remove('hidden');
+                if (bcSub) { bcSub.classList.remove('hidden'); bcSub.innerText = subObj.name; }
+                if (titleEl) titleEl.innerText = subObj.name;
+                if (subEl) subEl.innerText = subObj.desc || gInfo.desc;
+            } else {
+                if (bcSubSep) bcSubSep.classList.add('hidden');
+                if (bcSub) bcSub.classList.add('hidden');
+                if (titleEl) titleEl.innerText = gInfo.title;
+                if (subEl) subEl.innerText = gInfo.desc;
+            }
+
+            // Build pill row: [← Tất cả danh mục] + sibling sub-categories (or main groups)
+            const pillsEl = document.getElementById('catalog-subcat-pills');
+            if (!pillsEl) return;
+            let htmlPills = `
+                <button type="button" onclick="resetHomeView()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
+                    <i class="fa-solid fa-arrow-left text-[11px]"></i> <span data-i18n="btn_back_cats">Tất cả danh mục</span>
+                </button>`;
+
+            const siblings = (activeCategory && activeCategory !== 'all')
+                ? allCategories.filter(c => c.group === activeCategory)
+                : [];
+
+            if (siblings.length > 0) {
+                siblings.forEach(c => {
+                    const isActive = activeSubCategory === c.id;
+                    const cls = isActive
+                        ? 'force-white bg-gradient-to-r from-rose-600 to-rose-500 text-white border border-rose-500 shadow-md'
+                        : 'bg-slate-800/70 hover:bg-slate-700/80 text-white border border-slate-600/80';
+                    htmlPills += `<button type="button" onclick="filterSubCategory('${escapeHtml(c.id)}', '${escapeHtml(c.group)}')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition ${cls}">${escapeHtml(c.name)}</button>`;
+                });
+            } else {
+                ['all', 'acc', 'fruit', 'robux', 'service'].forEach(k => {
+                    const isActive = activeCategory === k && !activeSubCategory;
+                    const cls = isActive
+                        ? 'force-white bg-gradient-to-r from-rose-600 to-rose-500 text-white border border-rose-500 shadow-md'
+                        : 'bg-slate-800/70 hover:bg-slate-700/80 text-white border border-slate-600/80';
+                    const lbl = k === 'all' ? 'Tất cả' : GROUP_LABELS_VN[k].title;
+                    htmlPills += `<button type="button" onclick="filterCategory('${k}')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition ${cls}">${lbl}</button>`;
+                });
+            }
+            pillsEl.innerHTML = htmlPills;
+        }
+
         window.resetHomeView = function() {
             activeCategory = 'all';
             activeSubCategory = '';
-            document.getElementById('catalog-anchor')?.classList.add('hidden');
+            setHomeCatalogMode(false);
             if (headerSearch) headerSearch.value = '';
             if (catalogSearch) catalogSearch.value = '';
-            document.querySelectorAll('.cat-pill').forEach(pill => {
-                pill.classList.toggle('active-pill', pill.dataset.cat === 'all');
-            });
             document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active-cat'));
             switchTab('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.filterSubCategory = function(subId, group) {
             activeCategory = group || 'all';
             activeSubCategory = subId || '';
-            document.querySelectorAll('.cat-pill').forEach(pill => {
-                pill.classList.toggle('active-pill', pill.dataset.cat === activeCategory);
-            });
-            document.getElementById('catalog-anchor')?.classList.remove('hidden');
+            setHomeCatalogMode(true);
             switchTab('home');
+            renderCatalogHeader();
             renderProductList();
-            setTimeout(() => {
-                document.getElementById('catalog-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 60);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.filterCategory = function(cat) {
             activeCategory = cat || 'all';
             activeSubCategory = '';
-            document.querySelectorAll('.cat-pill').forEach(pill => {
-                pill.classList.toggle('active-pill', pill.dataset.cat === activeCategory);
-            });
             document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active-cat'));
             if (activeCategory === 'acc') document.getElementById('cat-card-acc')?.classList.add('active-cat');
             else if (activeCategory === 'fruit' || activeCategory === 'robux') document.getElementById('cat-card-fruit')?.classList.add('active-cat');
             else if (activeCategory === 'service') document.getElementById('cat-card-service')?.classList.add('active-cat');
 
-            document.getElementById('catalog-anchor')?.classList.remove('hidden');
+            setHomeCatalogMode(true);
             switchTab('home');
+            renderCatalogHeader();
             renderProductList();
-            setTimeout(() => {
-                document.getElementById('catalog-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 60);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         // PASSWORD TOGGLE
