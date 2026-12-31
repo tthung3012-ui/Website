@@ -709,16 +709,49 @@
             if (isNaN(amountToAdd) || amountToAdd === 0) return customAlert("Vui lòng nhập số tiền hợp lệ!", 'error');
             try {
                 const usersRef = collection(db, "users");
-                const q = inputVal.includes('@')
-                    ? query(usersRef, where("email", "==", inputVal))
-                    : query(usersRef, where("username", "==", inputVal));
-                const querySnapshot = await getDocs(q);
-                if (querySnapshot.empty) return customAlert(`Không tìm thấy tài khoản nào với thông tin: ${inputVal}`, 'error');
                 let targetUid = "";
-                querySnapshot.forEach((docSnap) => { targetUid = docSnap.id; });
                 let targetEmail = inputVal.includes('@') ? inputVal : '';
                 let targetUsername = inputVal.includes('@') ? '' : inputVal;
-                querySnapshot.forEach((docSnap) => { targetEmail = docSnap.data().email || targetEmail; targetUsername = docSnap.data().username || targetUsername; });
+
+                const applyFound = (docSnap) => {
+                    targetUid = docSnap.id;
+                    const d = docSnap.data() || {};
+                    targetEmail = d.email || targetEmail;
+                    targetUsername = d.username || targetUsername;
+                };
+
+                if (inputVal.includes('@')) {
+                    const q = query(usersRef, where("email", "==", inputVal));
+                    const qs = await getDocs(q);
+                    if (!qs.empty) qs.forEach(applyFound);
+                } else {
+                    // 1) Try exact username in users
+                    let qs = await getDocs(query(usersRef, where("username", "==", inputVal)));
+                    if (!qs.empty) {
+                        qs.forEach(applyFound);
+                    } else {
+                        // 2) Try synced usernames/{lowercase} mapping table
+                        const uKey = inputVal.toLowerCase().replace(/\s+/g, '');
+                        const uSnap = await getDoc(doc(db, "usernames", uKey));
+                        if (uSnap.exists()) {
+                            const ud = uSnap.data() || {};
+                            if (ud.uid) {
+                                const userByUid = await getDoc(doc(db, "users", ud.uid));
+                                if (userByUid.exists()) applyFound(userByUid);
+                            }
+                            if (!targetUid && ud.email) {
+                                const qs2 = await getDocs(query(usersRef, where("email", "==", ud.email)));
+                                if (!qs2.empty) qs2.forEach(applyFound);
+                            }
+                        }
+                    }
+                    // 3) Fallback: try direct UID lookup
+                    if (!targetUid) {
+                        const directSnap = await getDoc(doc(db, "users", inputVal));
+                        if (directSnap.exists()) applyFound(directSnap);
+                    }
+                }
+                if (!targetUid) return customAlert(`Không tìm thấy tài khoản nào với thông tin: ${inputVal}`, 'error');
                 await updateDoc(doc(db, "users", targetUid), { balance: increment(amountToAdd) });
                 try {
                     await addDoc(collection(db, "transactions"), {
