@@ -1488,16 +1488,19 @@
                 userLabel.innerHTML = 'Tên đăng nhập';
                 userInput.type = 'text';
                 userInput.placeholder = "Nhập tên đăng nhập (VD: bloxvip123)";
-                if (emailContainer) emailContainer.classList.add('hidden');
-                if (emailInput) emailInput.removeAttribute('required');
+                if (emailContainer) emailContainer.classList.remove('hidden');
+                if (emailInput) emailInput.setAttribute('required', 'true');
             }
             const forgotLink = document.getElementById('forgot-password-link-container');
             if (forgotLink) isLoginMode ? forgotLink.classList.remove('hidden') : forgotLink.classList.add('hidden');
         });
 
         const USERNAME_DOMAIN = 'accreggiatot.local';
+        function normalizeUsernameKey(raw) {
+            return raw.trim().toLowerCase().replace(/\s+/g, '');
+        }
         function normalizeUsernameToEmail(raw) {
-            const cleaned = raw.trim().toLowerCase().replace(/\s+/g, '');
+            const cleaned = normalizeUsernameKey(raw);
             if (cleaned.includes('@')) return cleaned;
             return `${cleaned}@${USERNAME_DOMAIN}`;
         }
@@ -1513,19 +1516,44 @@
                     if (!/^[a-zA-Z0-9._-]{3,32}$/.test(inputValue)) {
                         return customAlert("Tên đăng nhập gồm 3–32 ký tự chữ không dấu, số, dấu chấm hoặc gạch dưới.", 'warning');
                     }
-                    const loginEmail = normalizeUsernameToEmail(inputValue);
+                    const uKey = normalizeUsernameKey(inputValue);
+                    let loginEmail = normalizeUsernameToEmail(inputValue);
+                    try {
+                        const uSnap = await getDoc(doc(db, 'usernames', uKey));
+                        if (uSnap.exists() && uSnap.data().email) {
+                            loginEmail = uSnap.data().email;
+                        }
+                    } catch (lookupErr) {
+                        // Fallback when usernames rule is not published yet
+                    }
                     await signInWithEmailAndPassword(auth, loginEmail, password);
                     await customAlert("Đăng nhập thành công! Chào mừng bạn đến với accreggiatot.site", 'success');
                 } else {
+                    const registerEmail = document.getElementById('auth-email').value.trim();
                     if (!/^[a-zA-Z0-9._-]{3,32}$/.test(inputValue)) {
                         return customAlert("Tên đăng nhập gồm 3–32 ký tự chữ không dấu, số, dấu chấm hoặc gạch dưới.", 'warning');
                     }
                     if (/[<>"'`]/.test(inputValue)) return customAlert("Tên đăng nhập không được chứa ký tự đặc biệt!", 'warning');
-                    const registerEmail = normalizeUsernameToEmail(inputValue);
+                    const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
+                    if (!registerEmail || !gmailRegex.test(registerEmail)) {
+                        return customAlert("Vui lòng nhập địa chỉ Gmail hợp lệ (VD: example@gmail.com)!", 'warning');
+                    }
+                    const uKey = normalizeUsernameKey(inputValue);
+                    try {
+                        const existSnap = await getDoc(doc(db, 'usernames', uKey));
+                        if (existSnap.exists()) {
+                            return customAlert("Tên đăng nhập này đã có người sử dụng!", 'warning');
+                        }
+                    } catch (err) {}
                     const userCredential = await createUserWithEmailAndPassword(auth, registerEmail, password);
                     await setDoc(doc(db, 'users', userCredential.user.uid), {
                         username: inputValue, email: registerEmail, balance: 0, role: 'user'
                     });
+                    try {
+                        await setDoc(doc(db, 'usernames', uKey), {
+                            email: registerEmail, uid: userCredential.user.uid, username: inputValue
+                        });
+                    } catch (err) {}
                     await customAlert("Tạo tài khoản thành công!", 'success');
                 }
                 switchTab('home');
