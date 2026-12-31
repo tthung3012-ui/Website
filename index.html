@@ -953,10 +953,10 @@
                 </div>
                 <form id="auth-form" class="space-y-4">
                     <div>
-                        <label id="auth-username-label" class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-300">Địa chỉ Gmail</label>
+                        <label id="auth-username-label" class="block text-xs font-bold uppercase tracking-wider mb-1.5 text-slate-300">Tên đăng nhập</label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400 text-sm"></i>
-                            <input type="email" id="auth-username" required placeholder="Nhập Gmail đã đăng ký" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                            <input type="text" id="auth-username" required autocomplete="username" autocapitalize="none" placeholder="Nhập tên đăng nhập" class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
                         </div>
                     </div>
                     <div id="auth-email-container" class="hidden">
@@ -1479,21 +1479,28 @@
             const emailContainer = document.getElementById('auth-email-container');
             const emailInput = document.getElementById('auth-email');
             if (isLoginMode) {
-                userLabel.innerHTML = 'Địa chỉ Gmail';
-                userInput.type = 'email';
-                userInput.placeholder = "Nhập Gmail đã đăng ký";
-                emailContainer.classList.add('hidden');
-                emailInput.removeAttribute('required');
+                userLabel.innerHTML = 'Tên đăng nhập';
+                userInput.type = 'text';
+                userInput.placeholder = "Nhập tên đăng nhập";
+                if (emailContainer) emailContainer.classList.add('hidden');
+                if (emailInput) emailInput.removeAttribute('required');
             } else {
                 userLabel.innerHTML = 'Tên đăng nhập';
                 userInput.type = 'text';
                 userInput.placeholder = "Nhập tên đăng nhập (VD: bloxvip123)";
-                emailContainer.classList.remove('hidden');
-                emailInput.setAttribute('required', 'true');
+                if (emailContainer) emailContainer.classList.add('hidden');
+                if (emailInput) emailInput.removeAttribute('required');
             }
             const forgotLink = document.getElementById('forgot-password-link-container');
-            isLoginMode ? forgotLink.classList.remove('hidden') : forgotLink.classList.add('hidden');
+            if (forgotLink) isLoginMode ? forgotLink.classList.remove('hidden') : forgotLink.classList.add('hidden');
         });
+
+        const USERNAME_DOMAIN = 'accreggiatot.local';
+        function normalizeUsernameToEmail(raw) {
+            const cleaned = raw.trim().toLowerCase().replace(/\s+/g, '');
+            if (cleaned.includes('@')) return cleaned;
+            return `${cleaned}@${USERNAME_DOMAIN}`;
+        }
 
         document.getElementById('auth-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1501,17 +1508,20 @@
             const password = document.getElementById('auth-password').value;
             try {
                 if (isLoginMode) {
-                    if (!inputValue.includes('@')) return customAlert("Vui lòng đăng nhập bằng địa chỉ Gmail của bạn!", 'warning');
-                    await signInWithEmailAndPassword(auth, inputValue, password);
+                    if (!inputValue) return customAlert("Vui lòng nhập tên đăng nhập!", 'warning');
+                    if (inputValue.includes('@')) return customAlert("Vui lòng nhập tên đăng nhập (không dùng Gmail)!", 'warning');
+                    if (!/^[a-zA-Z0-9._-]{3,32}$/.test(inputValue)) {
+                        return customAlert("Tên đăng nhập gồm 3–32 ký tự chữ không dấu, số, dấu chấm hoặc gạch dưới.", 'warning');
+                    }
+                    const loginEmail = normalizeUsernameToEmail(inputValue);
+                    await signInWithEmailAndPassword(auth, loginEmail, password);
                     await customAlert("Đăng nhập thành công! Chào mừng bạn đến với accreggiatot.site", 'success');
                 } else {
-                    const registerEmail = document.getElementById('auth-email').value.trim();
-                    if (inputValue.includes('@')) return customAlert("Tên đăng nhập không được chứa ký tự @!", 'warning');
-                    if (/[<>"'`]/.test(inputValue)) return customAlert("Tên đăng nhập không được chứa các ký tự < > \" ' `", 'warning');
-                    const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
-                    if (!registerEmail || !gmailRegex.test(registerEmail)) {
-                        return customAlert("Vui lòng nhập địa chỉ Gmail hợp lệ (VD: example@gmail.com)!", 'warning');
+                    if (!/^[a-zA-Z0-9._-]{3,32}$/.test(inputValue)) {
+                        return customAlert("Tên đăng nhập gồm 3–32 ký tự chữ không dấu, số, dấu chấm hoặc gạch dưới.", 'warning');
                     }
+                    if (/[<>"'`]/.test(inputValue)) return customAlert("Tên đăng nhập không được chứa ký tự đặc biệt!", 'warning');
+                    const registerEmail = normalizeUsernameToEmail(inputValue);
                     const userCredential = await createUserWithEmailAndPassword(auth, registerEmail, password);
                     await setDoc(doc(db, 'users', userCredential.user.uid), {
                         username: inputValue, email: registerEmail, balance: 0, role: 'user'
@@ -1604,6 +1614,8 @@
                     <button onclick="switchTab('auth')" class="force-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white px-3.5 sm:px-4 py-2 rounded-xl font-bold transition text-xs sm:text-sm shadow-lg" data-i18n="btn_login">Đăng nhập</button>
                 `;
                 bindThemeToggle();
+                latestNotifSig = '';
+                document.getElementById('notif-dot')?.classList.add('hidden');
                 document.getElementById('bank-syntax').innerText = "NAPTIEN";
                 document.getElementById('qr-code-img').src = `https://img.vietqr.io/image/${nganHang}-${stkVietQR}-compact2.png?amount=0&addInfo=NAPTIEN&accountName=${encodeURIComponent(tenChuTK)}`;
             }
@@ -2089,14 +2101,32 @@
         });
 
         // ===== NOTIFICATIONS PANEL =====
+        let latestNotifSig = '';
+        function getNotifSeenKey() {
+            return currentUser ? `notif_seen_${currentUser.uid}` : 'notif_seen_guest';
+        }
+        function markNotifsRead() {
+            const dot = document.getElementById('notif-dot');
+            if (dot) dot.classList.add('hidden');
+            if (latestNotifSig) {
+                try { localStorage.setItem(getNotifSeenKey(), latestNotifSig); } catch (err) {}
+            }
+        }
         window.toggleNotifPanel = function(e) {
             if (e) e.stopPropagation();
-            document.getElementById('notif-panel')?.classList.toggle('hidden');
+            const panel = document.getElementById('notif-panel');
+            if (!panel) return;
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            if (willOpen) markNotifsRead();
         };
         document.addEventListener('click', () => {
             document.getElementById('notif-panel')?.classList.add('hidden');
         });
-        document.getElementById('notif-panel')?.addEventListener('click', (e) => e.stopPropagation());
+        document.getElementById('notif-panel')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            markNotifsRead();
+        });
 
         function renderNotifPanel(items) {
             const listEl = document.getElementById('notif-list');
@@ -2104,13 +2134,27 @@
             if (!listEl) return;
             const lang = getSavedLang();
             if (!items || items.length === 0) {
+                latestNotifSig = '';
                 if (dot) dot.classList.add('hidden');
                 listEl.innerHTML = lang === 'en'
                     ? 'No notifications yet. When your order is received, completed, or updated, updates will appear here.'
                     : 'Chưa có thông báo. Khi đơn của bạn được nhận, hoàn thành hoặc có thay đổi, shop sẽ báo ở đây.';
                 return;
             }
-            if (dot) dot.classList.remove('hidden');
+            const topItems = items.slice(0, 8);
+            latestNotifSig = topItems.map(tx => `${tx.id || ''}:${tx.status || ''}:${tx.amount || 0}`).join('|');
+            let seenSig = '';
+            try { seenSig = localStorage.getItem(getNotifSeenKey()) || ''; } catch (err) {}
+            const panelOpen = !document.getElementById('notif-panel')?.classList.contains('hidden');
+            if (panelOpen) {
+                markNotifsRead();
+            } else if (dot) {
+                if (latestNotifSig && latestNotifSig !== seenSig) {
+                    dot.classList.remove('hidden');
+                } else {
+                    dot.classList.add('hidden');
+                }
+            }
             listEl.innerHTML = items.slice(0, 8).map(tx => {
                 const amt = Number(tx.amount || 0);
                 const amtStr = (amt >= 0 ? '+' : '') + amt.toLocaleString('vi-VN') + 'đ';
