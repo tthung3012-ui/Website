@@ -1559,7 +1559,20 @@
                 switchTab('home');
                 e.target.reset();
             } catch (error) {
-                customAlert("Lỗi: " + (error.message || "Kiểm tra lại thông tin tài khoản!"), 'error');
+                const code = error?.code || '';
+                let msg = "Kiểm tra lại thông tin tài khoản!";
+                if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || code === 'auth/invalid-email') {
+                    msg = isLoginMode ? "Sai tên đăng nhập hoặc mật khẩu!" : "Địa chỉ Gmail không hợp lệ!";
+                } else if (code === 'auth/email-already-in-use') {
+                    msg = "Gmail này đã được đăng ký trước đó!";
+                } else if (code === 'auth/weak-password') {
+                    msg = "Mật khẩu quá yếu (cần ít nhất 6 ký tự)!";
+                } else if (code === 'auth/too-many-requests') {
+                    msg = "Bạn thao tác quá nhiều lần, vui lòng đợi vài phút rồi thử lại!";
+                } else if (code === 'auth/network-request-failed') {
+                    msg = "Lỗi kết nối mạng, vui lòng kiểm tra lại Internet!";
+                }
+                customAlert(msg, 'error');
             }
         });
 
