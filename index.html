@@ -499,6 +499,89 @@
             </div>
         </section>
 
+        <!-- MY ACCOUNT SECTION (Bi Huynh style) -->
+        <section id="section-account" class="page-section max-w-2xl mx-auto space-y-5">
+            <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-user-circle text-sky-400"></i> Tài khoản của tôi
+            </h2>
+
+            <!-- Card 1: Profile Summary -->
+            <div class="store-panel rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center gap-4">
+                    <div id="acc-profile-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-2xl font-black text-white force-white shrink-0 overflow-hidden shadow-lg">U</div>
+                    <div class="min-w-0 flex-1">
+                        <div id="acc-profile-name" class="font-black text-white text-xl truncate">User</div>
+                        <div id="acc-profile-handle" class="text-sm font-bold text-rose-400 truncate">@user</div>
+                        <div id="acc-profile-email" class="text-xs text-slate-400 truncate mt-0.5">Email khôi phục: -</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-4">
+                    <div class="text-xs font-semibold text-slate-400 mb-1">Số dư</div>
+                    <div id="acc-profile-balance" class="text-2xl font-black text-rose-400">0đ</div>
+                </div>
+
+                <div class="text-xs sm:text-sm text-slate-400 space-y-1">
+                    <div>Vai trò: <strong id="acc-profile-role" class="text-slate-200">Khách hàng</strong></div>
+                    <div>Tham gia: <strong id="acc-profile-joined" class="text-slate-200">-</strong></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="switchTab('history')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-bold transition">Đơn hàng</button>
+                    <button type="button" onclick="switchTab('recharge')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-bold transition">Lịch sử ví</button>
+                </div>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="switchTab('recharge')" class="force-white w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition">Nạp tiền</button>
+                    <button type="button" id="acc-profile-logout" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-rose-400 text-sm font-bold transition">Đăng xuất</button>
+                </div>
+            </div>
+
+            <!-- Card 2: Basic Info -->
+            <div class="store-panel rounded-3xl p-5 sm:p-6">
+                <h3 class="text-xl font-black text-white mb-5">Thông tin cơ bản</h3>
+                <form id="account-info-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Tên đăng nhập</label>
+                        <input type="text" id="acc-info-username" readonly class="w-full px-4 py-3 bg-slate-800/60 border border-slate-700 rounded-xl text-slate-300 font-semibold outline-none text-sm cursor-not-allowed">
+                        <p class="text-xs text-slate-400 mt-1.5">Tên đăng nhập cố định, không thay đổi được.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Username Roblox (gợi ý khi mua)</label>
+                        <input type="text" id="acc-info-roblox" placeholder="VD: TenRobloxCuaBan" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Số điện thoại (không bắt buộc)</label>
+                        <input type="tel" id="acc-info-phone" placeholder="VD: 09xxxxxxxx" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Link ảnh đại diện (https)</label>
+                        <input type="url" id="acc-info-avatar" placeholder="https://..." class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <button type="submit" id="acc-info-save-btn" class="force-white px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-sm font-extrabold shadow-lg transition">Lưu thông tin</button>
+                </form>
+            </div>
+
+            <!-- Card 3: Change Password -->
+            <div class="store-panel rounded-3xl p-5 sm:p-6">
+                <h3 class="text-xl font-black text-white mb-5">Đổi mật khẩu</h3>
+                <form id="account-password-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Mật khẩu hiện tại</label>
+                        <input type="password" id="acc-pwd-current" required class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Mật khẩu mới</label>
+                        <input type="password" id="acc-pwd-new" required minlength="6" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">Nhập lại mật khẩu mới</label>
+                        <input type="password" id="acc-pwd-confirm" required minlength="6" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <button type="submit" id="acc-pwd-save-btn" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-sm font-extrabold transition">Đổi mật khẩu</button>
+                </form>
+            </div>
+        </section>
+
         <!-- RECHARGE SECTION -->
         <section id="section-recharge" class="page-section">
             <div class="flex items-center gap-2.5 mb-5">
@@ -747,7 +830,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, query, where, doc, onSnapshot, serverTimestamp, setDoc, updateDoc, increment, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -901,24 +984,29 @@
         });
 
         // AVATAR MENU
-        function userMenuHtml(username, balance) {
+        function userMenuHtml(username, balance, avatarUrl = '') {
             const safeUsername = escapeHtml(username || 'User');
             const initial = (username || 'U').charAt(0).toUpperCase();
+            const avatarInner = avatarUrl
+                ? `<img src="${escapeHtml(avatarUrl)}" alt="${safeUsername}" class="w-full h-full object-cover rounded-full">`
+                : initial;
             return `
                 ${themeBtnHtml()}
                 <div id="user-menu">
                     <button id="user-avatar-btn" title="${safeUsername}">
-                        <span class="avatar-circle">${initial}</span>
+                        <span class="avatar-circle overflow-hidden">${avatarInner}</span>
                         <span class="hidden sm:inline text-emerald-400 font-bold">${Number(balance).toLocaleString()}đ</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </button>
                     <div id="user-dropdown">
                         <div class="ud-header">
-                            <div class="ud-name">${safeUsername}</div>
-                            <div class="ud-balance"><i class="fa-solid fa-wallet mr-1.5"></i>${Number(balance).toLocaleString()}đ</div>
+                            <div class="ud-name truncate">${safeUsername}</div>
+                            <div class="ud-balance">Số dư: ${Number(balance).toLocaleString()}đ</div>
                         </div>
-                        <button class="ud-item" id="ud-recharge"><i class="fa-solid fa-money-bill-wave w-5 text-emerald-400"></i> Nạp tiền</button>
-                        <button class="ud-item" id="ud-history"><i class="fa-solid fa-clock-rotate-left w-5 text-sky-400"></i> Đơn hàng đã mua</button>
+                        <button class="ud-item" id="ud-account"><i class="fa-regular fa-user w-5 text-sky-400"></i> Tài khoản của tôi</button>
+                        <button class="ud-item" id="ud-history"><i class="fa-solid fa-receipt w-5 text-sky-400"></i> Đơn hàng</button>
+                        <button class="ud-item" id="ud-wallet"><i class="fa-solid fa-wallet w-5 text-sky-400"></i> Ví &amp; biến động số dư</button>
+                        <button class="ud-item" id="ud-recharge"><i class="fa-solid fa-credit-card w-5 text-emerald-400"></i> Nạp tiền</button>
                         <button class="ud-item logout" id="ud-logout"><i class="fa-solid fa-right-from-bracket w-5"></i> Đăng xuất</button>
                     </div>
                 </div>
@@ -934,6 +1022,8 @@
             });
             document.addEventListener('click', () => dropdown.classList.remove('show'));
             dropdown.addEventListener('click', (e) => e.stopPropagation());
+            document.getElementById('ud-account')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('account'); });
+            document.getElementById('ud-wallet')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('recharge'); });
             document.getElementById('ud-recharge')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('recharge'); });
             document.getElementById('ud-history')?.addEventListener('click', () => { dropdown.classList.remove('show'); switchTab('history'); });
             document.getElementById('ud-logout')?.addEventListener('click', () => { signOut(auth); location.reload(); });
@@ -1016,7 +1106,7 @@
 
         // NAVIGATION
         window.switchTab = function(tabId) {
-            const protectedTabs = ['history', 'recharge'];
+            const protectedTabs = ['history', 'recharge', 'account'];
             if (protectedTabs.includes(tabId) && !currentUser) {
                 customAlert("Vui lòng đăng nhập để sử dụng tính năng này!", 'warning');
                 return switchTab('auth');
@@ -1029,7 +1119,7 @@
                 btn.classList.toggle('active-nav', btn.dataset.tab === tabId);
             });
             document.querySelectorAll('.mobile-bottom-nav .mbn-item').forEach(btn => {
-                const isAccount = (tabId === 'auth' || tabId === 'support' || tabId === 'forgot') && btn.dataset.mbn === 'account';
+                const isAccount = (tabId === 'account' || tabId === 'auth' || tabId === 'support' || tabId === 'forgot') && btn.dataset.mbn === 'account';
                 btn.classList.toggle('active-mbn', btn.dataset.mbn === tabId || isAccount);
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1037,7 +1127,7 @@
 
         window.openAccountTab = function() {
             if (currentUser) {
-                switchTab('support');
+                switchTab('account');
             } else {
                 switchTab('auth');
             }
@@ -1205,7 +1295,30 @@
                             username, email: user.email, balance: 0, role: 'user'
                         }, { merge: true });
                     }
-                    userArea.innerHTML = userMenuHtml(username, balance);
+                    const avatarUrl = (currentUserData && currentUserData.avatarUrl) ? currentUserData.avatarUrl : '';
+                    userArea.innerHTML = userMenuHtml(username, balance, avatarUrl);
+                    const pAvatar = document.getElementById('acc-profile-avatar');
+                    if (pAvatar) {
+                        pAvatar.innerHTML = avatarUrl
+                            ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(username)}" class="w-full h-full object-cover">`
+                            : escapeHtml((username || 'U').charAt(0).toUpperCase());
+                    }
+                    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                    setTxt('acc-profile-name', username);
+                    setTxt('acc-profile-handle', '@' + username);
+                    setTxt('acc-profile-email', 'Email khôi phục: ' + (user.email || '-'));
+                    setTxt('acc-profile-balance', Number(balance).toLocaleString() + 'đ');
+                    setTxt('acc-profile-role', (currentUserData?.role === 'admin') ? 'Quản trị viên' : 'Khách hàng');
+                    let joinedStr = '-';
+                    if (user.metadata?.creationTime) {
+                        const d = new Date(user.metadata.creationTime);
+                        joinedStr = `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')} ${d.getDate().toString().padStart(2,'0')}/${(d.getMonth()+1).toString().padStart(2,'0')}/${d.getFullYear()}`;
+                    }
+                    setTxt('acc-profile-joined', joinedStr);
+                    const iUser = document.getElementById('acc-info-username'); if (iUser) iUser.value = username;
+                    const iRblx = document.getElementById('acc-info-roblox'); if (iRblx && document.activeElement !== iRblx) iRblx.value = currentUserData?.robloxUsername || '';
+                    const iPhone = document.getElementById('acc-info-phone'); if (iPhone && document.activeElement !== iPhone) iPhone.value = currentUserData?.phone || '';
+                    const iAva = document.getElementById('acc-info-avatar'); if (iAva && document.activeElement !== iAva) iAva.value = avatarUrl;
                     bindThemeToggle();
                     bindUserMenu();
                     const cuPhap = `NAP ${username}`;
@@ -1505,6 +1618,58 @@
             });
         }
     
+
+        document.getElementById('acc-profile-logout')?.addEventListener('click', () => {
+            signOut(auth).then(() => location.reload());
+        });
+
+        document.getElementById('account-info-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return switchTab('auth');
+            const btn = document.getElementById('acc-info-save-btn');
+            const robloxUsername = (document.getElementById('acc-info-roblox')?.value || '').trim();
+            const phone = (document.getElementById('acc-info-phone')?.value || '').trim();
+            const avatarUrl = (document.getElementById('acc-info-avatar')?.value || '').trim();
+            if (avatarUrl && !/^https:\/\//i.test(avatarUrl)) {
+                return customAlert('Link ảnh đại diện phải bắt đầu bằng https://', 'warning');
+            }
+            btn.disabled = true;
+            btn.textContent = 'Đang lưu...';
+            try {
+                await updateDoc(doc(db, 'users', currentUser.uid), { robloxUsername, phone, avatarUrl });
+                showToast('Đã lưu thông tin tài khoản!');
+            } catch (err) {
+                customAlert('Lỗi khi lưu thông tin: ' + (err.message || ''), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Lưu thông tin';
+            }
+        });
+
+        document.getElementById('account-password-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return switchTab('auth');
+            const curPwd = document.getElementById('acc-pwd-current').value;
+            const newPwd = document.getElementById('acc-pwd-new').value;
+            const confirmPwd = document.getElementById('acc-pwd-confirm').value;
+            if (newPwd.length < 6) return customAlert('Mật khẩu mới phải từ 6 ký tự trở lên!', 'warning');
+            if (newPwd !== confirmPwd) return customAlert('Mật khẩu nhập lại không khớp!', 'warning');
+            const btn = document.getElementById('acc-pwd-save-btn');
+            btn.disabled = true;
+            btn.textContent = 'Đang cập nhật...';
+            try {
+                const cred = EmailAuthProvider.credential(currentUser.email, curPwd);
+                await reauthenticateWithCredential(currentUser, cred);
+                await updatePassword(currentUser, newPwd);
+                await customAlert('Đổi mật khẩu thành công!', 'success');
+                e.target.reset();
+            } catch (err) {
+                customAlert('Mật khẩu hiện tại không đúng hoặc lỗi: ' + (err.message || ''), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Đổi mật khẩu';
+            }
+        });
     </script>
     <script src="themes/blox.js?v=1"></script>
 </body>
