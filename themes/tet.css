@@ -1,6 +1,7 @@
 /* =========================================================
-   TẾT NGUYÊN ĐÁN — themes/tet.css
+   TẾT NGUYÊN ĐÁN 2027 (XUÂN ĐINH MÙI) — themes/tet.css  v2
    Tải SAU themes/blox.css. Chỉ ghi đè giao diện, không đụng logic.
+   Mọi lớp trang trí đều pointer-events: none.
    ========================================================= */
 
 :root {
@@ -14,12 +15,17 @@
     --tet-gold-500: #f59e0b;
     --tet-gold-700: #b45309;
     --tet-jade: #22c55e;
+    --tet-crimson: #ef4444;
+    /* Họa tiết bao lì xì: lưới kim cương vàng rất nhạt */
+    --tet-pattern: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M16 3 L29 16 L16 29 L3 16 Z' fill='none' stroke='%23fbbf24' stroke-opacity='.14' stroke-width='1'/><circle cx='16' cy='16' r='2' fill='%23fbbf24' fill-opacity='.18'/></svg>");
+    --tet-pattern-light: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M16 3 L29 16 L16 29 L3 16 Z' fill='none' stroke='%23b45309' stroke-opacity='.12' stroke-width='1'/><circle cx='16' cy='16' r='2' fill='%23b45309' fill-opacity='.14'/></svg>");
 }
 
+/* ---------- NỀN & CƠ BẢN ---------- */
 html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
 body {
     -webkit-tap-highlight-color: transparent;
-    overflow-x: hidden;
     color: #fdf6e3;
     background-color: #1a0707 !important;
     background-image:
@@ -31,7 +37,6 @@ body {
 img, svg, video { max-width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
-/* ---------- LIGHT MODE: kem vàng ấm ---------- */
 body.light-mode {
     color: #3b0a0a !important;
     background-color: #fff7e6 !important;
@@ -44,12 +49,12 @@ body.light-mode .text-slate-200,
 body.light-mode .text-slate-300,
 body.light-mode .text-slate-400 { color: #6b3a1e !important; }
 
-/* ---------- Bảng màu: xanh dương cũ -> vàng kim / đỏ Tết ---------- */
+/* ---------- BẢNG MÀU: xanh dương cũ -> vàng kim / đỏ Tết ---------- */
 .text-sky-400, .text-cyan-400 { color: var(--tet-gold-400) !important; }
 .text-blue-400 { color: var(--tet-gold-300) !important; }
 .bg-sky-500\/15, .bg-sky-500\/20, .bg-sky-500\/25 { background-color: rgba(245, 158, 11, 0.16) !important; }
 .border-sky-500\/30, .border-sky-500\/40, .border-sky-500\/50 { border-color: rgba(251, 191, 36, 0.45) !important; }
-.focus\:ring-sky-500:focus { --tw-ring-color: rgba(251, 191, 36, 0.6) !important; }
+.focus\:ring-sky-500:focus,
 .focus\:ring-emerald-500:focus { --tw-ring-color: rgba(251, 191, 36, 0.6) !important; }
 
 /* Nút gradient xanh -> gradient đỏ-vàng Tết */
@@ -79,6 +84,9 @@ body.light-mode .text-slate-400 { color: #6b3a1e !important; }
     box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
 }
 body.light-mode .store-header { background: rgba(255, 250, 235, 0.95) !important; }
+
+/* Banner logo: luôn nằm trên mọi lớp trang trí */
+.tet-logo-banner { position: relative; z-index: 2; }
 
 .nav-link:hover { color: var(--tet-gold-300) !important; background: rgba(251, 191, 36, 0.1) !important; }
 .nav-link.active-nav {
@@ -125,6 +133,25 @@ a[href*="zalo.me"][class*="fixed"] {
     main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
+/* ---------- ĐÈN LỒNG TREO DƯỚI MÉP HEADER ---------- */
+.tet-hang {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 10px;
+    z-index: 1;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    animation: tetSwing 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+.tet-hang svg { width: 12px; height: auto; display: block; }
+.tet-hang.r { left: auto; right: 10px; animation-delay: -2.1s; }
+@media (min-width: 640px) {
+    .tet-hang { left: 24px; }
+    .tet-hang.r { right: 24px; }
+    .tet-hang svg { width: 18px; }
+}
+
 /* ---------- HERO ---------- */
 .hero-surface {
     background: linear-gradient(135deg, rgba(127, 29, 29, 0.88), rgba(69, 10, 10, 0.92) 55%, rgba(120, 53, 15, 0.85)) !important;
@@ -138,7 +165,9 @@ a[href*="zalo.me"][class*="fixed"] {
     border: 1px dashed rgba(253, 230, 138, 0.25);
     border-radius: 22px;
     pointer-events: none;
+    z-index: 0;
 }
+.hero-surface > .grid { position: relative; z-index: 1; }
 .hero-surface h1 .text-sky-400 {
     background: linear-gradient(90deg, #fde68a, #f59e0b, #fde68a);
     background-size: 200% auto;
@@ -152,6 +181,27 @@ body.light-mode .hero-surface {
     color: #3b0a0a;
 }
 body.light-mode .hero-surface h1 { color: #7f1d1d !important; }
+
+/* Cành hoa mai (trái) & đào (phải) ở góc hero: nằm dưới nội dung, không cản bấm */
+.tet-branch {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    z-index: 0;
+    width: 64px;
+    pointer-events: none;
+    transform-origin: 90% 100%;
+    animation: tetSway 7s ease-in-out infinite;
+    opacity: .9;
+}
+.tet-branch svg { width: 100%; height: auto; display: block; }
+.tet-branch.l { left: -6px; right: auto; display: none; }
+.tet-branch.l svg { transform: scaleX(-1); }
+@media (min-width: 640px) {
+    .tet-branch, .tet-branch.r { width: 104px; }
+    .tet-branch.l { display: block; width: 104px; }
+}
+body.light-mode .tet-branch { opacity: 1; }
 
 .tet-ribbon {
     display: inline-flex;
@@ -169,23 +219,12 @@ body.light-mode .hero-surface h1 { color: #7f1d1d !important; }
     border: 1px solid rgba(251, 191, 36, 0.7);
     box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.6);
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
 }
 .tet-ribbon-dot { width: 4px; height: 4px; border-radius: 50%; background: #fde68a; }
-
-.tet-lantern {
-    display: none;
-    position: absolute;
-    top: 0;
-    transform-origin: 50% 0;
-    animation: tetSwing 4s ease-in-out infinite;
-    z-index: 2;
-    pointer-events: none;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+@media (max-width: 639px) {
+    .tet-ribbon .tet-ribbon-dot, .tet-ribbon .tet-ribbon-year { display: none; }
 }
-.tet-lantern svg { width: 26px; height: auto; display: block; }
-.tet-lantern.l { left: 14px; }
-.tet-lantern.r { right: 14px; animation-delay: -2s; }
-@media (min-width: 768px) { .tet-lantern { display: block; } }
 
 .tet-couplet {
     display: none;
@@ -199,43 +238,88 @@ body.light-mode .hero-surface h1 { color: #7f1d1d !important; }
     color: var(--tet-gold-300);
     opacity: .5;
     pointer-events: none;
+    z-index: 0;
 }
 .tet-couplet.l { left: 8px; }
 .tet-couplet.r { right: 8px; }
 @media (min-width: 1024px) { .tet-couplet { display: block; } }
 
-/* ---------- PANEL, THẺ, MODAL ---------- */
+/* ---------- THẺ SẢN PHẨM, PANEL: viền vàng đôi + ánh kim ---------- */
 .store-panel,
 .product-card,
 .cat-card {
+    position: relative;
     background: linear-gradient(160deg, rgba(60, 12, 12, 0.72), rgba(28, 8, 8, 0.82)) !important;
-    border: 1px solid rgba(251, 191, 36, 0.28) !important;
+    border: 1px solid rgba(251, 191, 36, 0.4) !important;
     box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(253, 230, 138, 0.08) !important;
 }
-.product-card:hover, .cat-card:hover { border-color: rgba(251, 191, 36, 0.6) !important; }
+.product-card::after,
+.cat-card::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 3;
+}
+.product-card::before,
+.cat-card::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 50%;
+    background: linear-gradient(100deg, transparent, rgba(255, 245, 200, 0.32), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+.product-card:hover::before, .product-card:active::before,
+.cat-card:hover::before, .cat-card:active::before {
+    animation: tetSheen .9s ease;
+}
+.product-card:hover, .cat-card:hover { border-color: rgba(251, 191, 36, 0.65) !important; }
+
 body.light-mode .store-panel,
 body.light-mode .product-card,
 body.light-mode .cat-card {
     background: linear-gradient(160deg, #fffdf6, #fff4dc) !important;
-    border-color: rgba(180, 83, 9, 0.25) !important;
+    border-color: rgba(180, 83, 9, 0.3) !important;
     box-shadow: 0 14px 30px -18px rgba(120, 53, 15, 0.35) !important;
 }
+body.light-mode .product-card::after,
+body.light-mode .cat-card::after { border-color: rgba(180, 83, 9, 0.22); }
 
+/* ---------- MODAL, WELCOME, BẢNG: viền vàng đôi + họa tiết bao lì xì ---------- */
 #custom-modal .modal-box,
 #search-modal > div,
 #lang-modal > div {
-    background: linear-gradient(160deg, #3b0d0d, #1a0606) !important;
-    border: 1px solid rgba(251, 191, 36, 0.4) !important;
+    position: relative;
+    background-image: var(--tet-pattern), linear-gradient(160deg, #3b0d0d, #1a0606) !important;
+    border: 1px solid rgba(251, 191, 36, 0.45) !important;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.07), 0 30px 60px -24px rgba(0, 0, 0, 0.75) !important;
+}
+#custom-modal .modal-box::before,
+#search-modal > div::before,
+#lang-modal > div::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #b45309, #fde68a, #b45309);
+    pointer-events: none;
 }
 body.light-mode #custom-modal .modal-box,
 body.light-mode #search-modal > div,
 body.light-mode #lang-modal > div {
-    background: linear-gradient(160deg, #fffdf6, #fff1d6) !important;
+    background-image: var(--tet-pattern-light), linear-gradient(160deg, #fffdf6, #fff1d6) !important;
+    border-color: rgba(180, 83, 9, 0.35) !important;
 }
 
 #welcome-modal { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .welcome-box {
-    background: linear-gradient(170deg, #4a0e0e, #1f0606) !important;
+    background-image: var(--tet-pattern), linear-gradient(170deg, #4a0e0e, #1f0606) !important;
     border: 1px solid rgba(251, 191, 36, 0.5) !important;
     box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.08), 0 30px 60px -20px rgba(0, 0, 0, 0.7) !important;
 }
@@ -248,7 +332,7 @@ body.light-mode #lang-modal > div {
     border-radius: 24px 24px 0 0;
 }
 body.light-mode .welcome-box {
-    background: linear-gradient(170deg, #fffdf6, #fff1d6) !important;
+    background-image: var(--tet-pattern-light), linear-gradient(170deg, #fffdf6, #fff1d6) !important;
     border-color: rgba(180, 83, 9, 0.35) !important;
 }
 
@@ -265,7 +349,7 @@ footer {
 }
 body.light-mode footer { background: #fff3d6 !important; border-color: rgba(180, 83, 9, 0.25) !important; }
 
-/* ---------- TÍCH XANH ĐỘNG (dùng chung) ---------- */
+/* ---------- TÍCH XANH ĐỘNG (thành công) ---------- */
 .tet-tick {
     display: inline-block;
     overflow: visible;
@@ -291,7 +375,50 @@ body.light-mode footer { background: #fff3d6 !important; border-color: rgba(180,
 }
 .tet-modal-tick { filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.5)); }
 
-/* ---------- HOA MAI / HOA ĐÀO RƠI ---------- */
+/* ---------- DẤU X ĐỎ (thất bại) ---------- */
+.tet-x-wrap {
+    display: inline-block;
+    line-height: 0;
+    animation: tetShake .5s .42s both, tetGlow 2.6s ease-in-out 1s infinite;
+    will-change: transform;
+}
+.tet-x {
+    overflow: visible;
+    display: block;
+}
+.tet-x .c {
+    fill: rgba(239, 68, 68, 0.12);
+    stroke: var(--tet-crimson);
+    stroke-width: 3;
+    stroke-dasharray: 164;
+    stroke-dashoffset: 164;
+    animation: tetDrawCircle .55s cubic-bezier(.65, 0, .45, 1) forwards;
+}
+.tet-x .x1,
+.tet-x .x2 {
+    fill: none;
+    stroke: var(--tet-crimson);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+}
+.tet-x .x1 { animation: tetDrawCheck .28s ease-out .48s forwards; }
+.tet-x .x2 { animation: tetDrawCheck .28s ease-out .6s forwards; }
+.tet-modal-x { filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.45)); }
+.tet-x-mini {
+    width: 13px;
+    height: 13px;
+    margin-right: 5px;
+    vertical-align: -2px;
+}
+.tet-x-mini .tet-x { width: 13px; height: 13px; }
+.tet-x-mini .tet-x .c { stroke-width: 5; }
+.tet-x-mini .tet-x .x1, .tet-x-mini .tet-x .x2 { stroke-width: 7; }
+body.light-mode .tet-x .c { fill: rgba(220, 38, 38, 0.08); }
+
+/* ---------- HOA RƠI + BỤI VÀNG ---------- */
 #tet-petals {
     position: fixed;
     inset: 0;
@@ -306,13 +433,24 @@ body.light-mode footer { background: #fff3d6 !important; border-color: rgba(180,
     height: calc(var(--sz, 14px) * 1.2);
     opacity: var(--op, .7);
     animation: tetFall var(--dur, 12s) linear var(--delay, 0s) infinite;
-    will-change: transform;
+    will-change: transform, opacity;
 }
 .tet-petal svg {
     width: 100%;
     height: 100%;
     display: block;
     animation: tetSpin var(--spin, 6s) linear infinite;
+    will-change: transform;
+}
+.tet-dust {
+    position: absolute;
+    width: var(--ds, 3px);
+    height: var(--ds, 3px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7cc 0%, #fbbf24 60%, transparent 72%);
+    opacity: 0;
+    animation: tetTwinkle var(--tw, 3.5s) ease-in-out var(--td, 0s) infinite;
+    will-change: transform, opacity;
 }
 
 /* ---------- PHÁO HOA NHỎ ---------- */
@@ -324,6 +462,7 @@ body.light-mode footer { background: #fff3d6 !important; border-color: rgba(180,
     pointer-events: none;
     z-index: 10003;
     animation: tetSparkOut .9s ease-out forwards;
+    will-change: transform, opacity;
 }
 
 /* ---------- CHUYỂN THEME / NGÔN NGỮ MƯỢT ---------- */
@@ -333,26 +472,50 @@ html.tet-switching * {
 }
 html.tet-lang [data-i18n] { animation: tetLangFade .4s ease; }
 
-/* ---------- KEYFRAMES ---------- */
+/* ---------- KEYFRAMES (chỉ transform & opacity, chạy GPU) ---------- */
 @keyframes tetPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes tetDrawCircle { to { stroke-dashoffset: 0; } }
 @keyframes tetDrawCheck { to { stroke-dashoffset: 0; } }
+@keyframes tetShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+}
+@keyframes tetGlow {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(220, 38, 38, .35)); }
+    50% { filter: drop-shadow(0 0 12px rgba(220, 38, 38, .6)); }
+}
 @keyframes tetFall {
     0%   { transform: translate3d(0, -40px, 0); }
     100% { transform: translate3d(var(--drift, 0px), 105vh, 0); }
 }
 @keyframes tetSpin { to { transform: rotate(360deg); } }
+@keyframes tetTwinkle {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(.6); }
+    50% { opacity: .9; transform: translateY(-6px) scale(1); }
+}
 @keyframes tetSparkOut {
     0%   { transform: translate(0, 0) scale(1); opacity: 1; }
     100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
 }
+@keyframes tetSheen {
+    0%   { transform: translateX(-160%) skewX(-20deg); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateX(340%) skewX(-20deg); opacity: 0; }
+}
 @keyframes tetShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 @keyframes tetSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes tetSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
 @keyframes tetLangFade { from { opacity: .35; transform: translateY(2px); } to { opacity: 1; transform: none; } }
 
 /* ---------- GIẢM CHUYỂN ĐỘNG ---------- */
 @media (prefers-reduced-motion: reduce) {
-    #tet-petals, .tet-spark, .tet-lantern { display: none !important; }
-    .tet-tick .c, .tet-tick .k { animation: none; stroke-dashoffset: 0; }
+    #tet-petals, .tet-spark, .tet-hang, .tet-dust { display: none !important; }
+    .tet-branch { animation: none; }
+    .tet-tick .c, .tet-tick .k, .tet-x .c, .tet-x .x1, .tet-x .x2 { animation: none; stroke-dashoffset: 0; }
+    .tet-x-wrap { animation: none; }
     .hero-surface h1 .text-sky-400 { animation: none; }
+    .product-card:hover::before, .cat-card:hover::before { animation: none; }
 }
