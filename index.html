@@ -491,7 +491,7 @@
             <div id="dynamic-category-sections" data-home-only="1" class="space-y-7"></div>
 
             <!-- Dedicated Category Page View -->
-            <div id="catalog-anchor" class="hidden space-y-4 scroll-mt-20">
+            <div id="catalog-anchor" class="hidden space-y-4 pt-3 sm:pt-4 scroll-mt-24">
                 <!-- 4. Back Pill + Sibling Sub-category Pills -->
                 <div id="catalog-subcat-pills" class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="resetHomeView()" class="cat-page-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-600/80 text-white text-xs sm:text-sm font-extrabold transition">
@@ -1741,9 +1741,19 @@
             const sortType = document.getElementById('sort-acc-select')?.value || 'default';
 
             let filtered = allAvailableAccounts.filter(item => {
+                // Hide orphaned products whose parent Danh sách was deleted
+                if (categoriesLoaded && item.subCategoryId && !allCategories.some(c => c.id === item.subCategoryId)) {
+                    return false;
+                }
                 const cat = getItemCategory(item);
                 const catMatch = (activeCategory === 'all') || (cat === activeCategory);
-                const subMatch = !activeSubCategory || (item.subCategoryId === activeSubCategory);
+                let subMatch = true;
+                if (activeSubCategory) {
+                    subMatch = (item.subCategoryId === activeSubCategory);
+                } else if (activeCategory !== 'all' && !keyword) {
+                    // When viewing a parent Danh mục directly (no Danh sách selected), only show items directly in it (not items inside a child Danh sách)
+                    subMatch = !item.subCategoryId;
+                }
                 const titleMatch = normalizeVN(item.title || '').includes(normalizeVN(keyword));
                 const p = Number(item.price || 0);
                 let priceMatch = true;
@@ -1821,7 +1831,10 @@
         const catalogSearch = document.getElementById('search-acc-input');
         headerSearch?.addEventListener('input', () => {
             if (catalogSearch) catalogSearch.value = headerSearch.value;
-            if (headerSearch.value.trim()) document.getElementById('catalog-anchor')?.classList.remove('hidden');
+            if (headerSearch.value.trim()) {
+                setHomeCatalogMode(true);
+                renderCatalogHeader();
+            }
             renderProductList();
         });
         catalogSearch?.addEventListener('input', () => {
@@ -1830,8 +1843,11 @@
         });
         headerSearch?.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
+                setHomeCatalogMode(true);
                 switchTab('home');
-                document.getElementById('catalog-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                renderCatalogHeader();
+                renderProductList();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
         document.getElementById('filter-price-select')?.addEventListener('change', renderProductList);
@@ -1906,11 +1922,14 @@
             container.innerHTML = out;
         }
 
+        let categoriesLoaded = false;
         onSnapshot(collection(db, "categories"), (snapshot) => {
             allCategories = [];
             snapshot.forEach(d => allCategories.push({ id: d.id, ...d.data() }));
             allCategories.sort((a, b) => Number(a.order ?? 99) - Number(b.order ?? 99));
+            categoriesLoaded = true;
             renderDynamicCategorySections();
+            renderProductList();
         }, () => {});
 
         let pendingBuyAccId = null;
@@ -2217,6 +2236,10 @@
                 { label: lang === 'en' ? 'Boosting Services' : 'Dịch vụ cày thuê', action: () => { closeSearchModal(); filterCategory('service'); } }
             ];
             catsEl.innerHTML = '';
+            const lblCat = document.createElement('div');
+            lblCat.className = 'w-full text-[11px] font-extrabold uppercase tracking-wider text-slate-400 pt-1';
+            lblCat.textContent = lang === 'en' ? 'Categories' : 'Danh mục';
+            catsEl.appendChild(lblCat);
             baseCats.forEach(c => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -2225,14 +2248,20 @@
                 btn.addEventListener('click', c.action);
                 catsEl.appendChild(btn);
             });
-            allCategories.forEach(sub => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 text-xs font-bold transition';
-                btn.textContent = sub.name;
-                btn.addEventListener('click', () => { closeSearchModal(); filterSubCategory(sub.id, sub.group); });
-                catsEl.appendChild(btn);
-            });
+            if (allCategories.length > 0) {
+                const lblSub = document.createElement('div');
+                lblSub.className = 'w-full text-[11px] font-extrabold uppercase tracking-wider text-slate-400 pt-2.5';
+                lblSub.textContent = lang === 'en' ? 'Lists' : 'Danh sách';
+                catsEl.appendChild(lblSub);
+                allCategories.forEach(sub => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-bold transition';
+                    btn.textContent = sub.name;
+                    btn.addEventListener('click', () => { closeSearchModal(); filterSubCategory(sub.id, sub.group); });
+                    catsEl.appendChild(btn);
+                });
+            }
             if (input && catalogSearch) input.value = catalogSearch.value;
             modal.classList.remove('hidden');
             setTimeout(() => input?.focus(), 60);
@@ -2241,14 +2270,23 @@
             document.getElementById('search-modal')?.classList.add('hidden');
         };
         window.submitSearchModal = function() {
-            const val = document.getElementById('modal-search-input')?.value || '';
+            const val = (document.getElementById('modal-search-input')?.value || '').trim();
             if (catalogSearch) catalogSearch.value = val;
             if (headerSearch) headerSearch.value = val;
             closeSearchModal();
-            document.getElementById('catalog-anchor')?.classList.remove('hidden');
+            activeCategory = 'all';
+            activeSubCategory = '';
+            setHomeCatalogMode(true);
             switchTab('home');
+            renderCatalogHeader();
+            if (val) {
+                const body = document.getElementById('catalog-filter-body');
+                const icon = document.getElementById('toggle-filter-icon');
+                if (body) body.classList.remove('hidden');
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
             renderProductList();
-            setTimeout(() => document.getElementById('catalog-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
         document.getElementById('search-modal')?.addEventListener('click', (e) => {
             if (e.target.id === 'search-modal') closeSearchModal();
