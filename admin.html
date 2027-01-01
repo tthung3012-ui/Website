@@ -594,10 +594,18 @@
                         } catch (err) { customAlert("Lỗi: " + err.message, 'error'); }
                     });
                     card.querySelector('[data-cact="del"]').addEventListener('click', async () => {
-                        if (!(await customConfirm(`Xóa mục "${cat.name}"? (Sản phẩm bên trong vẫn giữ nguyên)`))) return;
+                        if (!(await customConfirm(`Xóa danh sách "${cat.name}" VÀ toàn bộ sản phẩm bên trong?`))) return;
                         try {
+                            const accQ = query(collection(db, "accounts"), where("subCategoryId", "==", cat.id));
+                            const accSnap = await getDocs(accQ);
+                            let deletedCount = 0;
+                            for (const aDoc of accSnap.docs) {
+                                try { await deleteDoc(doc(db, "account_secrets", aDoc.id)); } catch {}
+                                await deleteDoc(doc(db, "accounts", aDoc.id));
+                                deletedCount++;
+                            }
                             await deleteDoc(doc(db, "categories", cat.id));
-                            customAlert("Đã xóa mục!", 'success');
+                            customAlert(`Đã xóa danh sách "${cat.name}" và ${deletedCount} sản phẩm bên trong!`, 'success');
                         } catch (err) { customAlert("Lỗi: " + err.message, 'error'); }
                     });
                     listEl.appendChild(card);
