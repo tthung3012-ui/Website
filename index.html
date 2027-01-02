@@ -2010,7 +2010,7 @@
                     const balance = userSnap.data().balance || 0;
                     if (balance < price) throw new Error("INSUFFICIENT_BALANCE");
                     const buyerEmail = userSnap.data().email || currentUser.email;
-                    transaction.update(userRef, { balance: increment(-price) });
+                    transaction.update(userRef, { balance: increment(-price), last_purchase_id: accId });
                     transaction.update(accRef, {
                         status: "sold", buyer_uid: currentUser.uid, buyer_email: buyerEmail, sold_at: serverTimestamp()
                     });
