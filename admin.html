@@ -576,6 +576,7 @@
                                 <button data-cact="order" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white force-white text-xs font-bold transition" title="Đổi thứ tự"><i class="fa-solid fa-sort"></i></button>
                                 <button data-cact="del" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white force-white text-xs font-bold transition" title="Xóa mục"><i class="fa-solid fa-trash"></i></button>
                             </div>
+                            <button data-cact="img" class="w-full py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white force-white text-xs font-bold transition"><i class="fa-solid fa-image mr-1"></i>Đổi ảnh</button>
                         </div>`;
                     card.querySelector('[data-cact="rename"]').addEventListener('click', async () => {
                         const newName = await customPrompt("Nhập tên mục mới:", cat.name || '');
@@ -583,6 +584,22 @@
                         try {
                             await updateDoc(doc(db, "categories", cat.id), { name: newName.trim() });
                             customAlert("Đã đổi tên mục!", 'success');
+                        } catch (err) { customAlert("Lỗi: " + err.message, 'error'); }
+                    });
+                    card.querySelector('[data-cact="img"]').addEventListener('click', async () => {
+                        const cur = cat.imageUrl || '';
+                        const input = await customPrompt("Nhập tên file ảnh trên GitHub (VD: banner.webp) hoặc link https://...", cur.startsWith('data:') ? '' : cur);
+                        const newUrl = (input || '').trim();
+                        if (!newUrl || newUrl === cur) return;
+                        if (!/^https:\/\//i.test(newUrl) && !/^[\w.\-\/]+\.(gif|webp|png|jpe?g)$/i.test(newUrl)) {
+                            return customAlert("Tên file hoặc link ảnh không hợp lệ!", 'error');
+                        }
+                        // Chỉ lưu khi ảnh mở được, tránh để ảnh hỏng ngoài shop
+                        const ok = await new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = newUrl; });
+                        if (!ok) return customAlert("Không mở được ảnh này. Kiểm tra lại tên file đã có trên web chưa!", 'error');
+                        try {
+                            await updateDoc(doc(db, "categories", cat.id), { imageUrl: newUrl });
+                            customAlert("Đã đổi ảnh, shop cập nhật ngay!", 'success');
                         } catch (err) { customAlert("Lỗi: " + err.message, 'error'); }
                     });
                     card.querySelector('[data-cact="order"]').addEventListener('click', async () => {
